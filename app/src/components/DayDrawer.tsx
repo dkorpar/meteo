@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
-import { displayName } from '../../../shared/names.ts';
 import { groupOf } from '../../../shared/symbols.ts';
 import { zagrebDate } from '../../../shared/zagreb-time.ts';
-import { daySteps, intervalLabel, stepIntervals, visibleDays } from '../lib/forecast.ts';
-import { dateLong, dayLong, deg, stepLabel } from '../lib/format.ts';
+import { daySteps, visibleDays } from '../lib/forecast.ts';
+import { dayLong, deg, stepLabel } from '../lib/format.ts';
 import { LABEL, themeFor, themeVars } from '../lib/theme.ts';
 import { clock } from '../state/clock.ts';
 import { codeOf, places, selectedPage } from '../state/places.ts';
@@ -29,7 +28,7 @@ export function DayDrawer() {
     const day = visibleDays(file.days, now)[u.day];
     if (!day) return null;
     const steps = daySteps(file.steps, day.date, now);
-    return { day, steps, intervals: stepIntervals(steps, file.steps) };
+    return { day, steps };
   }, [file, now, u.day]);
 
   const open = isOpen(u, 'day') && !!view;
@@ -58,14 +57,10 @@ export function DayDrawer() {
             <div>
               <b>{LABEL[groupOf(view.day.symbol)]}</b>
               <small>
-                {view.day.date === today ? '' : `${dateLong(view.day.date)} · `}L {deg(view.day.lo, s.unit)} · H{' '}
-                {deg(view.day.hi, s.unit)}
+                L {deg(view.day.lo, s.unit)} · H {deg(view.day.hi, s.unit)}
                 {view.day.pop >= 10 ? ` · ${view.day.pop}% rain` : ''}
               </small>
             </div>
-          </div>
-          <div className="dnote">
-            {intervalLabel(view.intervals)} · {displayName(code)}
           </div>
           <div className="steps">
             {view.steps.map(st => (
