@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/
+app/public/data/
+*.local
+.cert/
+.DS_Store
+coverage/

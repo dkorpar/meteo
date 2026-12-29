@@ -1,0 +1,2893 @@
+[
+  {
+    "code": "BISTRA",
+    "slug": "bistra",
+    "name": "Bistra",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.9381,
+    "lon": 15.8936
+  },
+  {
+    "code": "DUGO SELO",
+    "slug": "dugo-selo",
+    "name": "Dugo Selo",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.806,
+    "lon": 16.2378
+  },
+  {
+    "code": "IVANIĆ GRAD",
+    "slug": "ivanic-grad",
+    "name": "Ivanić Grad",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.7057,
+    "lon": 16.392
+  },
+  {
+    "code": "JASTREBARSKO",
+    "slug": "jastrebarsko",
+    "name": "Jastrebarsko",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.6717,
+    "lon": 15.6504
+  },
+  {
+    "code": "KRAVARSKO",
+    "slug": "kravarsko",
+    "name": "Kravarsko",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.586,
+    "lon": 16.0478
+  },
+  {
+    "code": "PISAROVINA",
+    "slug": "pisarovina",
+    "name": "Pisarovina",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.5855,
+    "lon": 15.86
+  },
+  {
+    "code": "PODSUSED",
+    "slug": "podsused",
+    "name": "Podsused",
+    "county": "Grad Zagreb",
+    "area": "HR031",
+    "lat": 45.8178,
+    "lon": 15.8415
+  },
+  {
+    "code": "POKUPSKO",
+    "slug": "pokupsko",
+    "name": "Pokupsko",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.4853,
+    "lon": 15.9919
+  },
+  {
+    "code": "PUNTIJARKA",
+    "slug": "puntijarka",
+    "name": "Puntijarka",
+    "county": "Grad Zagreb",
+    "area": "HR031",
+    "lat": 45.9036,
+    "lon": 15.9691
+  },
+  {
+    "code": "RUGVICA",
+    "slug": "rugvica",
+    "name": "Rugvica",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.7439,
+    "lon": 16.2329
+  },
+  {
+    "code": "SAMOBOR",
+    "slug": "samobor",
+    "name": "Samobor",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.8019,
+    "lon": 15.7097
+  },
+  {
+    "code": "SESVETE",
+    "slug": "sesvete",
+    "name": "Sesvete",
+    "county": "Grad Zagreb",
+    "area": "HR031",
+    "lat": 45.8273,
+    "lon": 16.1101
+  },
+  {
+    "code": "SV. NEDELJA",
+    "slug": "sv-nedelja",
+    "name": "Sv. Nedelja",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.7953,
+    "lon": 15.7198
+  },
+  {
+    "code": "SV. IVAN ZELINA",
+    "slug": "sv-ivan-zelina",
+    "name": "Sv. Ivan Zelina",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.9488,
+    "lon": 16.2392
+  },
+  {
+    "code": "VELIKA GORICA",
+    "slug": "velika-gorica",
+    "name": "Velika Gorica",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.7156,
+    "lon": 16.0717
+  },
+  {
+    "code": "VRBOVEC",
+    "slug": "vrbovec",
+    "name": "Vrbovec",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.8856,
+    "lon": 16.4181
+  },
+  {
+    "code": "ZAGREB-GRIČ",
+    "slug": "zagreb-gric",
+    "name": "Zagreb-Grič",
+    "county": "Grad Zagreb",
+    "area": "HR031",
+    "lat": 45.8131,
+    "lon": 15.9709
+  },
+  {
+    "code": "ZAGREB-MAKSIMIR",
+    "slug": "zagreb-maksimir",
+    "name": "Zagreb-Maksimir",
+    "county": "Grad Zagreb",
+    "area": "HR031",
+    "lat": 45.8184,
+    "lon": 16.0105
+  },
+  {
+    "code": "ZAGREB-NOVI ZAGREB",
+    "slug": "zagreb-novi-zagreb",
+    "name": "Zagreb-Novi Zagreb",
+    "county": "Grad Zagreb",
+    "area": "HR031",
+    "lat": 45.7747,
+    "lon": 15.9538
+  },
+  {
+    "code": "ZRAČNA LUKA ZAGREB",
+    "slug": "zracna-luka-zagreb",
+    "name": "Zračna luka Zagreb",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.7403,
+    "lon": 16.0722
+  },
+  {
+    "code": "ZAPREŠIĆ",
+    "slug": "zapresic",
+    "name": "Zaprešić",
+    "county": "Zagrebačka",
+    "area": "HR011",
+    "lat": 45.8573,
+    "lon": 15.805
+  },
+  {
+    "code": "DONJA STUBICA",
+    "slug": "donja-stubica",
+    "name": "Donja Stubica",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 45.9802,
+    "lon": 15.9722
+  },
+  {
+    "code": "ĐURMANEC",
+    "slug": "durmanec",
+    "name": "Đurmanec",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.1959,
+    "lon": 15.8402
+  },
+  {
+    "code": "KLANJEC",
+    "slug": "klanjec",
+    "name": "Klanjec",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.0502,
+    "lon": 15.7428
+  },
+  {
+    "code": "KRAPINA",
+    "slug": "krapina",
+    "name": "Krapina",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.164,
+    "lon": 15.8701
+  },
+  {
+    "code": "MACELJ",
+    "slug": "macelj",
+    "name": "Macelj",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.2631,
+    "lon": 15.8563
+  },
+  {
+    "code": "MARIJA BISTRICA",
+    "slug": "marija-bistrica",
+    "name": "Marija Bistrica",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.0046,
+    "lon": 16.1192
+  },
+  {
+    "code": "PREGRADA",
+    "slug": "pregrada",
+    "name": "Pregrada",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.1627,
+    "lon": 15.7524
+  },
+  {
+    "code": "SV. KRIŽ ZAČRETJE",
+    "slug": "sv-kriz-zacretje",
+    "name": "Sv. Križ Začretje",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.0883,
+    "lon": 15.9097
+  },
+  {
+    "code": "TUHELJ",
+    "slug": "tuhelj",
+    "name": "Tuhelj",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.0757,
+    "lon": 15.7491
+  },
+  {
+    "code": "VELIKO TRGOVIŠĆE",
+    "slug": "veliko-trgovisce",
+    "name": "Veliko Trgovišće",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.0025,
+    "lon": 15.8449
+  },
+  {
+    "code": "ZABOK",
+    "slug": "zabok",
+    "name": "Zabok",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.0257,
+    "lon": 15.9036
+  },
+  {
+    "code": "ZLATAR",
+    "slug": "zlatar",
+    "name": "Zlatar",
+    "county": "Krapinsko-zagorska",
+    "area": "HR012",
+    "lat": 46.0926,
+    "lon": 16.0771
+  },
+  {
+    "code": "DVOR NA UNI",
+    "slug": "dvor-na-uni",
+    "name": "Dvor na Uni",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.0696,
+    "lon": 16.3785
+  },
+  {
+    "code": "GLINA",
+    "slug": "glina",
+    "name": "Glina",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.3383,
+    "lon": 16.0908
+  },
+  {
+    "code": "GVOZD",
+    "slug": "gvozd",
+    "name": "Gvozd",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.3556,
+    "lon": 15.865
+  },
+  {
+    "code": "HRVATSKA DUBICA",
+    "slug": "hrvatska-dubica",
+    "name": "Hrvatska Dubica",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.1883,
+    "lon": 16.8064
+  },
+  {
+    "code": "HRVATSKA KOSTAJNICA",
+    "slug": "hrvatska-kostajnica",
+    "name": "Hrvatska Kostajnica",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.2229,
+    "lon": 16.5491
+  },
+  {
+    "code": "JASENOVAC",
+    "slug": "jasenovac",
+    "name": "Jasenovac",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.2693,
+    "lon": 16.91
+  },
+  {
+    "code": "KUTINA",
+    "slug": "kutina",
+    "name": "Kutina",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.4831,
+    "lon": 16.7756
+  },
+  {
+    "code": "LEKENIK",
+    "slug": "lekenik",
+    "name": "Lekenik",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.5843,
+    "lon": 16.2106
+  },
+  {
+    "code": "NOVSKA",
+    "slug": "novska",
+    "name": "Novska",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.3415,
+    "lon": 16.9771
+  },
+  {
+    "code": "PETRINJA",
+    "slug": "petrinja",
+    "name": "Petrinja",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.4417,
+    "lon": 16.2766
+  },
+  {
+    "code": "POPOVAČA",
+    "slug": "popovaca",
+    "name": "Popovača",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.571,
+    "lon": 16.6271
+  },
+  {
+    "code": "SISAK",
+    "slug": "sisak",
+    "name": "Sisak",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.4892,
+    "lon": 16.3746
+  },
+  {
+    "code": "STRUŽEC",
+    "slug": "struzec",
+    "name": "Stružec",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.5302,
+    "lon": 16.5518
+  },
+  {
+    "code": "TOPUSKO",
+    "slug": "topusko",
+    "name": "Topusko",
+    "county": "Sisačko-moslavačka",
+    "area": "HR013",
+    "lat": 45.2943,
+    "lon": 15.9707
+  },
+  {
+    "code": "BOSILJEVO",
+    "slug": "bosiljevo",
+    "name": "Bosiljevo",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.4117,
+    "lon": 15.2894
+  },
+  {
+    "code": "DUGA RESA",
+    "slug": "duga-resa",
+    "name": "Duga Resa",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.4478,
+    "lon": 15.4977
+  },
+  {
+    "code": "GENERALSKI STOL",
+    "slug": "generalski-stol",
+    "name": "Generalski Stol",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.3451,
+    "lon": 15.377
+  },
+  {
+    "code": "JOSIPDOL",
+    "slug": "josipdol",
+    "name": "Josipdol",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.1888,
+    "lon": 15.2847
+  },
+  {
+    "code": "KARLOVAC",
+    "slug": "karlovac",
+    "name": "Karlovac",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.4893,
+    "lon": 15.5486
+  },
+  {
+    "code": "KLEK",
+    "slug": "klek",
+    "name": "Klek",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.2604,
+    "lon": 15.1455
+  },
+  {
+    "code": "OGULIN",
+    "slug": "ogulin",
+    "name": "Ogulin",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.2659,
+    "lon": 15.2255
+  },
+  {
+    "code": "OZALJ",
+    "slug": "ozalj",
+    "name": "Ozalj",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.6126,
+    "lon": 15.4779
+  },
+  {
+    "code": "SLUNJ",
+    "slug": "slunj",
+    "name": "Slunj",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.1145,
+    "lon": 15.585
+  },
+  {
+    "code": "VOJNIĆ",
+    "slug": "vojnic",
+    "name": "Vojnić",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.3253,
+    "lon": 15.6957
+  },
+  {
+    "code": "VUKOVA GORICA",
+    "slug": "vukova-gorica",
+    "name": "Vukova Gorica",
+    "county": "Karlovačka",
+    "area": "HR014",
+    "lat": 45.4494,
+    "lon": 15.3393
+  },
+  {
+    "code": "BEDNJA",
+    "slug": "bednja",
+    "name": "Bednja",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.2292,
+    "lon": 15.9826
+  },
+  {
+    "code": "BREZNIČKI HUM",
+    "slug": "breznicki-hum",
+    "name": "Breznički Hum",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.1076,
+    "lon": 16.2789
+  },
+  {
+    "code": "IVANEC",
+    "slug": "ivanec",
+    "name": "Ivanec",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.224,
+    "lon": 16.1244
+  },
+  {
+    "code": "LUDBREG",
+    "slug": "ludbreg",
+    "name": "Ludbreg",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.2495,
+    "lon": 16.6181
+  },
+  {
+    "code": "NOVI MAROF",
+    "slug": "novi-marof",
+    "name": "Novi Marof",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.1769,
+    "lon": 16.3384
+  },
+  {
+    "code": "TRAKOŠĆAN",
+    "slug": "trakoscan",
+    "name": "Trakošćan",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.259,
+    "lon": 15.9482
+  },
+  {
+    "code": "VARAŽDIN",
+    "slug": "varazdin",
+    "name": "Varaždin",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.308,
+    "lon": 16.3378
+  },
+  {
+    "code": "VARAŽDINSKE TOPLICE",
+    "slug": "varazdinske-toplice",
+    "name": "Varaždinske Toplice",
+    "county": "Varaždinska",
+    "area": "HR015",
+    "lat": 46.2093,
+    "lon": 16.4212
+  },
+  {
+    "code": "ĐURĐEVAC",
+    "slug": "durdevac",
+    "name": "Đurđevac",
+    "county": "Koprivničko-križevačka",
+    "area": "HR016",
+    "lat": 46.041,
+    "lon": 17.0679
+  },
+  {
+    "code": "KLOŠTAR PODRAVSKI",
+    "slug": "klostar-podravski",
+    "name": "Kloštar Podravski",
+    "county": "Koprivničko-križevačka",
+    "area": "HR016",
+    "lat": 45.9839,
+    "lon": 17.1571
+  },
+  {
+    "code": "KOPRIVNICA",
+    "slug": "koprivnica",
+    "name": "Koprivnica",
+    "county": "Koprivničko-križevačka",
+    "area": "HR016",
+    "lat": 46.1623,
+    "lon": 16.8308
+  },
+  {
+    "code": "KRIŽEVCI",
+    "slug": "krizevci",
+    "name": "Križevci",
+    "county": "Koprivničko-križevačka",
+    "area": "HR016",
+    "lat": 46.0247,
+    "lon": 16.5458
+  },
+  {
+    "code": "MOLVE",
+    "slug": "molve",
+    "name": "Molve",
+    "county": "Koprivničko-križevačka",
+    "area": "HR016",
+    "lat": 46.1057,
+    "lon": 17.0306
+  },
+  {
+    "code": "SV. IVAN ŽABNO",
+    "slug": "sv-ivan-zabno",
+    "name": "Sv. Ivan Žabno",
+    "county": "Koprivničko-križevačka",
+    "area": "HR016",
+    "lat": 45.9465,
+    "lon": 16.6056
+  },
+  {
+    "code": "VIRJE",
+    "slug": "virje",
+    "name": "Virje",
+    "county": "Koprivničko-križevačka",
+    "area": "HR016",
+    "lat": 46.0672,
+    "lon": 16.9887
+  },
+  {
+    "code": "BILOGORA",
+    "slug": "bilogora",
+    "name": "Bilogora",
+    "county": "Bjelovarsko-bilogorska",
+    "area": "HR017",
+    "lat": 45.8456,
+    "lon": 16.8632
+  },
+  {
+    "code": "BJELOVAR",
+    "slug": "bjelovar",
+    "name": "Bjelovar",
+    "county": "Bjelovarsko-bilogorska",
+    "area": "HR017",
+    "lat": 45.8987,
+    "lon": 16.8422
+  },
+  {
+    "code": "ČAZMA",
+    "slug": "cazma",
+    "name": "Čazma",
+    "county": "Bjelovarsko-bilogorska",
+    "area": "HR017",
+    "lat": 45.7484,
+    "lon": 16.6132
+  },
+  {
+    "code": "DARUVAR",
+    "slug": "daruvar",
+    "name": "Daruvar",
+    "county": "Bjelovarsko-bilogorska",
+    "area": "HR017",
+    "lat": 45.5928,
+    "lon": 17.2238
+  },
+  {
+    "code": "GAREŠNICA",
+    "slug": "garesnica",
+    "name": "Garešnica",
+    "county": "Bjelovarsko-bilogorska",
+    "area": "HR017",
+    "lat": 45.5751,
+    "lon": 16.9418
+  },
+  {
+    "code": "GRUBIŠNO POLJE",
+    "slug": "grubisno-polje",
+    "name": "Grubišno Polje",
+    "county": "Bjelovarsko-bilogorska",
+    "area": "HR017",
+    "lat": 45.7022,
+    "lon": 17.1722
+  },
+  {
+    "code": "BAKAR",
+    "slug": "bakar",
+    "name": "Bakar",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3066,
+    "lon": 14.5346
+  },
+  {
+    "code": "BAŠKA",
+    "slug": "baska",
+    "name": "Baška",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.9702,
+    "lon": 14.7528
+  },
+  {
+    "code": "BEGOVO RAZDOLJE",
+    "slug": "begovo-razdolje",
+    "name": "Begovo Razdolje",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3045,
+    "lon": 14.9064
+  },
+  {
+    "code": "CRES",
+    "slug": "cres",
+    "name": "Cres",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.9603,
+    "lon": 14.4079
+  },
+  {
+    "code": "CRIKVENICA",
+    "slug": "crikvenica",
+    "name": "Crikvenica",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.1737,
+    "lon": 14.6928
+  },
+  {
+    "code": "NP RISNJAK - CRNI LUG",
+    "slug": "np-risnjak-crni-lug",
+    "name": "NP Risnjak - Crni Lug",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3649,
+    "lon": 14.2662
+  },
+  {
+    "code": "ČABAR",
+    "slug": "cabar",
+    "name": "Čabar",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.5962,
+    "lon": 14.6465
+  },
+  {
+    "code": "ČAVLE",
+    "slug": "cavle",
+    "name": "Čavle",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3573,
+    "lon": 14.4881
+  },
+  {
+    "code": "DELNICE",
+    "slug": "delnice",
+    "name": "Delnice",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3981,
+    "lon": 14.8009
+  },
+  {
+    "code": "FUŽINE",
+    "slug": "fuzine",
+    "name": "Fužine",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3046,
+    "lon": 14.7136
+  },
+  {
+    "code": "HRELJIN",
+    "slug": "hreljin",
+    "name": "Hreljin",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.284,
+    "lon": 14.5989
+  },
+  {
+    "code": "JELENJE",
+    "slug": "jelenje",
+    "name": "Jelenje",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.387,
+    "lon": 14.4517
+  },
+  {
+    "code": "KASTAV",
+    "slug": "kastav",
+    "name": "Kastav",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3732,
+    "lon": 14.3487
+  },
+  {
+    "code": "KOSTRENA",
+    "slug": "kostrena",
+    "name": "Kostrena",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2982,
+    "lon": 14.5109
+  },
+  {
+    "code": "KRALJEVICA",
+    "slug": "kraljevica",
+    "name": "Kraljevica",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2741,
+    "lon": 14.5689
+  },
+  {
+    "code": "KRIŽIŠĆE",
+    "slug": "krizisce",
+    "name": "Križišće",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2607,
+    "lon": 14.6111
+  },
+  {
+    "code": "KRK",
+    "slug": "krk",
+    "name": "Krk",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.0902,
+    "lon": 14.5497
+  },
+  {
+    "code": "MOST KRK",
+    "slug": "most-krk",
+    "name": "Most Krk",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2436,
+    "lon": 14.5644
+  },
+  {
+    "code": "KUKULJANOVO",
+    "slug": "kukuljanovo",
+    "name": "Kukuljanovo",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3265,
+    "lon": 14.5228
+  },
+  {
+    "code": "LOPAR",
+    "slug": "lopar",
+    "name": "Lopar",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.8299,
+    "lon": 14.7313
+  },
+  {
+    "code": "LOVRAN",
+    "slug": "lovran",
+    "name": "Lovran",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2917,
+    "lon": 14.2763
+  },
+  {
+    "code": "LUBENICE",
+    "slug": "lubenice",
+    "name": "Lubenice",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.888,
+    "lon": 14.3316
+  },
+  {
+    "code": "MALI LOŠINJ",
+    "slug": "mali-losinj",
+    "name": "Mali Lošinj",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.5316,
+    "lon": 14.4694
+  },
+  {
+    "code": "ZRAČNA LUKA MALI LOŠINJ",
+    "slug": "zracna-luka-mali-losinj",
+    "name": "Zračna luka Mali Lošinj",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.5673,
+    "lon": 14.3924
+  },
+  {
+    "code": "MALINSKA",
+    "slug": "malinska",
+    "name": "Malinska",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.1235,
+    "lon": 14.5262
+  },
+  {
+    "code": "MATULJI",
+    "slug": "matulji",
+    "name": "Matulji",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3637,
+    "lon": 14.3244
+  },
+  {
+    "code": "MOŠĆENIČKA DRAGA",
+    "slug": "moscenicka-draga",
+    "name": "Mošćenička Draga",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2389,
+    "lon": 14.2531
+  },
+  {
+    "code": "MRKOPALJ",
+    "slug": "mrkopalj",
+    "name": "Mrkopalj",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3154,
+    "lon": 14.8557
+  },
+  {
+    "code": "NEREZINE",
+    "slug": "nerezine",
+    "name": "Nerezine",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.6589,
+    "lon": 14.3967
+  },
+  {
+    "code": "NOVI VINODOLSKI",
+    "slug": "novi-vinodolski",
+    "name": "Novi Vinodolski",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.1283,
+    "lon": 14.7888
+  },
+  {
+    "code": "OPATIJA",
+    "slug": "opatija",
+    "name": "Opatija",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3385,
+    "lon": 14.309
+  },
+  {
+    "code": "POROZINA",
+    "slug": "porozina",
+    "name": "Porozina",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.1327,
+    "lon": 14.2878
+  },
+  {
+    "code": "POVILE",
+    "slug": "povile",
+    "name": "Povile",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.1164,
+    "lon": 14.8233
+  },
+  {
+    "code": "RAB",
+    "slug": "rab",
+    "name": "Rab",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.7563,
+    "lon": 14.7607
+  },
+  {
+    "code": "RAVNA GORA",
+    "slug": "ravna-gora",
+    "name": "Ravna Gora",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3737,
+    "lon": 14.9386
+  },
+  {
+    "code": "RIJEKA",
+    "slug": "rijeka",
+    "name": "Rijeka",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.3268,
+    "lon": 14.4422
+  },
+  {
+    "code": "ZRAČNA LUKA RIJEKA",
+    "slug": "zracna-luka-rijeka",
+    "name": "Zračna luka Rijeka",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2168,
+    "lon": 14.571
+  },
+  {
+    "code": "RUPA",
+    "slug": "rupa",
+    "name": "Rupa",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.4814,
+    "lon": 14.2834
+  },
+  {
+    "code": "SELCE",
+    "slug": "selce",
+    "name": "Selce",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.1582,
+    "lon": 14.7207
+  },
+  {
+    "code": "SEVERIN NA KUPI",
+    "slug": "severin-na-kupi",
+    "name": "Severin na Kupi",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.4201,
+    "lon": 15.1722
+  },
+  {
+    "code": "SKRAD",
+    "slug": "skrad",
+    "name": "Skrad",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.4318,
+    "lon": 14.9059
+  },
+  {
+    "code": "UNIJE",
+    "slug": "unije",
+    "name": "Unije",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 44.6469,
+    "lon": 14.2459
+  },
+  {
+    "code": "URINJ",
+    "slug": "urinj",
+    "name": "Urinj",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2898,
+    "lon": 14.527
+  },
+  {
+    "code": "PP UČKA",
+    "slug": "pp-ucka",
+    "name": "PP Učka",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.2383,
+    "lon": 14.2142
+  },
+  {
+    "code": "VRBOVSKO",
+    "slug": "vrbovsko",
+    "name": "Vrbovsko",
+    "county": "Primorsko-goranska",
+    "area": "HR018",
+    "lat": 45.374,
+    "lon": 15.0781
+  },
+  {
+    "code": "BAŠKE OŠTARIJE",
+    "slug": "baske-ostarije",
+    "name": "Baške Oštarije",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.5269,
+    "lon": 15.176
+  },
+  {
+    "code": "BRINJE",
+    "slug": "brinje",
+    "name": "Brinje",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.9998,
+    "lon": 15.1313
+  },
+  {
+    "code": "DONJI LAPAC",
+    "slug": "donji-lapac",
+    "name": "Donji Lapac",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.5521,
+    "lon": 15.961
+  },
+  {
+    "code": "GORNJA PLOČA",
+    "slug": "gornja-ploca",
+    "name": "Gornja Ploča",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.4605,
+    "lon": 15.6492
+  },
+  {
+    "code": "GOSPIĆ",
+    "slug": "gospic",
+    "name": "Gospić",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.5464,
+    "lon": 15.3754
+  },
+  {
+    "code": "JABLANAC",
+    "slug": "jablanac",
+    "name": "Jablanac",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.7063,
+    "lon": 14.8978
+  },
+  {
+    "code": "KARLOBAG",
+    "slug": "karlobag",
+    "name": "Karlobag",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.5279,
+    "lon": 15.0725
+  },
+  {
+    "code": "KORENICA",
+    "slug": "korenica",
+    "name": "Korenica",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.7439,
+    "lon": 15.7066
+  },
+  {
+    "code": "KRASNO POLJE",
+    "slug": "krasno-polje",
+    "name": "Krasno Polje",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.8198,
+    "lon": 15.0729
+  },
+  {
+    "code": "LIČKI OSIK",
+    "slug": "licki-osik",
+    "name": "Lički Osik",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.6026,
+    "lon": 15.4103
+  },
+  {
+    "code": "NOVALJA",
+    "slug": "novalja",
+    "name": "Novalja",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.5561,
+    "lon": 14.8845
+  },
+  {
+    "code": "OTOČAC",
+    "slug": "otocac",
+    "name": "Otočac",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.8688,
+    "lon": 15.2359
+  },
+  {
+    "code": "PERUŠIĆ",
+    "slug": "perusic",
+    "name": "Perušić",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.65,
+    "lon": 15.3833
+  },
+  {
+    "code": "NP PLITVIČKA JEZERA",
+    "slug": "np-plitvicka-jezera",
+    "name": "NP Plitvička Jezera",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.8713,
+    "lon": 15.597
+  },
+  {
+    "code": "PRIZNA",
+    "slug": "prizna",
+    "name": "Prizna",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.6244,
+    "lon": 14.9709
+  },
+  {
+    "code": "SENJ",
+    "slug": "senj",
+    "name": "Senj",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.9902,
+    "lon": 14.9021
+  },
+  {
+    "code": "UDBINA",
+    "slug": "udbina",
+    "name": "Udbina",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.5317,
+    "lon": 15.7665
+  },
+  {
+    "code": "ZAVIŽAN",
+    "slug": "zavizan",
+    "name": "Zavižan",
+    "county": "Ličko-senjska",
+    "area": "HR019",
+    "lat": 44.8024,
+    "lon": 14.9737
+  },
+  {
+    "code": "ČAČINCI",
+    "slug": "cacinci",
+    "name": "Čačinci",
+    "county": "Virovitičko-podravska",
+    "area": "HR020",
+    "lat": 45.6003,
+    "lon": 17.8741
+  },
+  {
+    "code": "ORAHOVICA",
+    "slug": "orahovica",
+    "name": "Orahovica",
+    "county": "Virovitičko-podravska",
+    "area": "HR020",
+    "lat": 45.5294,
+    "lon": 17.8795
+  },
+  {
+    "code": "PITOMAČA",
+    "slug": "pitomaca",
+    "name": "Pitomača",
+    "county": "Virovitičko-podravska",
+    "area": "HR020",
+    "lat": 45.9488,
+    "lon": 17.2322
+  },
+  {
+    "code": "SLATINA",
+    "slug": "slatina",
+    "name": "Slatina",
+    "county": "Virovitičko-podravska",
+    "area": "HR020",
+    "lat": 45.7014,
+    "lon": 17.7017
+  },
+  {
+    "code": "SUHOPOLJE",
+    "slug": "suhopolje",
+    "name": "Suhopolje",
+    "county": "Virovitičko-podravska",
+    "area": "HR020",
+    "lat": 45.8014,
+    "lon": 17.4962
+  },
+  {
+    "code": "VIROVITICA",
+    "slug": "virovitica",
+    "name": "Virovitica",
+    "county": "Virovitičko-podravska",
+    "area": "HR020",
+    "lat": 45.8331,
+    "lon": 17.3853
+  },
+  {
+    "code": "KUTJEVO",
+    "slug": "kutjevo",
+    "name": "Kutjevo",
+    "county": "Požeško-slavonska",
+    "area": "HR021",
+    "lat": 45.4225,
+    "lon": 17.8814
+  },
+  {
+    "code": "LIPIK",
+    "slug": "lipik",
+    "name": "Lipik",
+    "county": "Požeško-slavonska",
+    "area": "HR021",
+    "lat": 45.4134,
+    "lon": 17.1634
+  },
+  {
+    "code": "PAKRAC",
+    "slug": "pakrac",
+    "name": "Pakrac",
+    "county": "Požeško-slavonska",
+    "area": "HR021",
+    "lat": 45.4366,
+    "lon": 17.1936
+  },
+  {
+    "code": "PLETERNICA",
+    "slug": "pleternica",
+    "name": "Pleternica",
+    "county": "Požeško-slavonska",
+    "area": "HR021",
+    "lat": 45.2863,
+    "lon": 17.8015
+  },
+  {
+    "code": "POŽEGA",
+    "slug": "pozega",
+    "name": "Požega",
+    "county": "Požeško-slavonska",
+    "area": "HR021",
+    "lat": 45.3311,
+    "lon": 17.6765
+  },
+  {
+    "code": "VELIKA",
+    "slug": "velika",
+    "name": "Velika",
+    "county": "Požeško-slavonska",
+    "area": "HR021",
+    "lat": 45.4435,
+    "lon": 17.665
+  },
+  {
+    "code": "BRODSKI STUPNIK",
+    "slug": "brodski-stupnik",
+    "name": "Brodski Stupnik",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.1692,
+    "lon": 17.8059
+  },
+  {
+    "code": "DAVOR",
+    "slug": "davor",
+    "name": "Davor",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.1128,
+    "lon": 17.5134
+  },
+  {
+    "code": "NOVA GRADIŠKA-CERNIK",
+    "slug": "nova-gradiska-cernik",
+    "name": "Nova Gradiška-Cernik",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.2886,
+    "lon": 17.3822
+  },
+  {
+    "code": "NOVA KAPELA",
+    "slug": "nova-kapela",
+    "name": "Nova Kapela",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.1957,
+    "lon": 17.6433
+  },
+  {
+    "code": "OKUČANI",
+    "slug": "okucani",
+    "name": "Okučani",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.2602,
+    "lon": 17.1998
+  },
+  {
+    "code": "SLAVONSKI BROD",
+    "slug": "slavonski-brod",
+    "name": "Slavonski Brod",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.1584,
+    "lon": 18.0126
+  },
+  {
+    "code": "SLAVONSKI ŠAMAC",
+    "slug": "slavonski-samac",
+    "name": "Slavonski Šamac",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.0666,
+    "lon": 18.4877
+  },
+  {
+    "code": "SREDANCI",
+    "slug": "sredanci",
+    "name": "Sredanci",
+    "county": "Brodsko-posavska",
+    "area": "HR022",
+    "lat": 45.155,
+    "lon": 18.2855
+  },
+  {
+    "code": "BENKOVAC",
+    "slug": "benkovac",
+    "name": "Benkovac",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.0334,
+    "lon": 15.6129
+  },
+  {
+    "code": "BIOGRAD NA MORU",
+    "slug": "biograd-na-moru",
+    "name": "Biograd na Moru",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 43.9377,
+    "lon": 15.4478
+  },
+  {
+    "code": "BOŽAVA",
+    "slug": "bozava",
+    "name": "Božava",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.1405,
+    "lon": 14.905
+  },
+  {
+    "code": "GRAČAC",
+    "slug": "gracac",
+    "name": "Gračac",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.299,
+    "lon": 15.8469
+  },
+  { "code": "IST", "slug": "ist", "name": "Ist", "county": "Zadarska", "area": "HR023", "lat": 44.275, "lon": 14.7615 },
+  {
+    "code": "MASLENICA",
+    "slug": "maslenica",
+    "name": "Maslenica",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.2214,
+    "lon": 15.5451
+  },
+  {
+    "code": "MOLAT",
+    "slug": "molat",
+    "name": "Molat",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.2318,
+    "lon": 14.8399
+  },
+  { "code": "NIN", "slug": "nin", "name": "Nin", "county": "Zadarska", "area": "HR023", "lat": 44.2431, "lon": 15.184 },
+  {
+    "code": "OBROVAC",
+    "slug": "obrovac",
+    "name": "Obrovac",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.201,
+    "lon": 15.6821
+  },
+  {
+    "code": "OLIB",
+    "slug": "olib",
+    "name": "Olib",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.3814,
+    "lon": 14.7867
+  },
+  {
+    "code": "PAG",
+    "slug": "pag",
+    "name": "Pag",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.4966,
+    "lon": 14.9462
+  },
+  {
+    "code": "MOST PAG",
+    "slug": "most-pag",
+    "name": "Most Pag",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.3252,
+    "lon": 15.2577
+  },
+  {
+    "code": "PAKOŠTANE",
+    "slug": "pakostane",
+    "name": "Pakoštane",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 43.9083,
+    "lon": 15.5061
+  },
+  {
+    "code": "POLAČA",
+    "slug": "polaca",
+    "name": "Polača",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.0283,
+    "lon": 15.5013
+  },
+  {
+    "code": "POSEDARJE",
+    "slug": "posedarje",
+    "name": "Posedarje",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.2112,
+    "lon": 15.4777
+  },
+  {
+    "code": "POVLJANA",
+    "slug": "povljana",
+    "name": "Povljana",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.3461,
+    "lon": 15.1129
+  },
+  {
+    "code": "RAŽANAC",
+    "slug": "razanac",
+    "name": "Ražanac",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.2821,
+    "lon": 15.3476
+  },
+  {
+    "code": "SALI",
+    "slug": "sali",
+    "name": "Sali",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 43.9382,
+    "lon": 15.1634
+  },
+  {
+    "code": "SILBA",
+    "slug": "silba",
+    "name": "Silba",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.3801,
+    "lon": 14.6953
+  },
+  {
+    "code": "NP PAKLENICA - STARIGRAD",
+    "slug": "np-paklenica-starigrad",
+    "name": "NP Paklenica - Starigrad",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.3368,
+    "lon": 15.4295
+  },
+  {
+    "code": "SUKOŠAN",
+    "slug": "sukosan",
+    "name": "Sukošan",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.0464,
+    "lon": 15.3145
+  },
+  {
+    "code": "SVETI ROK",
+    "slug": "sveti-rok",
+    "name": "Sveti Rok",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.2786,
+    "lon": 15.6651
+  },
+  {
+    "code": "TKON",
+    "slug": "tkon",
+    "name": "Tkon",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 43.9208,
+    "lon": 15.4197
+  },
+  {
+    "code": "UGLJAN",
+    "slug": "ugljan",
+    "name": "Ugljan",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.0841,
+    "lon": 15.1586
+  },
+  {
+    "code": "VIR",
+    "slug": "vir",
+    "name": "Vir",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.3045,
+    "lon": 15.0675
+  },
+  {
+    "code": "ZADAR",
+    "slug": "zadar",
+    "name": "Zadar",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.1169,
+    "lon": 15.2353
+  },
+  {
+    "code": "ZRAČNA LUKA ZADAR",
+    "slug": "zracna-luka-zadar",
+    "name": "Zračna luka Zadar",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.0998,
+    "lon": 15.3581
+  },
+  {
+    "code": "ZATON OBROVAČKI",
+    "slug": "zaton-obrovacki",
+    "name": "Zaton Obrovački",
+    "county": "Zadarska",
+    "area": "HR023",
+    "lat": 44.2146,
+    "lon": 15.6901
+  },
+  {
+    "code": "BELI MANASTIR",
+    "slug": "beli-manastir",
+    "name": "Beli Manastir",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.7697,
+    "lon": 18.6058
+  },
+  {
+    "code": "BELIŠĆE",
+    "slug": "belisce",
+    "name": "Belišće",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.6831,
+    "lon": 18.4064
+  },
+  {
+    "code": "BIZOVAC",
+    "slug": "bizovac",
+    "name": "Bizovac",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.5925,
+    "lon": 18.4593
+  },
+  {
+    "code": "DALJ",
+    "slug": "dalj",
+    "name": "Dalj",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.4845,
+    "lon": 18.9862
+  },
+  {
+    "code": "DARDA",
+    "slug": "darda",
+    "name": "Darda",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.6279,
+    "lon": 18.6933
+  },
+  {
+    "code": "DONJI MIHOLJAC",
+    "slug": "donji-miholjac",
+    "name": "Donji Miholjac",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.7608,
+    "lon": 18.1652
+  },
+  {
+    "code": "ĐAKOVO",
+    "slug": "dakovo",
+    "name": "Đakovo",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.3081,
+    "lon": 18.4116
+  },
+  {
+    "code": "NAŠICE",
+    "slug": "nasice",
+    "name": "Našice",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.4908,
+    "lon": 18.0938
+  },
+  {
+    "code": "OSIJEK",
+    "slug": "osijek",
+    "name": "Osijek",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.5549,
+    "lon": 18.6954
+  },
+  {
+    "code": "ZRAČNA LUKA OSIJEK",
+    "slug": "zracna-luka-osijek",
+    "name": "Zračna luka Osijek",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.4609,
+    "lon": 18.8171
+  },
+  {
+    "code": "VALPOVO",
+    "slug": "valpovo",
+    "name": "Valpovo",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.6591,
+    "lon": 18.4179
+  },
+  {
+    "code": "VARDARAC",
+    "slug": "vardarac",
+    "name": "Vardarac",
+    "county": "Osječko-baranjska",
+    "area": "HR024",
+    "lat": 45.6237,
+    "lon": 18.7705
+  },
+  {
+    "code": "DRNIŠ",
+    "slug": "drnis",
+    "name": "Drniš",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.8603,
+    "lon": 16.1558
+  },
+  {
+    "code": "GRADINA",
+    "slug": "gradina",
+    "name": "Gradina",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.766,
+    "lon": 15.9862
+  },
+  {
+    "code": "KNIN",
+    "slug": "knin",
+    "name": "Knin",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 44.0408,
+    "lon": 16.1994
+  },
+  {
+    "code": "NP KORNATI",
+    "slug": "np-kornati",
+    "name": "NP Kornati",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.7734,
+    "lon": 15.3365
+  },
+  {
+    "code": "NP KRKA - LOZOVAC",
+    "slug": "np-krka-lozovac",
+    "name": "NP Krka - Lozovac",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.8016,
+    "lon": 15.9651
+  },
+  {
+    "code": "MURTER",
+    "slug": "murter",
+    "name": "Murter",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.7996,
+    "lon": 15.6086
+  },
+  {
+    "code": "PIROVAC",
+    "slug": "pirovac",
+    "name": "Pirovac",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.8169,
+    "lon": 15.6679
+  },
+  {
+    "code": "PRIMOŠTEN",
+    "slug": "primosten",
+    "name": "Primošten",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.5863,
+    "lon": 15.9228
+  },
+  {
+    "code": "ROGOZNICA",
+    "slug": "rogoznica",
+    "name": "Rogoznica",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.5264,
+    "lon": 15.9693
+  },
+  {
+    "code": "SKRADIN",
+    "slug": "skradin",
+    "name": "Skradin",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.8178,
+    "lon": 15.9233
+  },
+  {
+    "code": "ŠIBENIK",
+    "slug": "sibenik",
+    "name": "Šibenik",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.7341,
+    "lon": 15.8945
+  },
+  {
+    "code": "TISNO",
+    "slug": "tisno",
+    "name": "Tisno",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.7987,
+    "lon": 15.6415
+  },
+  {
+    "code": "TRIBUNJ",
+    "slug": "tribunj",
+    "name": "Tribunj",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.7562,
+    "lon": 15.7461
+  },
+  {
+    "code": "VODICE - DALMACIJA",
+    "slug": "vodice-dalmacija",
+    "name": "Vodice - Dalmacija",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.7588,
+    "lon": 15.7769
+  },
+  {
+    "code": "VRPOLJE - ŠIBENIK",
+    "slug": "vrpolje-sibenik",
+    "name": "Vrpolje - Šibenik",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.675,
+    "lon": 16.0121
+  },
+  {
+    "code": "ZLARIN",
+    "slug": "zlarin",
+    "name": "Zlarin",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.685,
+    "lon": 15.8501
+  },
+  {
+    "code": "ŽIRJE",
+    "slug": "zirje",
+    "name": "Žirje",
+    "county": "Šibensko-kninska",
+    "area": "HR025",
+    "lat": 43.6533,
+    "lon": 15.6577
+  },
+  {
+    "code": "BABINA GREDA",
+    "slug": "babina-greda",
+    "name": "Babina Greda",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.1161,
+    "lon": 18.537
+  },
+  {
+    "code": "GRADIŠTE",
+    "slug": "gradiste",
+    "name": "Gradište",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.148,
+    "lon": 18.7064
+  },
+  {
+    "code": "GUNJA",
+    "slug": "gunja",
+    "name": "Gunja",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 44.8879,
+    "lon": 18.8264
+  },
+  {
+    "code": "ILOK",
+    "slug": "ilok",
+    "name": "Ilok",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.2239,
+    "lon": 19.3751
+  },
+  {
+    "code": "LIPOVAC",
+    "slug": "lipovac",
+    "name": "Lipovac",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.0564,
+    "lon": 19.0721
+  },
+  {
+    "code": "TOVARNIK",
+    "slug": "tovarnik",
+    "name": "Tovarnik",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.1647,
+    "lon": 19.1518
+  },
+  {
+    "code": "VINKOVCI",
+    "slug": "vinkovci",
+    "name": "Vinkovci",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.2884,
+    "lon": 18.8045
+  },
+  {
+    "code": "VUKOVAR",
+    "slug": "vukovar",
+    "name": "Vukovar",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.3444,
+    "lon": 19.0024
+  },
+  {
+    "code": "ŽUPANJA",
+    "slug": "zupanja",
+    "name": "Županja",
+    "county": "Vukovarsko-srijemska",
+    "area": "HR026",
+    "lat": 45.0724,
+    "lon": 18.6944
+  },
+  {
+    "code": "BAŠKA VODA",
+    "slug": "baska-voda",
+    "name": "Baška Voda",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3585,
+    "lon": 16.9488
+  },
+  {
+    "code": "BISKO",
+    "slug": "bisko",
+    "name": "Bisko",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5812,
+    "lon": 16.6816
+  },
+  {
+    "code": "BIŠEVO",
+    "slug": "bisevo",
+    "name": "Biševo",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 42.9739,
+    "lon": 16.0113
+  },
+  {
+    "code": "BOL",
+    "slug": "bol",
+    "name": "Bol",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.2605,
+    "lon": 16.652
+  },
+  {
+    "code": "BRELA",
+    "slug": "brela",
+    "name": "Brela",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3684,
+    "lon": 16.9321
+  },
+  {
+    "code": "CISTA PROVO",
+    "slug": "cista-provo",
+    "name": "Cista Provo",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5035,
+    "lon": 16.9491
+  },
+  {
+    "code": "DRVENIK",
+    "slug": "drvenik",
+    "name": "Drvenik",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.1559,
+    "lon": 17.2473
+  },
+  {
+    "code": "DUGOPOLJE",
+    "slug": "dugopolje",
+    "name": "Dugopolje",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5825,
+    "lon": 16.5954
+  },
+  {
+    "code": "GRADAC",
+    "slug": "gradac",
+    "name": "Gradac",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.1065,
+    "lon": 17.3417
+  },
+  {
+    "code": "HVAR",
+    "slug": "hvar",
+    "name": "Hvar",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.1739,
+    "lon": 16.5565
+  },
+  {
+    "code": "IMOTSKI",
+    "slug": "imotski",
+    "name": "Imotski",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.4471,
+    "lon": 17.218
+  },
+  {
+    "code": "JELSA",
+    "slug": "jelsa",
+    "name": "Jelsa",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.1612,
+    "lon": 16.6927
+  },
+  {
+    "code": "KOMIŽA",
+    "slug": "komiza",
+    "name": "Komiža",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.0446,
+    "lon": 16.0905
+  },
+  {
+    "code": "LOVREĆ",
+    "slug": "lovrec",
+    "name": "Lovreć",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.4896,
+    "lon": 16.9841
+  },
+  {
+    "code": "MAKARSKA",
+    "slug": "makarska",
+    "name": "Makarska",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.294,
+    "lon": 17.0202
+  },
+  {
+    "code": "MILNA",
+    "slug": "milna",
+    "name": "Milna",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3272,
+    "lon": 16.4491
+  },
+  {
+    "code": "OMIŠ",
+    "slug": "omis",
+    "name": "Omiš",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.4435,
+    "lon": 16.6923
+  },
+  {
+    "code": "PALAGRUŽA",
+    "slug": "palagruza",
+    "name": "Palagruža",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 42.3924,
+    "lon": 16.2581
+  },
+  {
+    "code": "ŽIVOGOŠĆE",
+    "slug": "zivogosce",
+    "name": "Živogošće",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.1881,
+    "lon": 17.1606
+  },
+  {
+    "code": "PODSTRANA",
+    "slug": "podstrana",
+    "name": "Podstrana",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.4903,
+    "lon": 16.5616
+  },
+  {
+    "code": "POSTIRA",
+    "slug": "postira",
+    "name": "Postira",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3755,
+    "lon": 16.6279
+  },
+  {
+    "code": "POVLJA",
+    "slug": "povlja",
+    "name": "Povlja",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3332,
+    "lon": 16.8377
+  },
+  {
+    "code": "PRGOMET",
+    "slug": "prgomet",
+    "name": "Prgomet",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.6095,
+    "lon": 16.225
+  },
+  {
+    "code": "RAVČA",
+    "slug": "ravca",
+    "name": "Ravča",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.2113,
+    "lon": 17.2986
+  },
+  {
+    "code": "SINJ",
+    "slug": "sinj",
+    "name": "Sinj",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.7017,
+    "lon": 16.6373
+  },
+  {
+    "code": "SOLIN",
+    "slug": "solin",
+    "name": "Solin",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5443,
+    "lon": 16.4853
+  },
+  {
+    "code": "SPLIT",
+    "slug": "split",
+    "name": "Split",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5116,
+    "lon": 16.44
+  },
+  {
+    "code": "ZRAČNA LUKA SPLIT",
+    "slug": "zracna-luka-split",
+    "name": "Zračna luka Split",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5397,
+    "lon": 16.3017
+  },
+  {
+    "code": "STARIGRAD - HVAR",
+    "slug": "starigrad-hvar",
+    "name": "Starigrad - Hvar",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.1841,
+    "lon": 16.599
+  },
+  {
+    "code": "SUMARTIN",
+    "slug": "sumartin",
+    "name": "Sumartin",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.2864,
+    "lon": 16.8696
+  },
+  {
+    "code": "SUPETAR",
+    "slug": "supetar",
+    "name": "Supetar",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3826,
+    "lon": 16.5532
+  },
+  {
+    "code": "SUTIVAN",
+    "slug": "sutivan",
+    "name": "Sutivan",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3848,
+    "lon": 16.4793
+  },
+  {
+    "code": "ŠESTANOVAC",
+    "slug": "sestanovac",
+    "name": "Šestanovac",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.4536,
+    "lon": 16.9121
+  },
+  {
+    "code": "ŠOLTA",
+    "slug": "solta",
+    "name": "Šolta",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3695,
+    "lon": 16.325
+  },
+  {
+    "code": "TRILJ",
+    "slug": "trilj",
+    "name": "Trilj",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.6174,
+    "lon": 16.729
+  },
+  {
+    "code": "TROGIR",
+    "slug": "trogir",
+    "name": "Trogir",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5164,
+    "lon": 16.2497
+  },
+  {
+    "code": "TUČEPI",
+    "slug": "tucepi",
+    "name": "Tučepi",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.2651,
+    "lon": 17.0581
+  },
+  {
+    "code": "VIS",
+    "slug": "vis",
+    "name": "Vis",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.0434,
+    "lon": 16.1655
+  },
+  {
+    "code": "VRGORAC",
+    "slug": "vrgorac",
+    "name": "Vrgorac",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.205,
+    "lon": 17.3724
+  },
+  {
+    "code": "VRLIKA",
+    "slug": "vrlika",
+    "name": "Vrlika",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.9106,
+    "lon": 16.3961
+  },
+  {
+    "code": "ZAGVOZD",
+    "slug": "zagvozd",
+    "name": "Zagvozd",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.3973,
+    "lon": 17.0561
+  },
+  {
+    "code": "ŽRNOVNICA",
+    "slug": "zrnovnica",
+    "name": "Žrnovnica",
+    "county": "Splitsko-dalmatinska",
+    "area": "HR027",
+    "lat": 43.5198,
+    "lon": 16.5485
+  },
+  {
+    "code": "NP BRIJUNI",
+    "slug": "np-brijuni",
+    "name": "NP Brijuni",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 44.9134,
+    "lon": 13.752
+  },
+  {
+    "code": "BUJE",
+    "slug": "buje",
+    "name": "Buje",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.4084,
+    "lon": 13.6588
+  },
+  {
+    "code": "BUZET",
+    "slug": "buzet",
+    "name": "Buzet",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.4079,
+    "lon": 13.9656
+  },
+  {
+    "code": "FAŽANA",
+    "slug": "fazana",
+    "name": "Fažana",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 44.9273,
+    "lon": 13.8051
+  },
+  {
+    "code": "GROŽNJAN",
+    "slug": "groznjan",
+    "name": "Grožnjan",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.3786,
+    "lon": 13.7224
+  },
+  {
+    "code": "KANFANAR",
+    "slug": "kanfanar",
+    "name": "Kanfanar",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.1228,
+    "lon": 13.8385
+  },
+  {
+    "code": "LABIN",
+    "slug": "labin",
+    "name": "Labin",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.0914,
+    "lon": 14.1236
+  },
+  {
+    "code": "LUPOGLAV",
+    "slug": "lupoglav",
+    "name": "Lupoglav",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.3535,
+    "lon": 14.1063
+  },
+  {
+    "code": "MEDULIN",
+    "slug": "medulin",
+    "name": "Medulin",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 44.8218,
+    "lon": 13.9367
+  },
+  {
+    "code": "MOTOVUN",
+    "slug": "motovun",
+    "name": "Motovun",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.3367,
+    "lon": 13.8283
+  },
+  {
+    "code": "NOVIGRAD - ISTRA",
+    "slug": "novigrad-istra",
+    "name": "Novigrad - Istra",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.319,
+    "lon": 13.5671
+  },
+  {
+    "code": "PAZIN",
+    "slug": "pazin",
+    "name": "Pazin",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.2392,
+    "lon": 13.9363
+  },
+  {
+    "code": "POREČ",
+    "slug": "porec",
+    "name": "Poreč",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.2272,
+    "lon": 13.5957
+  },
+  {
+    "code": "PULA",
+    "slug": "pula",
+    "name": "Pula",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 44.8702,
+    "lon": 13.8455
+  },
+  {
+    "code": "ZRAČNA LUKA PULA",
+    "slug": "zracna-luka-pula",
+    "name": "Zračna luka Pula",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 44.8957,
+    "lon": 13.919
+  },
+  {
+    "code": "ROVINJ",
+    "slug": "rovinj",
+    "name": "Rovinj",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.0826,
+    "lon": 13.6343
+  },
+  {
+    "code": "SAVUDRIJA",
+    "slug": "savudrija",
+    "name": "Savudrija",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.4902,
+    "lon": 13.4913
+  },
+  {
+    "code": "UMAG",
+    "slug": "umag",
+    "name": "Umag",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.4324,
+    "lon": 13.5224
+  },
+  {
+    "code": "VODNJAN",
+    "slug": "vodnjan",
+    "name": "Vodnjan",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 44.9603,
+    "lon": 13.8498
+  },
+  {
+    "code": "VRSAR",
+    "slug": "vrsar",
+    "name": "Vrsar",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.1491,
+    "lon": 13.6063
+  },
+  {
+    "code": "ŽMINJ",
+    "slug": "zminj",
+    "name": "Žminj",
+    "county": "Istarska",
+    "area": "HR028",
+    "lat": 45.1439,
+    "lon": 13.9087
+  },
+  {
+    "code": "BLATO NA KORČULI",
+    "slug": "blato-na-korculi",
+    "name": "Blato na Korčuli",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.9339,
+    "lon": 16.7944
+  },
+  {
+    "code": "CAVTAT",
+    "slug": "cavtat",
+    "name": "Cavtat",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.5814,
+    "lon": 18.2177
+  },
+  {
+    "code": "DUBROVNIK",
+    "slug": "dubrovnik",
+    "name": "Dubrovnik",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.6491,
+    "lon": 18.094
+  },
+  {
+    "code": "ZRAČNA LUKA DUBROVNIK",
+    "slug": "zracna-luka-dubrovnik",
+    "name": "Zračna luka Dubrovnik",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.5606,
+    "lon": 18.2618
+  },
+  {
+    "code": "GOVEĐARI U MORU",
+    "slug": "govedari-u-moru",
+    "name": "Goveđari u Moru",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.7836,
+    "lon": 17.3794
+  },
+  {
+    "code": "GRUDA",
+    "slug": "gruda",
+    "name": "Gruda",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.5173,
+    "lon": 18.3723
+  },
+  {
+    "code": "KOLOČEP",
+    "slug": "kolocep",
+    "name": "Koločep",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.6722,
+    "lon": 18.0092
+  },
+  {
+    "code": "KOMIN",
+    "slug": "komin",
+    "name": "Komin",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 43.0429,
+    "lon": 17.5323
+  },
+  {
+    "code": "KORČULA",
+    "slug": "korcula",
+    "name": "Korčula",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.9438,
+    "lon": 16.9135
+  },
+  {
+    "code": "NP MLJET - KORITA",
+    "slug": "np-mljet-korita",
+    "name": "NP Mljet - Korita",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.746,
+    "lon": 17.5466
+  },
+  {
+    "code": "KUNA",
+    "slug": "kuna",
+    "name": "Kuna",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.6522,
+    "lon": 18.0952
+  },
+  {
+    "code": "LASTOVO",
+    "slug": "lastovo",
+    "name": "Lastovo",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.7506,
+    "lon": 16.8799
+  },
+  {
+    "code": "LOPUD",
+    "slug": "lopud",
+    "name": "Lopud",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.6859,
+    "lon": 17.9508
+  },
+  {
+    "code": "LUMBARDA",
+    "slug": "lumbarda",
+    "name": "Lumbarda",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.9226,
+    "lon": 17.169
+  },
+  {
+    "code": "METKOVIĆ",
+    "slug": "metkovic",
+    "name": "Metković",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 43.0535,
+    "lon": 17.6499
+  },
+  {
+    "code": "OPUZEN",
+    "slug": "opuzen",
+    "name": "Opuzen",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 43.017,
+    "lon": 17.5636
+  },
+  {
+    "code": "OREBIĆ",
+    "slug": "orebic",
+    "name": "Orebić",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.9769,
+    "lon": 17.1832
+  },
+  {
+    "code": "PLOČE",
+    "slug": "ploce",
+    "name": "Ploče",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 43.0524,
+    "lon": 17.4361
+  },
+  {
+    "code": "PREVLAKA",
+    "slug": "prevlaka",
+    "name": "Prevlaka",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.3995,
+    "lon": 18.5169
+  },
+  {
+    "code": "ROGOTIN",
+    "slug": "rogotin",
+    "name": "Rogotin",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 43.0465,
+    "lon": 17.4756
+  },
+  {
+    "code": "SLANO",
+    "slug": "slano",
+    "name": "Slano",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.7876,
+    "lon": 17.8898
+  },
+  {
+    "code": "STON",
+    "slug": "ston",
+    "name": "Ston",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.8383,
+    "lon": 17.6963
+  },
+  {
+    "code": "TRSTENIK",
+    "slug": "trstenik",
+    "name": "Trstenik",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.9171,
+    "lon": 17.3989
+  },
+  {
+    "code": "TRSTENO",
+    "slug": "trsteno",
+    "name": "Trsteno",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.7139,
+    "lon": 17.9765
+  },
+  {
+    "code": "USKOPLJE",
+    "slug": "uskoplje",
+    "name": "Uskoplje",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.5759,
+    "lon": 18.2721
+  },
+  {
+    "code": "VELA LUKA",
+    "slug": "vela-luka",
+    "name": "Vela Luka",
+    "county": "Dubrovačko-neretvanska",
+    "area": "HR029",
+    "lat": 42.961,
+    "lon": 16.718
+  },
+  {
+    "code": "ČAKOVEC",
+    "slug": "cakovec",
+    "name": "Čakovec",
+    "county": "Međimurska",
+    "area": "HR030",
+    "lat": 46.3892,
+    "lon": 16.4369
+  },
+  {
+    "code": "DONJA DUBRAVA",
+    "slug": "donja-dubrava",
+    "name": "Donja Dubrava",
+    "county": "Međimurska",
+    "area": "HR030",
+    "lat": 46.3155,
+    "lon": 16.8112
+  },
+  {
+    "code": "GORIČAN",
+    "slug": "gorican",
+    "name": "Goričan",
+    "county": "Međimurska",
+    "area": "HR030",
+    "lat": 46.3846,
+    "lon": 16.6768
+  },
+  {
+    "code": "MURSKO SREDIŠĆE",
+    "slug": "mursko-sredisce",
+    "name": "Mursko Središće",
+    "county": "Međimurska",
+    "area": "HR030",
+    "lat": 46.5124,
+    "lon": 16.4385
+  },
+  {
+    "code": "PRELOG",
+    "slug": "prelog",
+    "name": "Prelog",
+    "county": "Međimurska",
+    "area": "HR030",
+    "lat": 46.3371,
+    "lon": 16.6148
+  },
+  {
+    "code": "SV. MARTIN NA MURI",
+    "slug": "sv-martin-na-muri",
+    "name": "Sv. Martin na Muri",
+    "county": "Međimurska",
+    "area": "HR030",
+    "lat": 46.5251,
+    "lon": 16.3619
+  }
+]

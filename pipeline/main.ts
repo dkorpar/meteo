@@ -1,0 +1,117 @@
+// Fetch the DHMZ feeds and write one JSON file per location.
+// Usage: pnpm pipeline [--fixtures] [--out app/public/data] [--cache .cache]
+import { appendFileSync, readFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { parseArgs } from 'node:util';
+import type { SourceStatus, StaticLocation } from '../shared/types.ts';
+import { buildOutput, type Inputs, shiftInputs } from './build/output.ts';
+import { writeOutput } from './build/write.ts';
+import { type FetchResult, fetchSource } from './fetch.ts';
+import { type CapFile, parseCap } from './parse/cap.ts';
+import { parseForecast7d } from './parse/forecast7d.ts';
+import { parseObservations } from './parse/observations.ts';
+import { SOURCES, type SourceKey, USER_AGENT } from './sources.ts';
+import { openStore, readFixture } from './state.ts';
+
+const { values: args } = parseArgs({
+  options: {
+    fixtures: { type: 'boolean', default: false },
+    out: { type: 'string', default: 'app/public/data' },
+    cache: { type: 'string', default: '.cache' },
+  },
+});
+
+const nowSec = () => Math.floor(Date.now() / 1000);
+const locations = JSON.parse(
+  readFileSync(new URL('../app/src/static/locations.json', import.meta.url), 'utf8'),
+) as StaticLocation[];
+
+async function load(): Promise<Map<SourceKey, FetchResult>> {
+  const results = new Map<SourceKey, FetchResult>();
+  if (args.fixtures) {
+    const dir = new URL('./fixtures/', import.meta.url).pathname;
+    for (const s of SOURCES) {
+      const body = readFixture(dir, s.key);
+      results.set(s.key, { body, status: body ? 'unchanged' : 'missing', state: {}, detail: 'fixture' });
+    }
+    return results;
+  }
+
+  const store = openStore(args.cache);
+  const deps = {
+    fetch,
+    sleep: (ms: number) => sleep(ms),
+    now: nowSec,
+    readBody: store.readBody,
+    writeBody: store.writeBody,
+    userAgent: USER_AGENT,
+  };
+  await Promise.all(
+    SOURCES.map(async s => {
+      const result = await fetchSource(s, store.state.sources[s.key], deps);
+      store.state.sources[s.key] = result.state;
+      results.set(s.key, result);
+    }),
+  );
+  store.save();
+  return results;
+}
+
+const results = await load();
+for (const s of SOURCES) {
+  const r = results.get(s.key);
+  console.log(`${s.key.padEnd(5)} ${r?.status.padEnd(9)} ${r?.detail}`);
+}
+
+const body = (key: SourceKey) => results.get(key)?.body ?? null;
+const forecastXml = body('7d');
+if (!forecastXml) {
+  console.error('7d forecast unavailable and no stored copy: nothing to deploy');
+  process.exit(1);
+}
+
+const caps: (CapFile | null)[] = (['cap0', 'cap1', 'cap2'] as const).map(k => {
+  const xml = body(k);
+  return xml ? parseCap(xml) : null;
+});
+const obsXml = body('obs');
+let inputs: Inputs = { forecast: parseForecast7d(forecastXml), caps, obs: obsXml ? parseObservations(obsXml) : null };
+
+const now = nowSec();
+if (args.fixtures) {
+  // Shift by whole days so the first step is within the last 24 h and day/night icons stay right
+  const first = Math.min(...[...inputs.forecast.steps.values()].map(s => s[0]?.[0] ?? Infinity));
+  const days = Math.floor((now - first) / 86400);
+  inputs = shiftInputs(inputs, days * 86400);
+  console.log(`fixtures shifted by ${days} day(s)`);
+}
+
+const versions: Record<SourceKey, string | null> = {
+  '7d': `run ${inputs.forecast.runHour}, issued ${new Date(inputs.forecast.issued * 1000).toISOString()}`,
+  cap0: caps[0]?.identifier ?? null,
+  cap1: caps[1]?.identifier ?? null,
+  cap2: caps[2]?.identifier ?? null,
+  obs: inputs.obs ? new Date(inputs.obs.t * 1000).toISOString() : null,
+};
+const sources: Record<string, SourceStatus> = Object.fromEntries(
+  SOURCES.map(s => {
+    const r = results.get(s.key);
+    return [
+      s.key,
+      {
+        version: versions[s.key],
+        fetchedAt: r?.state.fetchedAt ?? null,
+        stale: r?.status !== 'fresh' && r?.status !== 'unchanged',
+      },
+    ];
+  }),
+);
+
+const { output, missing } = buildOutput(inputs, locations, now, sources);
+if (missing.length) console.warn(`no forecast for ${missing.length} location(s): ${missing.join(', ')}`);
+const written = writeOutput(args.out, output);
+console.log(
+  `wrote ${written.files} files (${Math.round(written.bytes / 1024)} KB) to ${args.out}; largest ${written.largest.path} ${written.largest.bytes} B`,
+);
+console.log(`output-hash ${written.hash}`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `hash=${written.hash}\n`);

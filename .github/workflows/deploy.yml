@@ -1,0 +1,94 @@
+name: Update weather data and deploy
+
+on:
+  # Minutes 3, 13, ..., 53: avoids the top of the hour, when GitHub delays scheduled jobs most
+  schedule:
+    - cron: "3-59/10 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # ETags, last good XML bodies and the hash of the last deployed data
+      - name: Restore pipeline state
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache
+          key: pipeline-${{ github.run_id }}
+          restore-keys: pipeline-
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Fetch DHMZ feeds and build JSON
+        id: pipeline
+        run: pnpm pipeline --out app/public/data
+
+      - name: Decide whether to deploy
+        id: decide
+        run: |
+          current="${{ steps.pipeline.outputs.hash }}-${{ github.sha }}"
+          previous="$(cat .cache/deployed.sha 2>/dev/null || true)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$current" = "$previous" ]; then
+            echo "Data and code unchanged since the last deploy"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+
+      - name: Lint, typecheck and test
+        if: github.event_name != 'schedule'
+        run: pnpm lint && pnpm typecheck && pnpm test
+
+      - name: Build app
+        if: steps.decide.outputs.deploy == 'true'
+        run: pnpm build && pnpm size
+
+      - if: steps.decide.outputs.deploy == 'true'
+        uses: actions/configure-pages@v6
+
+      - if: steps.decide.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.decide.outputs.deploy == 'true'
+        uses: actions/deploy-pages@v5
+
+      - name: Remember the deployed data
+        if: steps.deployment.outcome == 'success'
+        run: echo "${{ steps.decide.outputs.current }}" > .cache/deployed.sha
+
+      - name: Save pipeline state
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: .cache
+          key: pipeline-${{ github.run_id }}
