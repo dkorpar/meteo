@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import tailwindcss from '@tailwindcss/vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
@@ -46,6 +47,7 @@ export default defineConfig(({ mode }) => ({
   server: mode === 'https' && trustedCert ? { https: { cert: readFileSync(cert), key: readFileSync(key) } } : undefined,
   plugins: [
     react(),
+    tailwindcss(),
     csp,
     mode === 'https' && !trustedCert && basicSsl(),
     VitePWA({

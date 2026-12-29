@@ -1,26 +1,30 @@
 import { type ComponentType, lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { DayDrawer } from './components/DayDrawer.tsx';
 import { LocationsPanel } from './components/LocationsPanel.tsx';
 import { MainScreen } from './components/MainScreen.tsx';
-import { SearchSheet } from './components/SearchSheet.tsx';
-import { SettingsSheet } from './components/SettingsSheet.tsx';
+import { cx } from './lib/cx.ts';
 import { loadLocations, nearest } from './lib/locations.ts';
+import { platform } from './lib/platform.ts';
 import { startClock, tick } from './state/clock.ts';
 import { clearHere, codeOf, pagesOf, places, setHere } from './state/places.ts';
 import { useStore } from './state/store.ts';
-import { closeLayers, isOpen, ui } from './state/ui.ts';
+import { isOpen, ui } from './state/ui.ts';
 import { refreshAll } from './state/weather.ts';
 
 // A failed chunk after a deploy means the old version is gone: reload once into the new one
-const CroatiaPage = lazy<ComponentType>(() =>
-  import('./components/CroatiaPage.tsx').catch(() => {
-    if (!sessionStorage.getItem('meteo.reloaded')) {
-      sessionStorage.setItem('meteo.reloaded', '1');
-      location.reload();
-    }
-    return { default: () => null };
-  }),
-);
+const lazyChunk = (load: () => Promise<{ default: ComponentType }>) =>
+  lazy<ComponentType>(() =>
+    load().catch(() => {
+      if (!sessionStorage.getItem('meteo.reloaded')) {
+        sessionStorage.setItem('meteo.reloaded', '1');
+        location.reload();
+      }
+      return { default: () => null };
+    }),
+  );
+
+const CroatiaPage = lazyChunk(() => import('./components/CroatiaPage.tsx'));
+// Rendered right away, so the sheets load just after the first paint and are ready before a tap
+const Sheets = lazyChunk(() => import('./components/Sheets.tsx'));
 
 const REFRESH_MS = 10 * 60_000;
 
@@ -93,10 +97,9 @@ export function App() {
     if (key) refreshAll(key.split('|'));
   }, [key]);
 
-  const sheetOpen = isOpen(u, 'day') || isOpen(u, 'settings') || isOpen(u, 'search');
-
   return (
-    <div className={`screen${u.open.length ? ' layer-open' : ''}`}>
+    // k-ios / k-material turn on Konsta's platform styles; safe-areas sets the --k-safe-area-* insets
+    <div className={cx('safe-areas fixed inset-0 overflow-hidden', platform === 'ios' ? 'k-ios' : 'k-material')}>
       <MainScreen onRefresh={refresh} />
       <LocationsPanel />
       {croatiaMounted && (
@@ -104,16 +107,9 @@ export function App() {
           <CroatiaPage />
         </Suspense>
       )}
-      <button
-        type="button"
-        className={`backdrop${sheetOpen ? ' open' : ''}`}
-        aria-label="Close"
-        tabIndex={-1}
-        onClick={() => closeLayers('day', 'settings', 'search')}
-      />
-      <DayDrawer />
-      <SettingsSheet />
-      <SearchSheet />
+      <Suspense fallback={null}>
+        <Sheets />
+      </Suspense>
     </div>
   );
 }

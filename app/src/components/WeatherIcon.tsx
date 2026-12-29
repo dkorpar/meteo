@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { type Group, groupOf, isNight } from '../../../shared/symbols.ts';
+import { cx } from '../lib/cx.ts';
 import { LABEL } from '../lib/theme.ts';
 
 const SLUG: Record<Group, [day: string, night: string]> = {
@@ -47,7 +48,8 @@ export function WeatherIcon({ symbol, size, animated = false, day = false, class
   const group = groupOf(symbol);
   return (
     <img
-      className={className}
+      // Small static icons get a soft edge on light backgrounds
+      className={cx(className, !animated && 'on-light:icon-edge')}
       src={iconUrl(group, !day && isNight(symbol), animated && !reduce)}
       width={size}
       height={size}

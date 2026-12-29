@@ -34,7 +34,7 @@ export const CountyMap = memo(function CountyMap({ levels, selected = null, onSe
             key={c.emma}
             d={c.d}
             fill={LEVEL[level].colour}
-            className={c.emma === selected ? 'on' : undefined}
+            data-on={c.emma === selected || undefined}
             onClick={onSelect ? () => onSelect(c.emma) : undefined}
           >
             <title>{`${c.name}: ${LEVEL[level].name}`}</title>

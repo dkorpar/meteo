@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { groupOf, isNight } from '../../../shared/symbols.ts';
+import { cx } from '../lib/cx.ts';
 import { attachDrag } from '../lib/drag.ts';
 import { currentIndex } from '../lib/forecast.ts';
 import { themeFor, themeVars } from '../lib/theme.ts';
 import { clock } from '../state/clock.ts';
 import { codeOf, HERE, pagesOf, places, select, selectedPage } from '../state/places.ts';
 import { useStore } from '../state/store.ts';
+import { ui } from '../state/ui.ts';
 import { fileFor, weather } from '../state/weather.ts';
 import { Arrow, Spinner } from './glyphs.tsx';
 import { LocationView } from './LocationView.tsx';
@@ -94,7 +96,7 @@ export function MainScreen({ onRefresh }: Props) {
     const detach = attachDrag(el, {
       start: d => {
         startTop = el.scrollTop;
-        inHours = !!d.target?.closest('.hours');
+        inHours = !!d.target?.closest('[data-hours]');
         return !live.current.refreshing;
       },
       move: d => {
@@ -137,7 +139,7 @@ export function MainScreen({ onRefresh }: Props) {
     });
 
     const onKey = (e: KeyboardEvent) => {
-      if (document.querySelector('.layer-open') || (e.target as Element | null)?.closest('input')) return;
+      if (ui.get().open.length || (e.target as Element | null)?.closest('input')) return;
       if (e.key === 'ArrowLeft') slideTo(-1);
       if (e.key === 'ArrowRight') slideTo(1);
     };
@@ -149,22 +151,48 @@ export function MainScreen({ onRefresh }: Props) {
   }, []);
 
   return (
-    <div className={`main${theme.light ? ' light' : ''}`} style={themeVars(theme)}>
-      <div className="glow" />
-      <div ref={ptrRef} className={`ptr${refreshing ? ' spinning' : ''}`} aria-hidden={!refreshing} role="status">
+    <div
+      className={cx(
+        'absolute inset-0 bg-(--bg) text-(--fg) transition-[background-color,color] duration-500',
+        theme.light && 'light',
+      )}
+      style={themeVars(theme)}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_55%_at_15%_0%,var(--glow),transparent_70%)]" />
+      <div
+        ref={ptrRef}
+        className={cx(
+          'pointer-events-none absolute top-[calc(var(--k-safe-area-top)+14px)] left-1/2 z-1 -translate-x-1/2 rotate-(--turn) opacity-0',
+          refreshing && 'animate-[spin_0.8s_linear_infinite]',
+        )}
+        aria-hidden={!refreshing}
+        role="status"
+      >
         <Spinner />
         {refreshing && <span className="sr-only">Refreshing</span>}
       </div>
-      <div ref={scrollRef} className="scroll">
+      <div
+        ref={scrollRef}
+        className="no-scrollbar absolute inset-0 touch-pan-y select-none overflow-y-auto overscroll-y-contain px-5 pt-[calc(var(--k-safe-area-top)+6px)] pb-[calc(var(--k-safe-area-bottom)+64px)]"
+      >
         <LocationView page={page} code={code} />
       </div>
       {pages.length > 1 && (
-        <div className="pager" aria-hidden="true">
+        <div
+          className="absolute bottom-[calc(var(--k-safe-area-bottom)+12px)] left-1/2 z-3 flex -translate-x-1/2 items-center gap-[7px] rounded-full bg-(--card) px-[11px] py-[7px] backdrop-blur-[14px]"
+          aria-hidden="true"
+        >
           {pages.map(k =>
             k === HERE ? (
-              <Arrow key={k} size={9} className={k === page ? 'on' : ''} />
+              <Arrow key={k} size={9} className={k === page ? 'opacity-85' : 'opacity-35'} />
             ) : (
-              <i key={k} className={k === page ? 'on' : ''} />
+              <i
+                key={k}
+                className={cx(
+                  'size-1.5 rounded-full bg-current transition-opacity',
+                  k === page ? 'opacity-85' : 'opacity-28',
+                )}
+              />
             ),
           )}
         </div>

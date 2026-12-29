@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { displayName } from '../../../shared/names.ts';
 import { groupOf, isNight } from '../../../shared/symbols.ts';
 import { zagrebDate } from '../../../shared/zagreb-time.ts';
+import { cx } from '../lib/cx.ts';
 import { attachDrag } from '../lib/drag.ts';
 import { currentIndex, levelsByArea, todayWarnings, visibleDays } from '../lib/forecast.ts';
 import { deg } from '../lib/format.ts';
@@ -18,6 +19,7 @@ import { Arrow, Plus } from './glyphs.tsx';
 import { WeatherIcon } from './WeatherIcon.tsx';
 
 const DELETE_WIDTH = 88;
+const CARD = 'relative flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left';
 
 export function LocationsPanel() {
   const u = useStore(ui);
@@ -34,26 +36,34 @@ export function LocationsPanel() {
 
   return (
     <section
-      className={`cities${open ? ' open' : ''}${u.editing ? ' editing' : ''}`}
+      className={cx(
+        'absolute inset-0 z-4 flex flex-col bg-paper px-4 pt-(--k-safe-area-top) text-ink transition-transform duration-[380ms] ease-sheet',
+        !open && 'translate-y-full',
+      )}
       aria-label="Locations"
       aria-hidden={!open}
       inert={!open}
     >
-      <div className="panel-head">
-        <h2>Locations</h2>
-        <div className="actions">
-          <button type="button" className="textbtn" onClick={() => updateUi({ editing: !u.editing })}>
+      <div className="mx-1 mt-3.5 mb-3 flex items-center justify-between">
+        <h2 className="font-bold text-[30px]">Locations</h2>
+        <div className="flex items-center gap-3">
+          <button type="button" className={TEXT_BUTTON} onClick={() => updateUi({ editing: !u.editing })}>
             {u.editing ? 'Done' : 'Edit'}
           </button>
-          <button type="button" className="roundbtn" onClick={() => openLayer('search')} aria-label="Add a location">
+          <button
+            type="button"
+            className="grid size-9 place-items-center rounded-full bg-chip"
+            onClick={() => openLayer('search')}
+            aria-label="Add a location"
+          >
             <Plus />
           </button>
-          <button type="button" className="textbtn" onClick={() => closeLayers('locations')}>
+          <button type="button" className={TEXT_BUTTON} onClick={() => closeLayers('locations')}>
             Close
           </button>
         </div>
       </div>
-      <div className="list">
+      <div className="no-scrollbar flex-1 select-none overflow-y-auto overscroll-contain pb-[calc(var(--k-safe-area-bottom)+30px)]">
         <CroatiaCard />
         {pages.map(k => (
           <LocationCard
@@ -65,7 +75,7 @@ export function LocationsPanel() {
             onRemove={remove}
           />
         ))}
-        <p className="hint">
+        <p className="mt-1 text-center text-[#8a8c92] text-[12px]">
           Swipe a location left to delete it.
           {p.here ? '' : ' Allow location access to add “My location”.'}
         </p>
@@ -73,6 +83,8 @@ export function LocationsPanel() {
     </section>
   );
 }
+
+const TEXT_BUTTON = 'py-1 font-semibold text-[16px]';
 
 function CroatiaCard() {
   const w = useStore(weather);
@@ -84,20 +96,29 @@ function CroatiaCard() {
     if (!u.editing) openLayer('croatia', { croatiaDay: 0, croatiaCounty: null });
   };
   return (
-    <div className="rowwrap fixed">
-      <button type="button" className="city croatia" onClick={open}>
+    <div className="relative mb-2.5 overflow-hidden rounded-xl">
+      <button type="button" data-testid="croatia" className={cx(CARD, 'bg-croatia text-white')} onClick={open}>
         <span>
-          <span className="nm">Croatia</span>
-          <span className="sub">Radar · Warnings</span>
-          <span className="cd">
+          <span className={NAME}>Croatia</span>
+          <span className={SUB}>Radar · Warnings</span>
+          <span className={COND}>
             {areas ? `⚠︎ Warnings in ${areas} ${areas === 1 ? 'county' : 'counties'} today` : 'No warnings today'}
           </span>
         </span>
-        {isOpen(u, 'locations') && <CountyMap className="mini" levels={levels} />}
+        {isOpen(u, 'locations') && (
+          <CountyMap
+            className="h-[70px] w-[92px] flex-none [&_path]:stroke-6 [&_path]:stroke-croatia"
+            levels={levels}
+          />
+        )}
       </button>
     </div>
   );
 }
+
+const NAME = 'flex items-center gap-1.5 font-semibold text-[19px]';
+const SUB = 'mt-0.5 block text-[12.5px] opacity-70';
+const COND = 'mt-3.5 block text-[13px]';
 
 interface CardProps {
   page: string;
@@ -164,16 +185,26 @@ function LocationCard({ page, code, selected, openRow, onRemove }: CardProps) {
   };
 
   return (
-    <div className={`rowwrap${removable ? '' : ' fixed'}`}>
+    <div className={cx('relative mb-2.5 overflow-hidden rounded-xl', removable && 'bg-danger')}>
       {removable && (
-        <button type="button" className="del" tabIndex={-1} onClick={() => onRemove(code)}>
+        <button
+          type="button"
+          className="absolute inset-y-0 right-0 w-[88px] font-semibold text-[15px] text-white"
+          tabIndex={-1}
+          onClick={() => onRemove(code)}
+        >
           Delete
         </button>
       )}
       {/* biome-ignore lint/a11y/useSemanticElements: the card contains the Edit-mode remove button, and buttons can't nest */}
       <div
         ref={card}
-        className={`city${selected ? ' sel' : ''}${theme.light ? ' lightbg' : ''}`}
+        className={cx(
+          CARD,
+          'touch-pan-y transition-transform duration-200 ease-out',
+          selected && 'shadow-[inset_0_0_0_2px_rgba(27,26,31,0.5)]',
+          theme.light && 'light',
+        )}
         style={{ background: theme.bg, color: theme.fg }}
         role="button"
         tabIndex={0}
@@ -185,11 +216,14 @@ function LocationCard({ page, code, selected, openRow, onRemove }: CardProps) {
           }
         }}
       >
-        <div className="left">
+        <div className="flex items-center">
           {removable && (
             <button
               type="button"
-              className="rm"
+              className={cx(
+                'mr-2.5 size-6 flex-none rounded-full bg-danger p-0 text-[16px] text-white leading-6',
+                u.editing ? 'block' : 'hidden',
+              )}
               aria-label={`Remove ${name}`}
               onClick={e => {
                 e.stopPropagation();
@@ -200,26 +234,26 @@ function LocationCard({ page, code, selected, openRow, onRemove }: CardProps) {
             </button>
           )}
           <div>
-            <div className="nm">
+            <div className={NAME}>
               {page === HERE && <Arrow size={14} />}
               {page === HERE ? 'My location' : name}
             </div>
-            <div className="sub">
+            <div className={SUB}>
               {page === HERE ? `${name} · ` : ''}
               {loc?.county ?? ''}
             </div>
-            <div className="cd">
+            <div className={COND}>
               {view?.cur ? LABEL[groupOf(view.cur[2])] : '–'}
               {view?.warn ? ' · ⚠︎ warning' : ''}
             </div>
           </div>
         </div>
         {view?.cur && (
-          <div className="right">
-            <WeatherIcon symbol={view.cur[2]} size={44} decorative />
-            <div className="tp">{deg(view.cur[1], s.unit)}</div>
+          <div className="flex flex-col items-end text-right">
+            <WeatherIcon className="-mt-1.5 -mr-1 size-11" symbol={view.cur[2]} size={44} decorative />
+            <div className="font-light text-[34px] leading-none tabular-nums">{deg(view.cur[1], s.unit)}</div>
             {view.today && (
-              <div className="hlr">
+              <div className="mt-1 text-[12.5px] opacity-75">
                 L {deg(view.today.lo, s.unit)} · H {deg(view.today.hi, s.unit)}
               </div>
             )}

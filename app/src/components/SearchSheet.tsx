@@ -5,7 +5,7 @@ import { useStore } from '../state/store.ts';
 import { closeLayers, isOpen, ui } from '../state/ui.ts';
 import { loadLocation } from '../state/weather.ts';
 import { SearchGlyph } from './glyphs.tsx';
-import { Sheet } from './Sheet.tsx';
+import { Sheet, SheetHeader } from './Sheet.tsx';
 
 const MAX_RESULTS = 80;
 
@@ -35,14 +35,15 @@ export function SearchSheet() {
   };
 
   return (
-    <Sheet id="search" label="Add a location" open={open} onClose={() => closeLayers('search')}>
-      <div className="panel-head">
-        <h2>Add a location</h2>
-        <button type="button" className="textbtn" onClick={() => closeLayers('search')}>
-          Cancel
-        </button>
-      </div>
-      <label className="searchbox">
+    <Sheet
+      id="search"
+      label="Add a location"
+      open={open}
+      onClose={() => closeLayers('search')}
+      className="flex h-[calc(100%-var(--k-safe-area-top)-40px)] flex-col text-ink"
+    >
+      <SheetHeader title="Add a location" action="Cancel" onAction={() => closeLayers('search')} />
+      <label className="mb-2 flex items-center gap-2 rounded-xl bg-well px-3 py-2.5">
         <SearchGlyph />
         <input
           ref={input}
@@ -53,17 +54,26 @@ export function SearchSheet() {
           autoComplete="off"
           enterKeyHint="search"
           aria-label="Search DHMZ locations"
+          className="flex-1 bg-transparent text-[16px] outline-none"
         />
       </label>
-      <div className="count">{list ? `${hits.length} of ${list.length} locations` : 'Loading…'}</div>
-      <div className="results">
+      <div className="mx-1 mt-0.5 mb-1.5 text-subtle text-[12px]">
+        {list ? `${hits.length} of ${list.length} locations` : 'Loading…'}
+      </div>
+      <div className="no-scrollbar -mx-5 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(var(--k-safe-area-bottom)+30px)]">
         {hits.slice(0, MAX_RESULTS).map(l => (
-          <button type="button" className="result" key={l.code} onClick={() => add(l.code)}>
+          <button
+            type="button"
+            data-testid="result"
+            className="flex w-full items-center justify-between border-rule border-b px-1 py-[11px] text-left"
+            key={l.code}
+            onClick={() => add(l.code)}
+          >
             <span>
-              <b>{l.name}</b>
-              <small>{l.county}</small>
+              <b className="block font-medium text-[16px]">{l.name}</b>
+              <small className="text-[12.5px] text-subtle">{l.county}</small>
             </span>
-            {p.saved.includes(l.code) && <span className="added">Added</span>}
+            {p.saved.includes(l.code) && <span className="text-[13px] text-subtle">Added</span>}
           </button>
         ))}
       </div>

@@ -35,25 +35,29 @@ afterEach(cleanup);
 describe('main screen', () => {
   it('shows the current step, L before H and the stats', () => {
     const { container } = show(file());
-    expect(container.querySelector('.temp')?.textContent).toBe('5°');
-    expect(container.querySelector('.hl')?.textContent).toBe('L 4° · H 12°');
-    expect(container.querySelector('.hour .t')?.textContent).toBe('Now');
-    expect([...container.querySelectorAll('.stat .v')].map(e => e.textContent)).toEqual(['SE 2 m/s', '67%', '40%']);
-    expect(container.querySelectorAll('.hour')).toHaveLength(25);
+    expect(container.querySelector('[data-testid=temp]')?.textContent).toBe('5°');
+    expect(container.querySelector('[data-testid=hl]')?.textContent).toBe('L 4° · H 12°');
+    expect(container.querySelector('[data-testid=hour-time]')?.textContent).toBe('Now');
+    expect([...container.querySelectorAll('[data-testid=stat-value]')].map(e => e.textContent)).toEqual([
+      'SE 2 m/s',
+      '67%',
+      '40%',
+    ]);
+    expect(container.querySelectorAll('[data-testid=hour]')).toHaveLength(25);
   });
 
   it('reserves the hourly rain line only when an hour has one', () => {
-    expect(show(file()).container.querySelectorAll('.hour .p')).toHaveLength(0);
+    expect(show(file()).container.querySelectorAll('[data-testid=hour-pop]')).toHaveLength(0);
     cleanup();
     const wet = file({ steps: [hour(0), hour(1, 30), ...Array.from({ length: 20 }, (_, h) => hour(h + 2))] });
-    const p = [...show(wet).container.querySelectorAll('.hour .p')].map(e => e.textContent);
+    const p = [...show(wet).container.querySelectorAll('[data-testid=hour-pop]')].map(e => e.textContent);
     expect(p).toHaveLength(22);
     expect(p.slice(0, 2)).toEqual(['', '30%']);
   });
 
   it('hides the 7-day rain chance below 10 %', () => {
     const dry = file({ days: [{ date: '2026-12-29', lo: 1, hi: 2, pop: 0, mm: 0, symbol: '1' }] });
-    expect(show(dry).container.querySelector('.day .rain')?.textContent).toBe('');
+    expect(show(dry).container.querySelector('[data-testid=day] [data-testid=rain]')?.textContent).toBe('');
   });
 
   it.each([
@@ -68,8 +72,8 @@ describe('main screen', () => {
         { ...w, level: 2, type: 'Rain' },
       ],
     });
-    const card = show(f).container.querySelector('.alert');
-    expect(card?.className).toContain(style);
+    const card = show(f).container.querySelector('[data-testid=alert]');
+    expect(card?.getAttribute('data-style')).toBe(style);
     expect(card?.textContent).toContain('+1 more');
   });
 
@@ -77,12 +81,12 @@ describe('main screen', () => {
     const f = file({
       warnings: [{ area: 'HR027', level: 2, type: 'Wind', title: 'x', onset: now - 7200, expires: now - 60 }],
     });
-    expect(show(f).container.querySelector('.alert')).toBeNull();
+    expect(show(f).container.querySelector('[data-testid=alert]')).toBeNull();
   });
 
   it('shows the stale line for an old forecast', () => {
     const { container } = show(file({ run: { hour: 0, issued: now - 7 * 3600 } }));
-    expect(container.querySelector('.credit.stale')?.textContent).toBe('Forecast from 07:30');
+    expect(container.querySelector('[data-testid=stale]')?.textContent).toBe('Forecast from 07:30');
   });
 });
 

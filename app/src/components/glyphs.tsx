@@ -22,7 +22,7 @@ export const Arrow = ({ size = 15, className }: Props) => (
 
 export const Chevron = () => (
   <svg
-    className="chev"
+    className="opacity-55"
     width="12"
     height="12"
     viewBox="0 0 24 24"
@@ -145,7 +145,10 @@ export const Spinner = () => (
 
 /** Rain probability with a small filled umbrella; empty below 10 % (keeps the grid column). */
 export const RainChance = ({ pop }: { pop: number }) => (
-  <span className="rain">
+  <span
+    data-testid="rain"
+    className="flex items-center justify-end gap-1 font-semibold text-(--pop) text-[13px] tabular-nums"
+  >
     {pop >= 10 && (
       <>
         <Umbrella size={13} />
