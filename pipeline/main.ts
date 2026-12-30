@@ -5,7 +5,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import type { SourceStatus, StaticLocation } from '../shared/types.ts';
 import { type AirResult, fetchAir, parseBundle } from './air/fetch.ts';
-import { newestTime, readBundle, shiftBundle } from './air/parse.ts';
+import { newestTime, placesById, readBundle, type StationPlace, shiftBundle } from './air/parse.ts';
 import { buildOutput, type Inputs, shiftInputs } from './build/output.ts';
 import { writeOutput } from './build/write.ts';
 import { type FetchResult, fetchSource } from './fetch.ts';
@@ -27,6 +27,9 @@ const nowSec = () => Math.floor(Date.now() / 1000);
 const locations = JSON.parse(
   readFileSync(new URL('../app/src/static/locations.json', import.meta.url), 'utf8'),
 ) as StaticLocation[];
+const stationPlaces = placesById(
+  JSON.parse(readFileSync(new URL('./air/stations.json', import.meta.url), 'utf8')) as StationPlace[],
+);
 
 async function load(): Promise<{ results: Map<SourceKey, FetchResult>; air: AirResult }> {
   const results = new Map<SourceKey, FetchResult>();
@@ -94,7 +97,7 @@ let inputs: Inputs = {
   forecast: parseForecast7d(forecastXml),
   caps,
   obs: obsXml ? parseObservations(obsXml) : null,
-  air: readBundle(airBundle, now),
+  air: readBundle(airBundle, now, stationPlaces),
 };
 
 if (args.fixtures) {

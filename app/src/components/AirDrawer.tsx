@@ -12,6 +12,7 @@ import {
   pollutantLabel,
   primaryAir,
   stationLine,
+  stationTitle,
 } from '../lib/air.ts';
 import { cx } from '../lib/cx.ts';
 import { currentIndex } from '../lib/forecast.ts';
@@ -76,7 +77,7 @@ export function AirDrawer() {
             <div className="pb-3 text-center">
               <AqiGauge aqi={station.aqi} />
               <b data-testid="air-station" className="mt-9 block font-semibold text-[15px]">
-                {station.name}
+                {stationTitle(station)}
               </b>
               <small className="text-[13px] opacity-75">
                 Mostly {pollutantLabel(station.main)} · {measured(station.t, now, s.clock)}
@@ -238,7 +239,7 @@ function Stations({ list, selected }: { list: AirStation[]; selected: number }) 
           <AqiBadge aqi={s.aqi} size={30} />
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-2">
-              <b className="truncate font-semibold text-[15px]">{s.name}</b>
+              <b className="truncate font-semibold text-[15px]">{stationTitle(s)}</b>
               {i === 0 && (
                 <span
                   data-testid="air-primary"

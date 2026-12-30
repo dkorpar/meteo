@@ -59,6 +59,10 @@ describe('air-quality card', () => {
     expect(card?.querySelector('[data-testid=air-category]')?.textContent).toBe('Unhealthy for sensitive groups');
     expect(card?.querySelector('[data-testid=aqi-badge]')?.getAttribute('data-colour')).toBe('#F99049');
     expect(card?.textContent).toContain('Mirogojska cesta · 2.2 km');
+    const known = show(file([station({ district: 'Gornji grad - Medveščak' })])).container;
+    expect(known.querySelector('[data-testid=air]')?.textContent).toContain(
+      'Mirogojska cesta · Gornji grad - Medveščak · 2.2 km',
+    );
     expect(card?.getAttribute('aria-label')).toBe('Air quality 111, Unhealthy for sensitive groups. Open details');
   });
 
@@ -100,6 +104,7 @@ describe('air-quality drawer', () => {
     station({
       id: 155,
       name: 'Zagreb-1',
+      district: 'Trnje',
       kind: 'traffic',
       km: 1.4,
       aqi: 135,
@@ -135,9 +140,11 @@ describe('air-quality drawer', () => {
     const rows = [...c.querySelectorAll('[data-testid=air-row]')] as HTMLElement[];
     expect(rows.map(r => r.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
     expect(rows[0]?.querySelector('[data-testid=air-primary]')).not.toBeNull();
+    expect(rows[1]?.textContent).toContain('Zagreb-1 · Trnje');
     expect(rows[1]?.textContent).toContain('Traffic · urban · 1.4 km');
     act(() => fireEvent.click(rows[1] as HTMLElement));
     expect(c.querySelector('[data-testid=air-aqi]')?.textContent).toBe('135');
+    expect(c.querySelector('[data-testid=air-station]')?.textContent).toBe('Zagreb-1 · Trnje');
     expect([...c.querySelectorAll('[data-testid=ring]')].map(r => r.getAttribute('data-pollutant'))).toEqual([
       'PM2.5',
       'SO₂',

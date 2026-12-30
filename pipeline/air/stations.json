@@ -1,0 +1,616 @@
+[
+  {
+    "id": 14,
+    "name": "Zajci",
+    "address": "Svetinčići, 52333 Zajci",
+    "district": "Zajci",
+    "lat": 45.204147,
+    "lon": 14.07076
+  },
+  {
+    "id": 20,
+    "name": "Čambarelići",
+    "address": "52333 Čambarelići",
+    "district": "Čambarelići",
+    "lat": 45.18133,
+    "lon": 14.101011
+  },
+  {
+    "id": 37,
+    "name": "Zoljan",
+    "address": "Ulica svete Katarine, 31513 Našice",
+    "district": "Zoljan",
+    "lat": 45.472441,
+    "lon": 18.039125
+  },
+  {
+    "id": 38,
+    "name": "Vrhovec",
+    "address": "Vrhovec / Vinogradi, 10000 Zagreb",
+    "district": "Črnomerec",
+    "lat": 45.81796,
+    "lon": 15.94795,
+    "from": "portal"
+  },
+  {
+    "id": 40,
+    "name": "Koromačno",
+    "address": "52222 Brovinje",
+    "district": "Brovinje",
+    "lat": 44.980422,
+    "lon": 14.122108
+  },
+  {
+    "id": 41,
+    "name": "Ksaverska cesta",
+    "address": "Institut za medicinska istraživanja i medicinu rada, Ksaverska cesta 2, 10000 Zagreb",
+    "district": "Gornji grad - Medveščak",
+    "lat": 45.835389,
+    "lon": 15.978416
+  },
+  {
+    "id": 101,
+    "name": "Đorđićeva ulica (Poliklinika za zaštitu djece i mladih Grada Zagreba)",
+    "address": "Poliklinika za zaštitu djece i mladih grada Zagreba, Đorđićeva ulica 26, 10000 Zagreb",
+    "district": "Donji grad",
+    "lat": 45.810528,
+    "lon": 15.984666
+  },
+  {
+    "id": 102,
+    "name": "Pešćenica",
+    "address": "Tehnička škola Ruđera Boškovića, Getaldićeva ulica 4, 10000 Zagreb",
+    "district": "Peščenica - Žitnjak",
+    "lat": 45.804278,
+    "lon": 16.026499
+  },
+  {
+    "id": 118,
+    "name": "Susedgrad (Rasadnik Zrinjevac)",
+    "address": "Rasadnik Zrinjevac, Jankomir, 10090 Zagreb",
+    "district": "Stenjevec",
+    "lat": 45.810139,
+    "lon": 15.879138,
+    "from": "portal"
+  },
+  {
+    "id": 155,
+    "name": "ZAGREB-1",
+    "address": "Miramarska cesta, 10116 Zagreb",
+    "district": "Trnje",
+    "lat": 45.800492,
+    "lon": 15.974277
+  },
+  {
+    "id": 156,
+    "name": "ZAGREB-2",
+    "address": "Maksimirska cesta / Ulica Dragutina Mandla, 10000 Zagreb",
+    "district": "Maksimir",
+    "lat": 45.823716,
+    "lon": 16.035825,
+    "from": "portal"
+  },
+  {
+    "id": 157,
+    "name": "ZAGREB-3",
+    "address": "Sarajevska ulica / Kauzlarićev prilaz, 10000 Zagreb",
+    "district": "Novi Zagreb - istok",
+    "lat": 45.764947,
+    "lon": 16.006469,
+    "from": "portal"
+  },
+  {
+    "id": 159,
+    "name": "RIJEKA-2",
+    "address": "Ulica Franje Belulovića 39A, 51111 Rijeka",
+    "district": "Sušak",
+    "lat": 45.320794,
+    "lon": 14.483511,
+    "from": "portal"
+  },
+  {
+    "id": 160,
+    "name": "OSIJEK-1",
+    "address": "Ulica kneza Trpimira / Europska avenija, 31000 Osijek",
+    "district": "Tvrđa",
+    "lat": 45.558792,
+    "lon": 18.698769,
+    "from": "portal"
+  },
+  {
+    "id": 161,
+    "name": "KUTINA-1",
+    "address": "Ulica Petra Preradovića, 44320 Kutina",
+    "district": "Sečevine",
+    "lat": 45.479055,
+    "lon": 16.780666,
+    "from": "portal"
+  },
+  {
+    "id": 162,
+    "name": "SISAK-1",
+    "address": "Ulica Marijana Cvetkovića, 44010 Sisak",
+    "district": "Caprag",
+    "lat": 45.458125,
+    "lon": 16.388355,
+    "from": "portal"
+  },
+  {
+    "id": 165,
+    "name": "SLAVONSKI BROD-1",
+    "address": "Sportski aerodrom Jelas, Ulica Pavla Šubića, 35000 Slavonski Brod",
+    "district": "Jelas",
+    "lat": 45.159472,
+    "lon": 17.9951
+  },
+  {
+    "id": 168,
+    "name": "Split-1",
+    "address": "Ulica slobode, 21103 Split",
+    "district": "Gripe",
+    "lat": 43.510653,
+    "lon": 16.449341
+  },
+  {
+    "id": 173,
+    "name": "AMS1 Kaštel Sućurac",
+    "address": "Ulica dr. Ante Starčevića 74c, 21212 Kaštela",
+    "district": "Kaštel Sućurac",
+    "lat": 43.548119,
+    "lon": 16.434961
+  },
+  {
+    "id": 179,
+    "name": "AMS2 Sveti Kajo",
+    "address": "Ulica don Frane Bulića, 21285 Solin",
+    "district": "Sveti Kajo",
+    "lat": 43.545905,
+    "lon": 16.467835
+  },
+  {
+    "id": 180,
+    "name": "Ripenda",
+    "address": "Ripenda Verbanci, 52230 Labin",
+    "district": "Ripenda Verbanci",
+    "lat": 45.10975,
+    "lon": 14.138972,
+    "from": "portal"
+  },
+  {
+    "id": 189,
+    "name": "Sv. Katarina",
+    "address": "Sveta Katarina, 52332 Pićan",
+    "district": "Pićan",
+    "lat": 45.173444,
+    "lon": 14.045333,
+    "from": "portal"
+  },
+  {
+    "id": 190,
+    "name": "Plomin",
+    "address": "D66, 52234 Plomin",
+    "district": "Plomin",
+    "lat": 45.139583,
+    "lon": 14.179138
+  },
+  {
+    "id": 191,
+    "name": "Klavar",
+    "address": "Klavar, 52234 Plomin Luka",
+    "district": "Plomin Luka",
+    "lat": 45.134305,
+    "lon": 14.167166,
+    "from": "portal"
+  },
+  {
+    "id": 215,
+    "name": "Kostrena - Martinšćica",
+    "address": "D8, 51109 Kostrena",
+    "district": "Kostrena",
+    "lat": 45.313333,
+    "lon": 14.482777
+  },
+  {
+    "id": 221,
+    "name": "Urinj",
+    "address": "Urinj, 51222 Kostrena",
+    "district": "Kostrena",
+    "lat": 45.288611,
+    "lon": 14.528333
+  },
+  {
+    "id": 224,
+    "name": "Paveki",
+    "address": "Perovići, 51221 Kostrena",
+    "district": "Kostrena",
+    "lat": 45.294166,
+    "lon": 14.513889
+  },
+  {
+    "id": 232,
+    "name": "Viškovo - Marišćina",
+    "address": "Garići, 51215 Marčelji",
+    "district": "Marčelji",
+    "lat": 45.402222,
+    "lon": 14.388333
+  },
+  {
+    "id": 243,
+    "name": "Krasica",
+    "address": "51224 Krasica",
+    "district": "Krasica",
+    "lat": 45.308333,
+    "lon": 14.551667
+  },
+  {
+    "id": 245,
+    "name": "Krešimirova ul.",
+    "address": "Krešimirova ulica, 51116 Rijeka",
+    "district": "Potok",
+    "lat": 45.331666,
+    "lon": 14.425555
+  },
+  {
+    "id": 246,
+    "name": "Vrh Martinšćice",
+    "address": "Vrh Martinšćice, 51221 Kostrena",
+    "district": "Kostrena",
+    "lat": 45.311389,
+    "lon": 14.487222
+  },
+  {
+    "id": 255,
+    "name": "KOPAČKI RIT",
+    "address": "Kompleks “Dvorac Tikveš”, Titov dvorac, 31329 Lug",
+    "district": "Lug",
+    "lat": 45.698027,
+    "lon": 18.834639
+  },
+  {
+    "id": 256,
+    "name": "DESINIĆ",
+    "address": "49216 Desinić",
+    "district": "Desinić",
+    "lat": 46.169055,
+    "lon": 15.660639
+  },
+  {
+    "id": 257,
+    "name": "PLITVIČKA JEZERA",
+    "address": "53231 Poljanak",
+    "district": "Poljanak",
+    "lat": 44.899333,
+    "lon": 15.609778
+  },
+  {
+    "id": 258,
+    "name": "PARG",
+    "address": "Meteorološka ulica, 51305 Parg",
+    "district": "Parg",
+    "lat": 45.59348,
+    "lon": 14.630463
+  },
+  {
+    "id": 259,
+    "name": "VIŠNJAN",
+    "address": "52463 Tićan",
+    "district": "Tićan",
+    "lat": 45.291202,
+    "lon": 13.749777
+  },
+  {
+    "id": 260,
+    "name": "VELA STRAŽA (Dugi otok)",
+    "address": "23282 Luka",
+    "district": "Luka",
+    "lat": 43.9915,
+    "lon": 15.058111
+  },
+  {
+    "id": 261,
+    "name": "POLAČA (Ravni kotari)",
+    "address": "Peraići, 23423 Polača",
+    "district": "Polača",
+    "lat": 44.021094,
+    "lon": 15.516111
+  },
+  {
+    "id": 262,
+    "name": "HUM (otok Vis)",
+    "address": "Borovik, 21483 Komiža",
+    "district": "Borovik",
+    "lat": 43.031333,
+    "lon": 16.115972
+  },
+  {
+    "id": 263,
+    "name": "OPUZEN (Delta Neretve)",
+    "address": "Podgradina, 20455 Podgradina",
+    "district": "Podgradina",
+    "lat": 43.008728,
+    "lon": 17.566025
+  },
+  {
+    "id": 273,
+    "name": "Vatrogasni dom (K2) - Kutina",
+    "address": "Slavonska ulica, 44320 Kutina",
+    "district": "Kutina",
+    "lat": 45.472777,
+    "lon": 16.785
+  },
+  {
+    "id": 274,
+    "name": "Jakuševec",
+    "address": "Odlagalište otpada Jakuševec, Tišinska ulica, 10000 Zagreb",
+    "district": "Novi Zagreb - istok",
+    "lat": 45.763728,
+    "lon": 16.018013,
+    "from": "portal"
+  },
+  {
+    "id": 275,
+    "name": "SLAVONSKI BROD-2",
+    "address": "Splavarska, 35103 Slavonski Brod",
+    "district": "Centar",
+    "lat": 45.149114,
+    "lon": 18.023449
+  },
+  {
+    "id": 276,
+    "name": "Mlaka",
+    "address": "Podmurvice, 51115 Rijeka",
+    "district": "Turnić",
+    "lat": 45.338889,
+    "lon": 14.4125
+  },
+  {
+    "id": 277,
+    "name": "VARAŽDIN-1",
+    "address": "Arheološko nalazište Brezje, Zagrebačka ulica, 42104 Varaždin",
+    "district": "Brezje",
+    "lat": 46.28291,
+    "lon": 16.363803
+  },
+  {
+    "id": 278,
+    "name": "KARLOVAC-1",
+    "address": "Hrvatske šume, Put Davorina Trstenjaka, 47108 Karlovac",
+    "district": "Banija",
+    "lat": 45.493525,
+    "lon": 15.565131
+  },
+  {
+    "id": 279,
+    "name": "Međunarodna zračna luka Zagreb",
+    "address": "Međunarodna zračna luka Zagreb, Pleso, 10150 Velika Gorica",
+    "district": "Pleso",
+    "lat": 45.746619,
+    "lon": 16.080224,
+    "from": "portal"
+  },
+  {
+    "id": 280,
+    "name": "Mirogojska cesta",
+    "address": "Nastavni zavod za javno zdravstvo Dr. Andrija Štampar, Mirogojska cesta 16, 10000 Zagreb",
+    "district": "Gornji grad - Medveščak",
+    "lat": 45.832102,
+    "lon": 15.980547,
+    "from": "portal"
+  },
+  {
+    "id": 284,
+    "name": "Zračna luka Dubrovnik",
+    "address": "Zračna luka Dubrovnik, 20213 Čilipi",
+    "district": "Čilipi",
+    "lat": 42.553889,
+    "lon": 18.284722,
+    "from": "portal"
+  },
+  {
+    "id": 285,
+    "name": "AMP Kaštijun",
+    "address": "Centar za gospodarenje otpadom Kaštijun, 52100 Pula",
+    "district": "Pula",
+    "lat": 44.837777,
+    "lon": 13.883889,
+    "from": "portal"
+  },
+  {
+    "id": 286,
+    "name": "PULA FIŽELA",
+    "address": "Musilska Ulica, 52106 Pula",
+    "district": "Stoja",
+    "lat": 44.862469,
+    "lon": 13.816858
+  },
+  {
+    "id": 290,
+    "name": "Omišalj LNG",
+    "address": "Brgućena 24, 51513 Omišalj",
+    "district": "Omišalj",
+    "lat": 45.213611,
+    "lon": 14.5575
+  },
+  {
+    "id": 293,
+    "name": "KUTINA-2",
+    "address": "Dom zdravlja Kutina, Ulica Antuna Gustava Matoša 42, 44320 Kutina",
+    "district": "Brunkovac",
+    "lat": 45.48563,
+    "lon": 16.768519
+  },
+  {
+    "id": 294,
+    "name": "KOPRIVNICA-1",
+    "address": "Ulica Novi Brežanec 27, 48000 Koprivnica",
+    "district": "Centar",
+    "lat": 46.154389,
+    "lon": 16.836661
+  },
+  {
+    "id": 295,
+    "name": "KOPRIVNICA-2",
+    "address": "Tome Čikovića, 48314 Koprivnica",
+    "district": "Lenišće",
+    "lat": 46.161289,
+    "lon": 16.84325
+  },
+  {
+    "id": 299,
+    "name": "OSIJEK-2",
+    "address": "Osnovna škola Ljudevita Gaja, Krstova ulica 99, 31103 Osijek",
+    "district": "Donji grad",
+    "lat": 45.557722,
+    "lon": 18.73086
+  },
+  {
+    "id": 301,
+    "name": "OMIŠALJ (Otok Krk)",
+    "address": "Bajeć, 51513 Omišalj",
+    "district": "Omišalj",
+    "lat": 45.211278,
+    "lon": 14.559222
+  },
+  {
+    "id": 302,
+    "name": "Bakar- Luka",
+    "address": "Senjska ulica, 51222 Bakar",
+    "district": "Bakar",
+    "lat": 45.305833,
+    "lon": 14.542222
+  },
+  {
+    "id": 303,
+    "name": "ZAGREB-4",
+    "address": "Aleja Matije Ljubeka, 10137 Zagreb",
+    "district": "Trešnjevka - jug",
+    "lat": 45.774444,
+    "lon": 15.93111
+  },
+  {
+    "id": 304,
+    "name": "SPLIT-2",
+    "address": "Ulica Hrvatske mornarice, 21106 Split",
+    "district": "Lovret",
+    "lat": 43.518333,
+    "lon": 16.442222
+  },
+  {
+    "id": 305,
+    "name": "SPLIT-3",
+    "address": "Lazarica 8, 21103 Split",
+    "district": "Bačvice",
+    "lat": 43.504167,
+    "lon": 16.453333
+  },
+  {
+    "id": 307,
+    "name": "DUBROVNIK",
+    "address": "Gorica svetog Vlaha, 20106 Dubrovnik",
+    "district": "Lapad",
+    "lat": 42.644833,
+    "lon": 18.085166,
+    "from": "portal"
+  },
+  {
+    "id": 308,
+    "name": "Karepovac",
+    "address": "Put bunara, 21119 Kamen",
+    "district": "Kamen",
+    "lat": 43.516275,
+    "lon": 16.516897
+  },
+  {
+    "id": 309,
+    "name": "Karepovac 2",
+    "address": "Put bunara, 21119 Kamen",
+    "district": "Kamen",
+    "lat": 43.516389,
+    "lon": 16.516666
+  },
+  {
+    "id": 310,
+    "name": "VELIKA GORICA",
+    "address": "Park dr. Franje Tuđmana, 10410 Velika Gorica",
+    "district": "Vladimir Nazor",
+    "lat": 45.714847,
+    "lon": 16.068288,
+    "from": "portal"
+  },
+  {
+    "id": 314,
+    "name": "Sesvete",
+    "address": "Glazbena škola Zlatka Grgoševića, Bistrička ulica 7, 10360 Sesvete",
+    "district": "Sesvete",
+    "lat": 45.834,
+    "lon": 16.107111
+  },
+  {
+    "id": 315,
+    "name": "Lučka uprava Split",
+    "address": "Trajektna luka Split, Gat svetog Nikole, 21000 Split",
+    "district": "Grad",
+    "lat": 43.506628,
+    "lon": 16.439094,
+    "from": "portal"
+  },
+  {
+    "id": 316,
+    "name": "Bjelovar",
+    "address": "Gimnazija Bjelovar, Ulica Matice hrvatske 17, 43000 Bjelovar",
+    "district": "Centar",
+    "lat": 45.895277,
+    "lon": 16.841389
+  },
+  {
+    "id": 319,
+    "name": "Strožanac",
+    "address": "Strožanačka ulica, 21311 Podstrana",
+    "district": "Podstrana",
+    "lat": 43.504097,
+    "lon": 16.53166,
+    "from": "portal"
+  },
+  {
+    "id": 321,
+    "name": "Biljane Donje",
+    "address": "A1, 23222 Benkovac",
+    "district": "Donje Biljane",
+    "lat": 44.13365,
+    "lon": 15.423583
+  },
+  {
+    "id": 322,
+    "name": "Luka Ploče",
+    "address": "Terminal za sipke terete, Trg kralja Tomislava, 20340 Ploče",
+    "district": "Ploče",
+    "lat": 43.050517,
+    "lon": 17.432344
+  },
+  {
+    "id": 323,
+    "name": "Luka Zadar 1",
+    "address": "Riva kod Pozdrava Suncu, Obala kralja Petra Krešimira IV, 23000 Zadar",
+    "district": "Poluotok",
+    "lat": 44.118063,
+    "lon": 15.220591,
+    "from": "portal"
+  },
+  {
+    "id": 324,
+    "name": "Luka Zadar 2",
+    "address": "Lučka uprava Zadar, Luka Gaženica, Gaženička cesta, 23000 Zadar",
+    "district": "Arbanasi",
+    "lat": 44.09385,
+    "lon": 15.259661,
+    "from": "portal"
+  },
+  {
+    "id": 325,
+    "name": "Babina Gora",
+    "address": "Cvijanovići, 47241 Tušilović",
+    "district": "Tušilović",
+    "lat": 45.389833,
+    "lon": 15.640011
+  }
+]

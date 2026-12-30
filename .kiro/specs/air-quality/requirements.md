@@ -60,12 +60,15 @@ This spec extends `.kiro/specs/meteo-pwa/`; "base Req N" refers to its requireme
 #### Acceptance criteria
 
 1. EACH location file SHALL contain an `air` list with up to 6 candidate stations: the primary station first, the others by distance.
-2. EACH station entry SHALL carry the station id, display name, kind, area, network name, distance (km, one decimal), reading time, AQI, main pollutant, and per pollutant the concentration (µg/m³) and the sub-index.
+2. EACH station entry SHALL carry the station id, display name, district (Req 3.8), kind, area, network name, distance (km, one decimal), reading time, AQI, main pollutant, and per pollutant the concentration (µg/m³) and the sub-index.
 3. WHEN no station has a Reading within 20 km, THE `air` list SHALL be empty.
 4. THE Pipeline SHALL NOT include stations whose newest value is more than 6 hours older than the run time.
 5. A location file SHALL stay at most 7 KB uncompressed (replaces the 6 KB of base Req 2.9).
 6. THE station display name SHALL be trimmed, all-capital words SHALL be written in title case (`ZAGREB-1` → `Zagreb-1`) except acronyms (LNG, AMP, AMS1, INA, CGO), and a trailing parenthesis SHALL be dropped when the name is longer than 30 characters.
 7. THE network name of the state network (`Državna mreža za trajno praćenje kvalitete zraka`) SHALL be written as `State network`; other network names SHALL be kept as published.
+8. THE Pipeline SHALL read each station's full address, district and point from the hand-checked file `pipeline/air/stations.json` (design §3.6). WHERE the Portal's location description names a street, a crossing or a part of town, the file SHALL follow it. The entry SHALL carry the district, unless the station name already contains it.
+9. THE distance to a location (Req 3.1, Req 4) SHALL be measured to the station's point in that file.
+10. IF a station is not in the file (a new Portal station), THEN its entry SHALL have no district and its distance SHALL be measured to the Portal coordinates.
 
 ### Requirement 4: Choose the primary station
 
@@ -84,7 +87,7 @@ This spec extends `.kiro/specs/meteo-pwa/`; "base Req N" refers to its requireme
 #### Acceptance criteria
 
 1. THE App SHALL show an "Air quality" card directly below the stats card (wind, humidity, rain chance) and above the "7 days" card.
-2. THE card SHALL show the primary station's AQI in a round badge filled with the category colour (design §5.3), the category name, and the station name with its distance.
+2. THE card SHALL show the primary station's AQI in a round badge filled with the category colour (design §5.3), the category name, and the station name with its district and distance (`Zagreb-1 · Trnje · 1.4 km`); a long district is cut, the distance stays.
 3. THE card SHALL use the same card style as the other cards (radius 12 px, translucent `--card`).
 4. WHEN the `air` list is empty or missing (older cached files), THE App SHALL NOT show the card.
 5. WHEN the primary station's reading is more than 6 hours old at render time, THE App SHALL NOT show the card.
@@ -101,7 +104,7 @@ This spec extends `.kiro/specs/meteo-pwa/`; "base Req N" refers to its requireme
 3. THE drawer SHALL show a one-sentence health note for the category (design §5.5).
 4. THE drawer SHALL show one ring per pollutant the station measures (PM2.5, PM10, O₃, NO₂, SO₂, in this order). Each ring SHALL be filled in proportion to the sub-index on the category scale and coloured with the sub-index category; it SHALL show the concentration with its unit (µg/m³), the pollutant name and the category name.
 5. Pollutants the station does not measure SHALL be left out.
-6. THE drawer SHALL list all candidate stations with an AQI badge, name, kind and area in words, distance and network, and SHALL mark the primary station as "On the card".
+6. THE drawer SHALL list all candidate stations with an AQI badge, name and district, kind and area in words, distance and network, and SHALL mark the primary station as "On the card".
 7. Tapping a station in the list SHALL show that station in the gauge and rings; the selected station SHALL be highlighted. Opening the drawer SHALL always start with the primary station.
 8. WHEN there is more than one candidate station, THE drawer SHALL explain why the readings differ: one line per kind present (design §5.5).
 9. THE drawer SHALL show the credit "Air quality: iszz.azo.hr (Ministry of Environmental Protection and Green Transition)" and the note that the values are raw, unverified hourly data.

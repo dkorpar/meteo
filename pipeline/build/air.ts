@@ -18,6 +18,7 @@ export function airFor(readings: StationReading[], lat: number, lon: number): Ai
   return [primary, ...near.filter(c => c !== primary)].slice(0, MAX_STATIONS).map(({ r, km }) => ({
     id: r.id,
     name: r.name,
+    ...(r.district ? { district: r.district } : {}),
     kind: r.kind,
     area: r.area,
     network: r.network,

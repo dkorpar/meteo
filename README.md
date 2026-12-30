@@ -56,7 +56,7 @@ pnpm build && pnpm size   # main JS bundle budget: 85 KB gzipped
 | `pipeline/`                    | Fetches the 5 DHMZ feeds (conditional GET, retries, keep-last-good) and the iszz.azo.hr air-quality data (paced, every ≥ 25 min), writes `app/public/data/` |
 | `shared/`                      | Types and helpers used by both pipeline and app (symbols, Zagreb time, slugs)                                                             |
 | `app/` | React PWA (Vite). `src/static/` holds the 323 locations (the hand-maintained source list) and the county outlines |
-| `tools/` | `pnpm fixtures` (capture live feeds), `pnpm size` (bundle budget), `make-icons.ts` (app icons, macOS), `geocode-locations.cjs` and `counties-to-svg.cjs` (rebuild the static data) |
+| `tools/` | `pnpm fixtures` (capture live feeds), `pnpm size` (bundle budget), `make-icons.ts` (app icons, macOS), `geocode-locations.cjs`, `geocode-stations.cjs` (air-quality station addresses) and `counties-to-svg.cjs` (rebuild the static data) |
 | `.github/workflows/deploy.yml` | Every 10 min: pipeline → build → deploy to Pages (skipped when nothing changed)                                                           |
 
 ## Deploy

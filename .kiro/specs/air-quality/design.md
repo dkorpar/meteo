@@ -32,6 +32,7 @@ The pipeline does all the work: fetching, AQI, station choice. The app only rend
 - `vrijeme` labels a value one hour later than meteo.hr does for the same value (Portal 23:00 = meteo.hr 22 h), so it is most likely the end of the averaging hour (inferred). The app shows the Portal time.
 - Headers: `Access-Control-Allow-Origin: *`, `Cache-Control: no-cache`, no ETag, no Last-Modified, no gzip. Eight sequential `eaqi/7` calls (~1 s each) were all answered. The export endpoint answered "Too many requests" to its second quick call and reset the connection later.
 - The Portal states no terms of use (§9, open question 3). Its owner is the Ministry of Environmental Protection and Green Transition (inferred from the `MZOZT` logo on the page; IQAir still lists the former ministry name).
+- **No station address.** The station list, the station page (`postaja.html?id=…`: network, city, the responsible institution's address) and `postaja/koordinate` give no street. The only text is "Opis lokacije" in the Word export of all networks (`rs/emetaw/frm` → network ids, `rs/emetaw/list/word?m={ids joined by .}`): Croatian, often `.`/`NA`/`naselje`, and once copied from another station (Sesvete has Pešćenica's text). Hence the station file of §3.6.
 - Coverage: 159 of the 323 locations have a station with data within 20 km (79 within 10 km, 200 within 25 km).
 
 ## 3. Pipeline
@@ -44,6 +45,7 @@ The pipeline does all the work: fetching, AQI, station choice. The app only rend
 | `pipeline/air/parse.ts` | Station list → `AirStationMeta[]`; `eaqi/7` → hourly series per pollutant; name and network cleanup |
 | `shared/aqi.ts`         | Breakpoints, truncation, unit conversion, sub-index, category level and sixths scale (names, colours, texts: `app/src/lib/air.ts`) |
 | `pipeline/build/air.ts` | Reading per station; candidates and primary per location                                            |
+| `pipeline/air/stations.json` | Address, district and point per station (§3.6), hand-checked; made by `tools/geocode-stations.cjs` |
 | `pipeline/sources.ts`   | `AIR_BASE = 'https://iszz.azo.hr/iskzl/rs/eaqi'`, `AIR_REFRESH_S = 1500`                            |
 
 ### 3.2 Fetch and state
@@ -94,6 +96,13 @@ Great-circle distance with the existing `haversineKm`.
 - Per space- or hyphen-separated part: if it is all capital letters, at least 3 letters long and not in `KEEP = {LNG, AMP, INA, CGO, ŽCGO}`, write it in title case (`hr` locale). Parts with digits stay (`AMS1`); `ZAGREB-1` → `Zagreb-1`, `VELA STRAŽA (Dugi otok)` → `Vela Straža (Dugi otok)`, `HUM (otok Vis)` → `Hum (otok Vis)`.
 - If the result is longer than 30 characters and ends in `(...)`, drop that part: `Đorđićeva ulica (Poliklinika za zaštitu djece i mladih Grada Zagreba)` → `Đorđićeva ulica`.
 - Network: `Državna mreža za trajno praćenje kvalitete zraka` → `State network`; any other name is kept as published.
+
+### 3.6 Station places
+`pipeline/air/stations.json`: `{ id, name (Portal name), address, district, lat, lon, from? }` for all 74 Portal stations, sorted by id. Not shipped to the app; only `district` reaches the location files.
+- `tools/geocode-stations.cjs` adds stations missing from the file and keeps existing entries. Address: OSM Nominatim reverse at zoom 18 (named building, street and number, postcode and settlement; bare-number road refs skipped). District: the Nominatim zoom 12 admin boundary when it is a city district (`Gradska četvrt …`, `Gradski kotar …`, `Mjesni odbor …`, prefix dropped), else the OSM suburb/quarter/neighbourhood, else the village. It prints the Portal's "Opis lokacije" next to each new station.
+- Hand check: where the Portal's description names a street, a crossing or a part of town, the entry follows it and gets `"from": "portal"` (22 stations, e.g. Osijek-1 `Ulica kneza Trpimira / Europska avenija`, Rijeka-2 district `Sušak`, Dubrovnik `Lapad`, Strožanac `Podstrana`). The described places checked in OSM (Osijek-1, Zagreb-2, Zagreb-3, Sisak-1, Susedgrad, Velika Gorica) are 40–90 m from the Portal coordinates, so `lat`/`lon` stay the Portal coordinates; Kutina-1's `Ulica Petra Preradovića` is not in OSM.
+- `readStation` takes the entry's point for the distance and its district, dropped when the cleaned name already contains it (diacritic-insensitive: `Omišalj LNG` in Omišalj, `Krasica`). A station without an entry keeps the Portal coordinates and gets no district.
+- A test fails when the captured fixture has a station without an entry, so recapturing fixtures shows new stations.
 
 ## 4. AQI (`shared/aqi.ts`)
 
@@ -160,6 +169,8 @@ export type StationArea =
 export interface AirStation {
   id: number;
   name: string;
+  /** From pipeline/air/stations.json; missing for new stations or when the name says it */
+  district?: string;
   kind: StationKind | null;
   area: StationArea | null;
   network: string;
@@ -185,11 +196,11 @@ export interface LocationFile {
 
 | Component       | Where                                                                 | What                                                                                                                                                                                                         |
 | --------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `AirCard`       | `LocationView.tsx`, between `StatsCard` and `DaysCard` (main bundle)  | Button card: badge (40 px circle, category colour, AQI number), category name (16 px semibold), station line (13 px muted: `Mirogojska cesta · 2.2 km`), chevron. Caption "Air quality" above, like "7 days" |
+| `AirCard`       | `LocationView.tsx`, between `StatsCard` and `DaysCard` (main bundle)  | Button card: badge (40 px circle, category colour, AQI number), category name (16 px semibold), station line (13 px muted: `Mirogojska cesta · Gornji grad - Medveščak · 2.2 km`; the name and district are cut, the distance is not), chevron. Caption "Air quality" above, like "7 days" |
 | `AirDrawer`     | new `components/AirDrawer.tsx`, rendered in `Sheets.tsx` (lazy chunk) | `Sheet` with the weather background (like `DayDrawer`), `SheetHeader` "Air quality" / Done                                                                                                                   |
 | `AqiGauge`      | inside the drawer                                                     | SVG half circle, 6 equal arcs in the category colours, a white-edged marker at the AQI position, AQI number (48 px, weight 300) and category name in the middle                                              |
 | `PollutantRing` | inside the drawer, grid of 3 columns                                  | SVG circle 64 px: track `--line`, progress arc in the sub-index colour, concentration in the centre (`41`, small `µg/m³` below), then `PM2.5` and the category name                                          |
-| `StationRow`    | inside the drawer                                                     | Badge (28 px) · name · `Traffic · urban · 1.4 km` · network (muted). Selected row gets `--card` background; the primary row shows the tag "On the card"                                                      |
+| `StationRow`    | inside the drawer                                                     | Badge (28 px) · name and district (`Zagreb-1 · Trnje`) · `Traffic · urban · 1.4 km` · network (muted). Selected row gets `--card` background; the primary row shows the tag "On the card"                                                      |
 
 Gauge and ring scale: each category takes an equal sixth (0–50 → 0–1/6, 51–100 → 1/6–2/6, …, 301–500 → 5/6–1), linear inside a category. Low values stay visible and 400 doesn't dwarf the rest.
 

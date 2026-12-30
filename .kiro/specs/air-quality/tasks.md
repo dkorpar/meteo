@@ -58,3 +58,8 @@ The open questions in design §9 should be settled before task 1. You make the g
   - Playwright WebKit (iPhone) screenshots of the card and the drawer on a light (clear day) and a dark (night) background, with a Good and an Unhealthy station; check the badge colours against the IQAir screenshot.
   - Still to do on the iPhone: VoiceOver reads the card label; drag-to-close and Back close the drawer.
   - _Requirements: 7.3, 5.6, 6.1_
+- [x] 9. Station districts
+  - `tools/geocode-stations.cjs` and the hand-checked `pipeline/air/stations.json` (all 74 stations; Portal descriptions followed where they name a place).
+  - `readStation`/`readBundle` take the file: district and point; new stations without district. District on the card, the drawer header and the station rows.
+  - Tests: district and point from the file, new station, name already containing the district, the file is valid and covers the fixture, card and drawer text.
+  - _Requirements: 3.2, 3.8–3.10, 5.2, 6.6_

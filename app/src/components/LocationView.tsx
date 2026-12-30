@@ -3,7 +3,7 @@ import { displayName } from '../../../shared/names.ts';
 import { groupOf } from '../../../shared/symbols.ts';
 import type { AirStation, Current, Day, LocationFile, Step, Warning } from '../../../shared/types.ts';
 import { zagrebDate } from '../../../shared/zagreb-time.ts';
-import { categoryOf, primaryAir } from '../lib/air.ts';
+import { categoryOf, primaryAir, stationTitle } from '../lib/air.ts';
 import { cx } from '../lib/cx.ts';
 import { currentIndex, isStale, nextHours, todayWarnings, visibleDays } from '../lib/forecast.ts';
 import { dayShort, deg, hourLabel, temp, timeLabel, windowLabel } from '../lib/format.ts';
@@ -244,8 +244,10 @@ function AirCard({ station }: { station: AirStation }) {
           <b data-testid="air-category" className="block font-semibold text-[16px]">
             {c.name}
           </b>
-          <small className="block truncate text-(--muted) text-[13px]">
-            {station.name} · {station.km} km
+          {/* A long district is cut, the distance stays */}
+          <small className="flex text-(--muted) text-[13px]">
+            <span className="truncate">{stationTitle(station)}</span>
+            <span className="flex-none whitespace-pre"> · {station.km} km</span>
           </small>
         </span>
         <Forward />

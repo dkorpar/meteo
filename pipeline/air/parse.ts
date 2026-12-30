@@ -1,5 +1,6 @@
 // iszz.azo.hr station list and hourly series → one reading per station (air-quality design §2, §3.3, §3.5).
 import { o3HourIndex, subIndex } from '../../shared/aqi.ts';
+import { fold } from '../../shared/slug.ts';
 import type { AirStation, Pollutant, StationArea, StationKind } from '../../shared/types.ts';
 
 /** One entry of eaqi/indeks (only the fields we use) */
@@ -31,6 +32,20 @@ export interface AirBundle {
   series: Record<string, PortalSeries>;
 }
 
+/** One entry of the hand-checked pipeline/air/stations.json (tools/geocode-stations.cjs) */
+export interface StationPlace {
+  id: number;
+  /** Portal name, for people editing the file */
+  name: string;
+  address: string;
+  district: string;
+  lat: number;
+  lon: number;
+  /** "portal" when the address follows the portal's location description instead of OSM */
+  from?: 'portal';
+}
+export type StationPlaces = ReadonlyMap<number, StationPlace>;
+export const placesById = (list: StationPlace[]): StationPlaces => new Map(list.map(p => [p.id, p]));
 /** A station with a current reading; `km` is added per location */
 export type StationReading = Omit<AirStation, 'km'> & { lat: number; lon: number };
 
@@ -107,9 +122,17 @@ export function seriesValues(series: PortalSeries): Map<Pollutant, [number, numb
 
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
-/** Latest values, US AQI and main pollutant of one station; null without PM or when older than 6 h. */
-export function readStation(s: PortalStation, series: PortalSeries | undefined, now: number): StationReading | null {
-  if (!series || !Number.isFinite(s.x) || !Number.isFinite(s.y)) return null;
+/** Latest values, US AQI and main pollutant of one station; null without PM or when older than 6 h.
+ *  A station in `places` gets its district and is placed at its address; a new one keeps the portal point. */
+export function readStation(
+  s: PortalStation,
+  series: PortalSeries | undefined,
+  now: number,
+  place?: StationPlace,
+): StationReading | null {
+  const lat = place?.lat ?? s.x;
+  const lon = place?.lon ?? s.y;
+  if (!series || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   const values = seriesValues(series);
   const latest = new Map<Pollutant, [number, number]>();
   for (const [key, rows] of values) {
@@ -155,9 +178,13 @@ export function readStation(s: PortalStation, series: PortalSeries | undefined, 
       main = key;
     }
   }
+  const name = stationName(s.naziv);
+  // "Omišalj LNG" in Omišalj: the name already says where it is
+  const district = place?.district && !fold(name).includes(fold(place.district)) ? place.district : undefined;
   return {
     id: s.id,
-    name: stationName(s.naziv),
+    name,
+    ...(district ? { district } : {}),
     kind: (s.tipPostaje && KINDS[s.tipPostaje]) || null,
     area: (s.tipPodrucja && AREAS[s.tipPodrucja]) || null,
     network: networkName(s.mreza),
@@ -165,14 +192,14 @@ export function readStation(s: PortalStation, series: PortalSeries | undefined, 
     aqi,
     main,
     p,
-    lat: s.x,
-    lon: s.y,
+    lat,
+    lon,
   };
 }
 
-export function readBundle(bundle: AirBundle | null, now: number): StationReading[] {
+export function readBundle(bundle: AirBundle | null, now: number, places: StationPlaces = new Map()): StationReading[] {
   if (!bundle) return [];
-  return bundle.stations.flatMap(s => readStation(s, bundle.series[s.id], now) ?? []);
+  return bundle.stations.flatMap(s => readStation(s, bundle.series[s.id], now, places.get(s.id)) ?? []);
 }
 
 /** Newest reading hour in the bundle, utc s (fixtures and status.json) */

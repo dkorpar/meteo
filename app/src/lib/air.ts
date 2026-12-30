@@ -91,6 +91,9 @@ export const KIND_WHY: { kind: StationKind | null; text: string }[] = [
   { kind: null, text: 'Stations without a type were not classified by their network.' },
 ];
 
+/** "Zagreb-1 · Trnje"; just the name for a station the pipeline has no district for */
+export const stationTitle = (s: AirStation) => (s.district ? `${s.name} · ${s.district}` : s.name);
+
 /** "Traffic · urban · 1.4 km" */
 export function stationLine(s: AirStation): string {
   return [s.kind ? KIND[s.kind] : 'Type not given', s.area ? AREA[s.area] : null, `${s.km} km`]

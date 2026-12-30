@@ -762,6 +762,7 @@ DHMZ has no air-quality XML feed; meteo.hr only shows it as HTML. The app uses t
 - PM2.5 and PM10 in `eaqi/7` are **24 h running means**; O₃, NO₂, SO₂ are hourly values.
 - `h` = hours back; `h=0` includes the current, usually empty hour. Values arrive 1–3 h late and unevenly per station, so take each pollutant's latest non-empty value.
 - `vrijeme` labels a value one hour later than meteo.hr (portal 23:00 = meteo.hr 22 h): probably the end of the averaging hour (inferred).
+- No station address in the API. The station page `postaja.html?id={id}` has only the network, the city and the responsible institution's address; the Word export (`rs/emetaw/list/word?m={network ids joined by .}`, ids from `rs/emetaw/frm`) has a free-text "Opis lokacije" that is mostly empty (`.`, `NA`) or vague. The pipeline's addresses and districts are in `pipeline/air/stations.json` (OSM reverse lookups, Portal text where it names a place).
 - About 30 stations measure only gases automatically (e.g. Ksaverska cesta, Karlovac-1, Velika Gorica): no PM in `eaqi/7`.
 - Headers: `Access-Control-Allow-Origin: *`, `Cache-Control: no-cache`, no ETag/Last-Modified, no gzip. 72 sequential `eaqi/7` calls 250 ms apart took ~35 s without errors.
 - The European AQI scale value: each band spans 20 units (0–20 good … 80–100 very poor, >100 extremely poor), using the pre-2024 EEA thresholds.

@@ -49,6 +49,8 @@ export type StationArea = 'urban' | 'suburban' | 'rural' | 'regional' | 'rural-n
 export interface AirStation {
   id: number;
   name: string;
+  /** Part of town from pipeline/air/stations.json; missing for new stations or when the name says it */
+  district?: string;
   kind: StationKind | null;
   area: StationArea | null;
   network: string;

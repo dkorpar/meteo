@@ -5,12 +5,15 @@ import {
   newestTime,
   type PortalSeries,
   type PortalStation,
+  placesById,
   pollutantOf,
   readBundle,
   readStation,
+  type StationPlace,
   type StationReading,
   stationName,
 } from './air/parse.ts';
+import places from './air/stations.json' with { type: 'json' };
 import { airFor } from './build/air.ts';
 import type { FetchDeps } from './fetch.ts';
 import { AIR_REFRESH_S } from './sources.ts';
@@ -131,6 +134,42 @@ describe('air parsing', () => {
     expect(stationName(raw)).toBe(name);
   });
 
+  it('takes the district and the point from the station file', () => {
+    const pm = series(['PM₁₀'], [[20]]);
+    const place: StationPlace = {
+      id: 1,
+      name: 'ZAGREB-1',
+      address: 'Miramarska cesta, 10000 Zagreb',
+      district: 'Trnje',
+      lat: 45.81,
+      lon: 15.98,
+    };
+    expect(readStation(station(), pm, T, place)).toMatchObject({ district: 'Trnje', lat: 45.81, lon: 15.98 });
+    // A new station: no district, the portal point
+    const fresh = readStation(station(), pm, T);
+    expect(fresh).toMatchObject({ lat: 45.8, lon: 15.97 });
+    expect(fresh).not.toHaveProperty('district');
+    // The name already says where it is
+    const lng = readStation(station({ naziv: 'Omišalj LNG' }), pm, T, { ...place, district: 'Omišalj' });
+    expect(lng).not.toHaveProperty('district');
+  });
+  it('has a checked address and district for every station in the fixture', () => {
+    const list = places as StationPlace[];
+    expect(placesById(list).size).toBe(list.length);
+    for (const p of list) {
+      expect(p.address.trim()).not.toBe('');
+      expect(p.district.trim()).not.toBe('');
+      // Croatia's bounding box
+      expect(p.lat).toBeGreaterThan(42.3);
+      expect(p.lat).toBeLessThan(46.6);
+      expect(p.lon).toBeGreaterThan(13.4);
+      expect(p.lon).toBeLessThan(19.5);
+    }
+    const bundle = parseBundle(readFixture(new URL('./fixtures/', import.meta.url).pathname, 'air', 'json'));
+    const known = placesById(list);
+    // A new portal station: run tools/geocode-stations.cjs and check the result
+    expect((bundle as AirBundle).stations.filter(s => !known.has(s.id)).map(s => s.naziv)).toEqual([]);
+  });
   it('reads the captured fixture', () => {
     const bundle = parseBundle(readFixture(new URL('./fixtures/', import.meta.url).pathname, 'air', 'json'));
     expect(bundle).not.toBeNull();
@@ -146,6 +185,7 @@ describe('air parsing', () => {
 const reading = (id: number, kind: StationReading['kind'], lat: number, aqi = 50): StationReading => ({
   id,
   name: `S${id}`,
+  ...(id === 2 ? { district: 'Trnje' } : {}),
   kind,
   area: 'urban',
   network: 'State network',
@@ -162,9 +202,9 @@ const at = (km: number) => 45 + km / 111.2;
 describe('stations per location', () => {
   it('prefers a background station within 10 km over a nearer traffic station', () => {
     const air = airFor([reading(1, 'traffic', at(1)), reading(2, 'background', at(3))], 45, 16);
-    expect(air.map(s => [s.id, s.km])).toEqual([
-      [2, 3],
-      [1, 1],
+    expect(air.map(s => [s.id, s.km, s.district])).toEqual([
+      [2, 3, 'Trnje'],
+      [1, 1, undefined],
     ]);
   });
 
