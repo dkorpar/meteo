@@ -102,3 +102,13 @@ export function levelsByArea(warnings: Warning[], date: string, now: number): Re
 
 /** The forecast is old when DHMZ hasn't issued a new run for 6 hours. */
 export const isStale = (file: LocationFile, now: number) => now - file.run.issued > 6 * HOUR;
+
+/** Warnings of a day for the Croatia page list, most severe first; only `area` when set. */
+export function areaWarnings(warnings: Warning[], date: string, now: number, area: string | null): Warning[] {
+  const list = warningsOn(warnings, date, now);
+  return area ? list.filter(w => w.area === area) : list;
+}
+
+/** Symbol of the current step (theme of the drawers and cards) */
+export const currentSymbol = (file: LocationFile, now: number): string | undefined =>
+  file.steps[currentIndex(file.steps, now)]?.[2];

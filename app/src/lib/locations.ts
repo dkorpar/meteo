@@ -1,39 +1,6 @@
-// The 323 DHMZ locations, loaded as a separate chunk so the main bundle stays small.
-import { useEffect, useState } from 'react';
+// Pure lookups over the DHMZ location list (loading lives in state/locations.ts).
 import { fold } from '../../../shared/slug.ts';
-import type { CountyMap, StaticLocation } from '../../../shared/types.ts';
-
-let locations: StaticLocation[] | null = null;
-let byCode: Map<string, StaticLocation> | null = null;
-let pending: Promise<StaticLocation[]> | null = null;
-
-export function loadLocations(): Promise<StaticLocation[]> {
-  pending ??= import('../static/locations.json').then(m => {
-    locations = m.default as StaticLocation[];
-    byCode = new Map(locations.map(l => [l.code, l]));
-    return locations;
-  });
-  return pending;
-}
-
-export function useLocations(): StaticLocation[] | null {
-  const [list, setList] = useState(locations);
-  useEffect(() => {
-    if (!list) loadLocations().then(setList);
-  }, [list]);
-  return list;
-}
-
-export function useLocation(code: string): StaticLocation | undefined {
-  const list = useLocations();
-  return list ? byCode?.get(code) : undefined;
-}
-
-let counties: Promise<CountyMap> | null = null;
-export const loadCounties = () => {
-  counties ??= import('../static/counties.json').then(m => m.default as CountyMap);
-  return counties;
-};
+import type { StaticLocation } from '../../../shared/types.ts';
 
 /** Great-circle nearest location (Requirement 11.2). */
 export function nearest(list: StaticLocation[], lat: number, lon: number): StaticLocation | undefined {
@@ -51,10 +18,21 @@ export function nearest(list: StaticLocation[], lat: number, lon: number): Stati
 
 const collator = new Intl.Collator('hr');
 
+// Names and counties repeat on every keystroke, so their folded form is computed once
+const folded = new Map<string, string>();
+const folds = (s: string) => {
+  let f = folded.get(s);
+  if (f === undefined) {
+    f = fold(s);
+    folded.set(s, f);
+  }
+  return f;
+};
+
 /** Diacritic-insensitive search; names starting with the query first (Requirement 10). */
 export function search(list: StaticLocation[], query: string): StaticLocation[] {
   const q = fold(query.trim());
-  const hits = q ? list.filter(l => fold(l.name).includes(q) || fold(l.county).includes(q)) : [...list];
-  const starts = (l: StaticLocation) => (q && fold(l.name).startsWith(q) ? 0 : 1);
-  return hits.sort((a, b) => starts(a) - starts(b) || collator.compare(a.name, b.name));
+  const hits = q ? list.filter(l => folds(l.name).includes(q) || folds(l.county).includes(q)) : list;
+  const starts = (l: StaticLocation) => (q && folds(l.name).startsWith(q) ? 0 : 1);
+  return hits.toSorted((a, b) => starts(a) - starts(b) || collator.compare(a.name, b.name));
 }

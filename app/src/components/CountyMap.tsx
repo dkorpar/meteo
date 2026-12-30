@@ -1,9 +1,9 @@
-import { memo, useEffect, useState } from 'react';
 import type { CountyMap as CountyData } from '../../../shared/types.ts';
-import { loadCounties } from '../lib/locations.ts';
 import { LEVEL } from '../lib/theme.ts';
 
 interface Props {
+  /** Outlines; an empty placeholder of the same size while null */
+  map: CountyData | null;
   /** EMMA_ID -> highest level (1 = none) */
   levels: Record<string, number>;
   selected?: string | null;
@@ -12,12 +12,7 @@ interface Props {
 }
 
 /** County outlines from DHMZ's CroatiaRegionsCounties.shp, coloured by warning level. */
-export const CountyMap = memo(function CountyMap({ levels, selected = null, onSelect, className }: Props) {
-  const [map, setMap] = useState<CountyData | null>(null);
-  useEffect(() => {
-    loadCounties().then(setMap);
-  }, []);
-
+export function CountyMap({ map, levels, selected = null, onSelect, className }: Props) {
   if (!map) return <svg className={className} viewBox="0 0 1000 994" aria-hidden="true" />;
   return (
     <svg
@@ -43,4 +38,4 @@ export const CountyMap = memo(function CountyMap({ levels, selected = null, onSe
       })}
     </svg>
   );
-});
+}

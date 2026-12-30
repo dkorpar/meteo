@@ -150,7 +150,7 @@ describe('Croatia page', () => {
 
   it('shows a page indicator item for Croatia and opens Locations on tap', () => {
     weather.set({ files: {}, failed: {}, warnings: [] });
-    const { getByLabelText } = render(<MainScreen onRefresh={async () => {}} />);
+    const { getByLabelText } = render(<MainScreen />);
     const pill = getByLabelText('Locations, page 2 of 3');
     expect(pill.children).toHaveLength(3);
     fireEvent.click(pill);

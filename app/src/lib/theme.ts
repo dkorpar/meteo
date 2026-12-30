@@ -1,5 +1,5 @@
 // Background colours per weather group and the derived palette (ported from the approved "Poster" mockup).
-import type { Group } from '../../../shared/symbols.ts';
+import { type Group, groupOf, isNight } from '../../../shared/symbols.ts';
 import type { WarningLevel } from '../../../shared/types.ts';
 
 const BACKGROUNDS: Record<Group, [day: string, night: string]> = {
@@ -56,6 +56,10 @@ export function themeFor(group: Group, night: boolean): Theme {
   cache.set(key, theme);
   return theme;
 }
+/** Theme of a DHMZ symbol; clear day without one */
+export const themeForSymbol = (symbol: string | undefined): Theme =>
+  symbol ? themeFor(groupOf(symbol), isNight(symbol)) : themeFor('clear', false);
+
 /** The Croatia page keeps the paper look of its white panels */
 export const PAPER_THEME: Theme = paletteFor('#EEF0F3');
 function paletteFor(bg: string): Theme {

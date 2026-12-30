@@ -1,4 +1,6 @@
+// Lazy components for chunks kept out of the main bundle.
 import { type ComponentType, lazy } from 'react';
+
 /** React.lazy that reloads once when a chunk fails: after a deploy the old chunks are gone. */
 export const lazyChunk = (load: () => Promise<{ default: ComponentType }>) =>
   lazy<ComponentType>(() =>

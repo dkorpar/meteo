@@ -1,8 +1,7 @@
 import type { Warning } from '../../../shared/types.ts';
 import { cx } from '../lib/cx.ts';
-import { windowLabel } from '../lib/format.ts';
+import { type ClockFormat, windowLabel } from '../lib/format.ts';
 import { ALERT_STYLE } from '../lib/theme.ts';
-import type { Settings } from '../state/settings.ts';
 import { CARD, PAD } from './card.ts';
 
 const base = import.meta.env.BASE_URL;
@@ -16,7 +15,7 @@ const ALERT_COLOURS = {
 interface Props {
   warning: Warning;
   now: number;
-  s: Settings;
+  clock: ClockFormat;
   county?: string;
   /** Count of the other warnings ("+2 more") */
   more?: number;
@@ -25,7 +24,7 @@ interface Props {
 }
 
 /** CAP warning card: level colour and icon, title, county and time window */
-export function AlertCard({ warning, now, s, county, more = 0, onClick }: Props) {
+export function AlertCard({ warning, now, clock, county, more = 0, onClick }: Props) {
   const style = ALERT_STYLE[warning.level];
   const body = (
     <>
@@ -36,7 +35,7 @@ export function AlertCard({ warning, now, s, county, more = 0, onClick }: Props)
         <b className="block font-semibold text-[15px]">{warning.title}</b>
         <small className="text-[13px] opacity-80">
           {county ? `${county} · ` : ''}
-          {windowLabel(warning.onset, warning.expires, now, s.clock)}
+          {windowLabel(warning.onset, warning.expires, now, clock)}
           {more > 0 ? ` · +${more} more` : ''}
         </small>
       </span>

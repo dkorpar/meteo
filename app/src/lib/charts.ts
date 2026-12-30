@@ -43,9 +43,12 @@ export const WIND_CLASSES = [
   { name: 'Gale', ms: '≥ 17.2 m/s' },
 ] as const;
 
+const DIRECTION = /^[A-Z]+/;
+const STRENGTH = /\d+$/;
+
 /** "NW2" -> 2, "C0" -> 0 */
 export function windClass(code: string): number {
-  const n = Number.parseInt(code.replace(/^[A-Z]+/, ''), 10);
+  const n = Number.parseInt(code.replace(DIRECTION, ''), 10);
   return Number.isFinite(n) ? Math.max(0, Math.min(4, n)) : 0;
 }
 
@@ -53,13 +56,14 @@ const BEARINGS: Record<string, number> = { N: 0, NE: 45, E: 90, SE: 135, S: 180,
 
 /** Direction the wind blows TO in degrees (the feed gives where it comes from); null when calm */
 export function windTo(code: string): number | null {
-  const from = BEARINGS[code.replace(/\d+$/, '')];
+  const from = BEARINGS[code.replace(STRENGTH, '')];
   return from === undefined || windClass(code) === 0 ? null : (from + 180) % 360;
 }
 
 /** "Up to Moderate · 5.5–10.7 m/s" or "Calm all day" */
 export function windSummary(steps: Step[]): string {
-  const max = Math.max(0, ...steps.map(s => windClass(s[3])));
+  let max = 0;
+  for (const s of steps) max = Math.max(max, windClass(s[3]));
   const c = WIND_CLASSES[max] ?? WIND_CLASSES[0];
   return max === 0 ? 'Calm all day' : `Up to ${c.name} · ${c.ms}`;
 }
@@ -135,3 +139,121 @@ export function monotonePath(points: [number, number][]): string {
 }
 
 const f = (v: number) => (Math.round(v * 10) / 10).toString();
+
+// Chart view model: everything the day drawer draws, in px rounded to 0.1
+
+/** Sizes in px; the right gutter holds the value labels and is the same in every chart, so the times line up */
+export const CHART = { gutter: 46, axisH: 16, arrowRow: 16, tempH: 96, windH: 60, rainH: 60 } as const;
+const TEMP_PAD = 18;
+
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
+
+export interface TempMark {
+  x: number;
+  y: number;
+  /** Label position, kept inside the plot */
+  labelX: number;
+  labelY: number;
+  /** °C */
+  temp: number;
+}
+
+export interface WindArrow {
+  t: number;
+  x: number;
+  /** Degrees the wind blows to; null when calm */
+  to: number | null;
+}
+
+export interface Rect {
+  key: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface DayChartsModel {
+  /** Plot width (without the gutter) */
+  pw: number;
+  ticks: { t: number; x: number }[];
+  temp: { line: string; area: string; marks: TempMark[]; lo: number; hi: number };
+  wind: { summary: string; arrows: WindArrow[]; bars: Rect[] };
+  rain: { total: number; top: number; bars: Rect[] };
+}
+
+function tempChart(steps: Step[], x: (t: number) => number, pw: number): DayChartsModel['temp'] {
+  const { tempH } = CHART;
+  let iLo = 0;
+  let iHi = 0;
+  steps.forEach((s, i) => {
+    if (s[1] < (steps[iLo] as Step)[1]) iLo = i;
+    if (s[1] > (steps[iHi] as Step)[1]) iHi = i;
+  });
+  const lo = steps[iLo]?.[1] ?? 0;
+  const hi = steps[iHi]?.[1] ?? 0;
+  const y = (v: number) => (hi === lo ? tempH / 2 : TEMP_PAD + (1 - (v - lo) / (hi - lo)) * (tempH - 2 * TEMP_PAD));
+  const points = steps.map((s): [number, number] => [x(s[0]), y(s[1])]);
+  const line = monotonePath(points);
+  const first = points[0] ?? [0, 0];
+  const last = points.at(-1) ?? first;
+  const marks = (iLo === iHi ? [iHi] : [iHi, iLo]).map(i => {
+    const [px, py] = points[i] ?? first;
+    return {
+      x: r1(px),
+      y: r1(py),
+      labelX: r1(clamp(px, 10, pw - 10)),
+      labelY: r1(i === iHi ? py - 8 : py + 16),
+      temp: steps[i]?.[1] ?? 0,
+    };
+  });
+  return { line, area: `${line}L${r1(last[0])},${tempH}L${r1(first[0])},${tempH}Z`, marks, lo, hi };
+}
+
+function windChart(steps: Step[], all: Step[], x: (t: number) => number, pw: number): DayChartsModel['wind'] {
+  const { windH } = CHART;
+  const pxPerS = (x(HOUR) - x(0)) / HOUR;
+  return {
+    summary: windSummary(steps),
+    arrows: arrowSteps(steps, all).map(s => ({ t: s[0], x: r1(clamp(x(s[0]), 6, pw - 6)), to: windTo(s[3]) })),
+    bars: steps.map(s => {
+      const c = windClass(s[3]);
+      const w = Math.min(14, Math.max(3, stepHours(s, all) * HOUR * pxPerS * 0.6));
+      const h = c ? (c / 4) * windH : 2;
+      return { key: s[0], x: r1(clamp(x(s[0]) - w / 2, 0, pw - w)), y: r1(windH - h), w: r1(w), h: r1(h) };
+    }),
+  };
+}
+
+function rainChart(steps: Step[], all: Step[], axis: Axis, x: (t: number) => number): DayChartsModel['rain'] {
+  const { rainH } = CHART;
+  const total = rainTotal(steps);
+  const list = total === 0 ? [] : rainBars(steps, all, axis);
+  let max = 0;
+  for (const b of list) max = Math.max(max, b.rate);
+  const top = niceMax(max);
+  const bars: Rect[] = [];
+  for (const b of list) {
+    if (b.mm <= 0) continue;
+    const h = Math.max(1.5, (b.rate / top) * rainH);
+    const bx = x(b.from) + 0.5;
+    bars.push({ key: b.to, x: r1(bx), y: r1(rainH - h), w: r1(Math.max(1.5, x(b.to) - bx - 0.5)), h: r1(h) });
+  }
+  return { total, top, bars };
+}
+
+/** Temperature, wind and rain of one day on a shared 00–24 axis, for a card `width` px wide; null without steps */
+export function dayCharts(date: string, steps: Step[], all: Step[], width: number): DayChartsModel | null {
+  if (!steps.length) return null;
+  const axis = dayAxis(date);
+  const pw = Math.max(120, width - CHART.gutter);
+  const x = xOf(axis, pw);
+  return {
+    pw,
+    ticks: ticks(axis).map(t => ({ t, x: r1(x(t)) })),
+    temp: tempChart(steps, x, pw),
+    wind: windChart(steps, all, x, pw),
+    rain: rainChart(steps, all, axis, x),
+  };
+}

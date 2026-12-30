@@ -1,8 +1,9 @@
+import type { ClockFormat, Unit } from '../lib/format.ts';
 import { createStore, readJson, writeJson } from './store.ts';
 
 export interface Settings {
-  unit: 'C' | 'F';
-  clock: '24' | '12';
+  unit: Unit;
+  clock: ClockFormat;
 }
 
 const KEY = 'meteo.settings';

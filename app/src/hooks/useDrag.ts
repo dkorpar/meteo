@@ -1,5 +1,6 @@
-// Gesture helper (design §5.5). Touch events for touch input, because the browser cancels
+// Gesture hook (design §5.5). Touch events for touch input, because the browser cancels
 // pointer events once it starts its own vertical scroll; pointer events for the mouse.
+import { type RefObject, useEffect, useEffectEvent } from 'react';
 
 export interface Drag {
   dx: number;
@@ -20,7 +21,7 @@ export interface DragHandlers {
 
 const LOCK = 8;
 
-export function attachDrag(el: HTMLElement, h: DragHandlers): () => void {
+function attachDrag(el: HTMLElement, h: DragHandlers): () => void {
   let x0 = 0;
   let y0 = 0;
   let drag: Drag | null = null;
@@ -89,9 +90,10 @@ export function attachDrag(el: HTMLElement, h: DragHandlers): () => void {
     e.preventDefault();
   };
   el.addEventListener('touchstart', onTouchStart, { passive: true });
+  // Not passive: a claimed drag calls preventDefault to stop the page from scrolling
   el.addEventListener('touchmove', onTouchMove, { passive: false });
-  el.addEventListener('touchend', finish);
-  el.addEventListener('touchcancel', finish);
+  el.addEventListener('touchend', finish, { passive: true });
+  el.addEventListener('touchcancel', finish, { passive: true });
   el.addEventListener('pointerdown', onPointerDown);
   el.addEventListener('click', onClick, true);
   return () => {
@@ -102,4 +104,16 @@ export function attachDrag(el: HTMLElement, h: DragHandlers): () => void {
     el.removeEventListener('pointerdown', onPointerDown);
     el.removeEventListener('click', onClick, true);
   };
+}
+
+/** Drag handling on `ref`'s element; the handlers always see the latest render's values. */
+export function useDrag(ref: RefObject<HTMLElement | null>, handlers: DragHandlers, enabled = true): void {
+  const start = useEffectEvent((d: Drag) => handlers.start?.(d));
+  const move = useEffectEvent((d: Drag) => handlers.move(d));
+  const end = useEffectEvent((d: Drag) => handlers.end(d));
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !enabled) return;
+    return attachDrag(el, { start, move, end });
+  }, [ref, enabled]);
 }

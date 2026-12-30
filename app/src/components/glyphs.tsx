@@ -182,11 +182,11 @@ export const RainChance = ({ pop }: { pop: number }) => (
     data-testid="rain"
     className="flex items-center justify-end gap-1 font-semibold text-(--pop) text-[13px] tabular-nums"
   >
-    {pop >= 10 && (
+    {pop >= 10 ? (
       <>
         <Umbrella size={13} />
         {pop}%
       </>
-    )}
+    ) : null}
   </span>
 );

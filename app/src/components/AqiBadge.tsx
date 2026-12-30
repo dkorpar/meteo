@@ -1,7 +1,12 @@
 import { categoryOf } from '../lib/air.ts';
 
+interface Props {
+  aqi: number;
+  size: number;
+}
+
 /** Round AQI badge in the category colour */
-export function AqiBadge({ aqi, size }: { aqi: number; size: number }) {
+export function AqiBadge({ aqi, size }: Props) {
   const c = categoryOf(aqi);
   return (
     <span

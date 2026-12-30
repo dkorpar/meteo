@@ -50,3 +50,6 @@ export function stripItems(
     (a, b) => a.t - b.t || (a.kind === b.kind ? 0 : a.kind === 'step' ? -1 : 1),
   );
 }
+
+/** The rain line is reserved only when some step has one, so the card stays evenly padded */
+export const hasRainLine = (items: StripItem[]) => items.some(i => i.kind === 'step' && i.pop >= 10);

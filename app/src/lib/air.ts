@@ -111,3 +111,9 @@ export function primaryAir(file: LocationFile, now: number): AirStation | null {
   const s = file.air?.[0];
   return s && now - s.t <= AIR_MAX_AGE ? s : null;
 }
+
+/** Why readings differ, for the station kinds in `list` */
+export function kindNotes(list: AirStation[]): string[] {
+  const kinds = new Set(list.map(s => s.kind));
+  return KIND_WHY.flatMap(k => (kinds.has(k.kind) ? [k.text] : []));
+}

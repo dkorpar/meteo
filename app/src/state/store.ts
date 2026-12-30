@@ -24,8 +24,12 @@ export function createStore<T>(initial: T): Store<T> {
   };
 }
 
-export function useStore<T>(store: Store<T>): T {
-  return useSyncExternalStore(store.subscribe, store.get, store.get);
+/** Whole state, or the part `select` returns: a primitive or an existing reference, so unrelated changes don't re-render. */
+export function useStore<T>(store: Store<T>): T;
+export function useStore<T, S>(store: Store<T>, select: (state: T) => S): S;
+export function useStore<T, S>(store: Store<T>, select?: (state: T) => S): T | S {
+  const get = select ? () => select(store.get()) : store.get;
+  return useSyncExternalStore<T | S>(store.subscribe, get, get);
 }
 
 /** localStorage helpers that never throw (private mode, quota, corrupt JSON). */
