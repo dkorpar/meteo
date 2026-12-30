@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { groupOf, isNight } from '../../../shared/symbols.ts';
 import { cx } from '../lib/cx.ts';
 import { attachDrag } from '../lib/drag.ts';
-import { currentIndex } from '../lib/forecast.ts';
+import { nowValues } from '../lib/forecast.ts';
 import { lazyChunk } from '../lib/lazy.ts';
 import { PAPER_THEME, themeFor, themeVars } from '../lib/theme.ts';
 import { clock } from '../state/clock.ts';
@@ -39,10 +39,9 @@ export function MainScreen({ onRefresh }: Props) {
   const code = codeOf(p, page);
   const file = croatia ? undefined : fileFor(w, code);
 
-  const current = file?.steps[currentIndex(file.steps, now)];
-  const theme = croatia
-    ? PAPER_THEME
-    : themeFor(current ? groupOf(current[2]) : 'clear', current ? isNight(current[2]) : false);
+  // The background follows the hero: the own station's weather when it reports one
+  const symbol = file ? nowValues(file, now)?.symbol : undefined;
+  const theme = croatia ? PAPER_THEME : themeFor(symbol ? groupOf(symbol) : 'clear', symbol ? isNight(symbol) : false);
 
   useEffect(() => {
     const id = setTimeout(() => loadCroatia().catch(() => {}), 1500);

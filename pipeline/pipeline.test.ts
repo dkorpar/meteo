@@ -7,6 +7,7 @@ import { newestTime, readBundle } from './air/parse.ts';
 import { buildCurrent } from './build/current.ts';
 import { buildDays, daySymbol } from './build/days.ts';
 import { buildOutput } from './build/output.ts';
+import { ownStation, stationKey } from './build/own.ts';
 import { mergeWarnings } from './build/warnings.ts';
 import { parseCap, parseCapTime } from './parse/cap.ts';
 import { parseForecast7d, parseIssued, toSteps } from './parse/forecast7d.ts';
@@ -83,6 +84,38 @@ describe('observations parser', () => {
     expect(bosiljevo?.humidity).toBeNull();
     expect(bosiljevo?.temp).toBe(-0.9);
   });
+  it('keeps the observed weather symbol of staffed stations only', () => {
+    const obs = parseObservations(fixture('obs'));
+    expect(obs.stations.find(s => s.name === 'RC Bilogora')?.symbol).toBe('1n');
+    expect(obs.stations.find(s => s.name === 'Bosiljevo')?.symbol).toBeNull();
+    expect(obs.stations.filter(s => s.symbol).length).toBe(39);
+  });
+});
+
+describe('own station', () => {
+  const obs = parseObservations(fixture('obs'));
+  it('normalises station names', () => {
+    expect(stationKey('RC Gradište (kod Županje)')).toBe('gradiste');
+    expect(stationKey('Split-Marjan-Marjan')).toBe('split-marjan');
+    expect(stationKey('Mali Lošinj - Ćunski')).toBe('mali-losinj-cunski');
+    expect(stationKey('ZAGREB-MAKSIMIR')).toBe(stationKey('Zagreb-Maksimir'));
+  });
+  it('matches by name or alias, never by distance', () => {
+    expect(ownStation(obs, 'ZAGREB-MAKSIMIR')).toMatchObject({ station: 'Zagreb-Maksimir', t: obs.t });
+    expect(ownStation(obs, 'BILOGORA')).toMatchObject({ station: 'RC Bilogora', symbol: '1n' });
+    expect(ownStation(obs, 'SPLIT')?.station).toBe('Split-Marjan');
+    expect(ownStation(obs, 'ZRAČNA LUKA ZAGREB')?.station).toBe('Zagreb-aerodrom');
+    expect(ownStation(obs, 'BOSILJEVO')).toMatchObject({ temp: -0.9, symbol: null });
+    // RC Osijek-Čepin is 12 km away in another town
+    expect(ownStation(obs, 'OSIJEK')).toBeUndefined();
+    expect(ownStation(obs, 'SAMOBOR')).toBeUndefined();
+    expect(ownStation(null, 'SPLIT')).toBeUndefined();
+  });
+  it('covers the 53 locations with a station of their own', () => {
+    const own = locations.map(l => ownStation(obs, l.code)).filter(Boolean);
+    expect(own).toHaveLength(53);
+    expect(own.filter(o => o?.symbol)).toHaveLength(37);
+  });
 });
 
 const step = (hour: number, symbol: string, pop = 0, temp = 5, mm = 0): Step => [
@@ -120,9 +153,18 @@ describe('current conditions', () => {
   const obs = {
     t: 1,
     stations: [
-      { name: 'Near but empty', lat: 45.0, lon: 16.0, temp: 1, windDir: null, wind: null, humidity: null },
-      { name: 'A', lat: 45.1, lon: 16.0, temp: 2, windDir: 'NE', wind: 3, humidity: 80 },
-      { name: 'Far', lat: 46.5, lon: 16.0, temp: 3, windDir: 'S', wind: 1, humidity: 70 },
+      {
+        name: 'Near but empty',
+        lat: 45.0,
+        lon: 16.0,
+        temp: 1,
+        windDir: null,
+        wind: null,
+        humidity: null,
+        symbol: null,
+      },
+      { name: 'A', lat: 45.1, lon: 16.0, temp: 2, windDir: 'NE', wind: 3, humidity: 80, symbol: null },
+      { name: 'Far', lat: 46.5, lon: 16.0, temp: 3, windDir: 'S', wind: 1, humidity: 70, symbol: null },
     ],
   };
   it('takes the nearest station with data within 50 km', () => {
@@ -178,6 +220,11 @@ describe('output', () => {
     expect(split.warnings.length).toBeGreaterThan(0);
     expect(split.warnings.every(x => x.area === 'HR027')).toBe(true);
     expect(split.now?.station).toMatch(/^Split/);
+  });
+  it('adds the own station only where there is one', () => {
+    const maksimir = build().output.get('loc/zagreb-maksimir.json') as LocationFile;
+    expect(maksimir.own).toMatchObject({ station: 'Zagreb-Maksimir', t: obs.t });
+    expect((build().output.get('loc/samobor.json') as LocationFile).own).toBeUndefined();
   });
 
   it('adds the nearby air-quality stations, a background station first', () => {

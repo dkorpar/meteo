@@ -21,17 +21,16 @@ Tags:
 ## Current state
 
 - Pipeline fetches 5 DHMZ files: `7d`, `cap0/1/2` (today, tomorrow, day after), `obs` (`hrvatska_n`). The radar GIF is loaded by the app directly.
-- Air quality (iszz.azo.hr, not DHMZ, spec `.kiro/specs/air-quality/`): pipeline part written but uncommitted (`pipeline/air/`, `pipeline/build/air.ts`, `LocationFile.air`). Card and drawer (tasks 5–6) not built.
-- Location file (`data/loc/{slug}.json`): `steps` as `[t, temp, symbol, wind, mm, pop]`, `days` (`lo, hi, pop, mm, symbol`), `now` (nearest station within 50 km: `station, km, t, temp, windDir, wind, humidity`), `warnings` (county only), `air`. About 4 KB; `pipeline/pipeline.test.ts` caps each file at 6 KB, so put shared data (region texts, station lists) in separate files, not in every location file.
-- What the parsers drop: `hrvatska_n` drops `Tlak`, `TlakTend`, `Vrijeme`, `VrijemeZnak`, `autom`. CAP keeps only English infos and only `event`, level, type, onset, expires (drops `description`, `instruction`, `certainty`).
+- Air quality (iszz.azo.hr, not DHMZ, spec `.kiro/specs/air-quality/`): built (card and drawer).
+- Day detail (spec `.kiro/specs/day-detail/`): own-station hero, sunrise/sunset columns, day drawer with warnings, strip and charts: built.
+- Location file (`data/loc/{slug}.json`): `steps` as `[t, temp, symbol, wind, mm, pop]`, `days` (`lo, hi, pop, mm, symbol`), `now` (nearest station within 50 km: `station, km, t, temp, windDir, wind, humidity`), `own` (the location's own station by name or alias, 53 of 323: `station, t, temp, symbol`), `warnings` (county only), `air`. About 4–6 KB; `pipeline/pipeline.test.ts` caps each file at 7 KB, so put shared data (region texts, station lists) in separate files, not in every location file.
+- What the parsers drop: `hrvatska_n` drops `Tlak`, `TlakTend`, `Vrijeme` (text; `VrijemeZnak` is kept as `symbol`). CAP keeps only English infos and only `event`, level, type, onset, expires (drops `description`, `instruction`, `certainty`).
 
 ## Main screen (current location)
 
 Hero
 
-- [shown] Icon, temperature, condition and L/H, all from the 7d step for the current hour.
-- [in JSON] Measured temperature of the nearest station (`now.temp`, `now.station`, `now.km`, `now.t`). Suggested as a small muted line under L/H ("Measured 4.3° · Zagreb-Maksimir, 2 km · 14:00"); the design rule keeps the forecast value in the hero.
-- [parser] Observed condition of staffed stations (`Vrijeme`, `VrijemeZnak`, `autom="0"`), usable when such a station is within a few km.
+- [shown] Icon, temperature, condition and L/H: measured by the location's own station (`own`, ≤ 2 h old; condition only from staffed stations), else the 7d step for the current hour.
 
 Warning card
 
@@ -41,7 +40,7 @@ Warning card
 
 Hourly card
 
-- [shown] Time, icon, temperature, rain % (≥ 10 %).
+- [shown] Time, icon, temperature, rain % (≥ 10 %); sunrise and sunset columns (computed); "Now" uses the hero values.
 - [in JSON] Rain mm per step (`step[4]`): small "0.4 mm" under the % or a thin bar.
 - [in JSON] Wind per step (`step[3]`, e.g. `NW2`): arrow pointing where the wind blows to, weight by class (`meteo-data.md` §6.2). Strong NE on the coast = "Bura", SE = "Jugo".
 
@@ -51,12 +50,10 @@ Stats card
 - [in JSON] Today's rain total (`day.mm`), e.g. "60% · 4 mm".
 - [in JSON + computed] Feels-like and dew point from `now.temp`, humidity and wind.
 - [parser] Pressure and 3 h trend (`Tlak`, `TlakTend`): "1027 hPa ↓".
-- [computed] Sunrise / sunset from the location's lat/lon.
 - Wind shows m/s only; km/h could be added or tied to the °C/°F setting.
 
 Possible new cards (between the stats card and "7 days")
 
-- Air quality (in progress, air-quality spec tasks 5–6).
 - [new feed] Regional text forecast: `regije_danas` for the location's region, `zg_text` for Zagreb, `prognoza_danas` / `prognoza_sutra`. Croatian only. Region from the county (`meteo-data.md` §4.2). Put it in one shared regions file.
 - [new feed] Yesterday measured: `tx` max, `tn` min, `t5` ground frost, `oborina` 24 h rain. One line, "Yesterday 3° – 9° · 2.4 mm". Name match through `now.station` with the normaliser (§4.1); not every location gets it.
 - [new feed, coast] Sea temperature: nearest of 17 `more_n` stations, "Sea 14°". The stations need coordinates added by hand.
@@ -66,12 +63,8 @@ Possible new cards (between the stats card and "7 days")
 
 ## "7 days" day drawer
 
-- [shown] Header, summary (icon, condition, L/H, rain %), one row per step (time, icon, temperature, rain %). Steps are hourly for days 0–3, 3-hourly for 4–5, 6-hourly for 6.
-- [in JSON] Day rain total in the summary (`day.mm`).
-- [in JSON] Rain mm and wind per row.
-- [in JSON] Temperature line chart with rain bars, from the day's steps (best for days 0–3).
-- [in JSON] Warnings for days 0–2: `file.warnings` holds all 3 CAP days but only today's are used (`todayWarnings`).
-- [computed] Sunrise, sunset, day length.
+- [shown] Header, summary (icon, condition, L/H, rain %), that day's warnings (days 0–2), a step strip like the hourly card with sunrise/sunset, and charts for temperature, wind (class + direction) and rain (mm per hour, day total). Steps are hourly for days 0–3, 3-hourly for 4–5, 6-hourly for 6.
+- [computed] Day length.
 - [new feed] DHMZ forecaster's forecast: region Tmin/Tmax, icon, wind for days 0–1 (`prognoza_danas` / `sutra`), inland or coast outlook for days 2–4 (`prognoza_izgledi`). One line next to the model numbers.
 - [new feed] Bio forecast and heat or cold wave level for days 0–3.
 - Not available per day: humidity, pressure, cloud cover, gusts, UV.
@@ -101,7 +94,7 @@ Gusts, cloud cover, visibility (only marine text), humidity / pressure forecasts
 
 ## Cheapest first
 
-1. UI only (data already in the location file): rain mm and wind per step, day rain total, warnings in drawers for days 1–2, measured-temperature line, feels-like, dew point, sunrise / sunset.
-2. Parser changes on fetched files: pressure and trend, observed condition, CAP description, stations file for the Croatia page.
+1. UI only (data already in the location file): rain mm and wind in the hourly card, day rain total in the stats card, feels-like, dew point.
+2. Parser changes on fetched files: pressure and trend, CAP description, stations file for the Croatia page.
 3. Static data: sea-area mapping for coastal locations, sea areas on the map.
 4. New feeds: region text forecasts first (`prognoza_danas`, `prognoza_sutra`, `prognoza_izgledi`, `regije_danas`, no station matching). Then name-matched feeds (`tx`, `tn`, `oborina`, `more_n`, `k1`), which need hand-added coordinates or an alias table.

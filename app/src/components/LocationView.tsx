@@ -1,14 +1,15 @@
 import { memo, type ReactNode, useMemo } from 'react';
 import { displayName } from '../../../shared/names.ts';
 import { groupOf } from '../../../shared/symbols.ts';
-import type { AirStation, Current, Day, LocationFile, Step, Warning } from '../../../shared/types.ts';
+import type { AirStation, Current, Day, LocationFile, StaticLocation, Warning } from '../../../shared/types.ts';
 import { zagrebDate } from '../../../shared/zagreb-time.ts';
 import { categoryOf, primaryAir, stationTitle } from '../lib/air.ts';
 import { cx } from '../lib/cx.ts';
-import { currentIndex, isStale, nextHours, todayWarnings, visibleDays } from '../lib/forecast.ts';
-import { dayShort, deg, hourLabel, temp, timeLabel, windowLabel } from '../lib/format.ts';
+import { isStale, nextHours, nowValues, todayWarnings, visibleDays, withNow } from '../lib/forecast.ts';
+import { dayShort, deg, temp, timeLabel } from '../lib/format.ts';
 import { useLocation } from '../lib/locations.ts';
-import { ALERT_STYLE, LABEL } from '../lib/theme.ts';
+import { type StripItem, stripItems } from '../lib/strip.ts';
+import { LABEL } from '../lib/theme.ts';
 import { clock } from '../state/clock.ts';
 import { HERE } from '../state/places.ts';
 import { type Settings, settings } from '../state/settings.ts';
@@ -16,18 +17,11 @@ import { useStore } from '../state/store.ts';
 import { openLayer } from '../state/ui.ts';
 import { failedFor, fileFor, loadLocation, weather } from '../state/weather.ts';
 import { AqiBadge } from './AirBadge.tsx';
+import { AlertCard } from './AlertCard.tsx';
+import { CARD, PAD } from './card.ts';
 import { Arrow, Chevron, Drop, Forward, Gear, Pin, RainChance, Umbrella, Wind } from './glyphs.tsx';
+import { Strip } from './Strip.tsx';
 import { WeatherIcon } from './WeatherIcon.tsx';
-
-const base = import.meta.env.BASE_URL;
-
-const CARD = 'mt-3 rounded-xl bg-(--card)';
-const PAD = 'px-4 py-3.5';
-const ALERT_COLOURS = {
-  yellow: 'bg-[#ffd84a] text-[#2b2200]',
-  orange: 'bg-[#ff9a2e] text-[#2b1600]',
-  red: 'bg-danger text-white',
-} as const;
 
 interface Props {
   page: string;
@@ -40,14 +34,14 @@ export function LocationView({ page, code }: Props) {
   const w = useStore(weather);
   const file = fileFor(w, code);
   const failed = failedFor(w, code);
-  const county = useLocation(code)?.county;
+  const place = useLocation(code);
   const name = displayName(code);
 
   return (
     <>
       <TopBar icon={page === HERE ? <Arrow size={14} /> : <Pin />} name={name} />
       {file ? (
-        <Forecast file={file} now={now} s={s} county={county} />
+        <Forecast file={file} now={now} s={s} place={place} />
       ) : failed ? (
         <div className={EMPTY}>
           <p>Weather data is unavailable.</p>
@@ -95,36 +89,46 @@ interface ForecastProps {
   file: LocationFile;
   now: number;
   s: Settings;
-  county: string | undefined;
+  place: StaticLocation | undefined;
 }
 
-const Forecast = memo(function Forecast({ file, now, s, county }: ForecastProps) {
+const Forecast = memo(function Forecast({ file, now, s, place }: ForecastProps) {
   const view = useMemo(() => {
-    const current = file.steps[currentIndex(file.steps, now)];
-    const days = visibleDays(file.days, now);
+    const current = nowValues(file, now);
+    const visible = visibleDays(file.days, now);
+    // Today's range includes the measured temperature, so the hero never reads "6°" over "H 5°"
+    const days = visible[0] ? [withNow(visible[0], current?.temp), ...visible.slice(1)] : visible;
+    const hours = nextHours(file.steps, now);
     return {
       current,
       days,
-      hours: nextHours(file.steps, now),
+      hours: stripItems(hours, now, hours.at(-1)?.[0] ?? now, place, current),
       warnings: todayWarnings(file.warnings, now),
       air: primaryAir(file, now),
     };
-  }, [file, now]);
+  }, [file, now, place]);
   const { current, days, hours, warnings, air } = view;
   const today = days[0];
   if (!current) return null;
-  const group = groupOf(current[2]);
+  const group = groupOf(current.symbol);
 
   return (
     <>
       <div className="pb-2 text-center">
-        <WeatherIcon className="mx-auto mt-1 -mb-1.5 size-[210px]" symbol={current[2]} size={210} animated decorative />
+        <WeatherIcon
+          className="mx-auto mt-1 -mb-1.5 size-[210px]"
+          symbol={current.symbol}
+          size={210}
+          animated
+          decorative
+        />
         {/* The degree sign is absolutely positioned so only the digits are centred */}
         <div
           data-testid="temp"
+          data-measured={current.measured || undefined}
           className="relative inline-block font-extralight text-[84px] leading-none tracking-[-3px] tabular-nums"
         >
-          {temp(current[1], s.unit)}
+          {temp(current.temp, s.unit)}
           <sup className="absolute top-[0.06em] left-full ml-1 text-[0.5em] leading-none tracking-normal">°</sup>
         </div>
         <div className="mt-2 font-medium text-[19px]">{LABEL[group]}</div>
@@ -134,8 +138,8 @@ const Forecast = memo(function Forecast({ file, now, s, county }: ForecastProps)
           </div>
         )}
       </div>
-      {warnings[0] && <WarningCard warnings={warnings} now={now} s={s} county={county} />}
-      <HourlyCard hours={hours} now={now} s={s} />
+      {warnings[0] && <WarningCard warnings={warnings} now={now} s={s} county={place?.county} />}
+      <HourlyCard items={hours} s={s} />
       <StatsCard current={file.now} today={today} />
       {air && <AirCard station={air} />}
       <DaysCard days={days} now={now} s={s} />
@@ -146,55 +150,24 @@ const Forecast = memo(function Forecast({ file, now, s, county }: ForecastProps)
 
 function WarningCard({ warnings, now, s, county }: { warnings: Warning[]; now: number; s: Settings; county?: string }) {
   const top = warnings[0] as Warning;
-  const style = ALERT_STYLE[top.level];
-  const more = warnings.length - 1;
   return (
     <div role="alert">
-      <button
-        type="button"
-        data-testid="alert"
-        data-style={style}
-        className={cx(CARD, PAD, 'flex w-full items-center gap-3 text-left', ALERT_COLOURS[style])}
+      <AlertCard
+        warning={top}
+        now={now}
+        s={s}
+        county={county}
+        more={warnings.length - 1}
         onClick={() => openLayer('croatia', { croatiaDay: 0, croatiaCounty: top.area })}
-      >
-        <span className="grid size-[38px] flex-none place-items-center rounded-full bg-white/85">
-          <img src={`${base}icons/fill-static/code-${style}.svg`} width={32} height={32} alt="" />
-        </span>
-        <span>
-          <b className="block font-semibold text-[15px]">{top.title}</b>
-          <small className="text-[13px] opacity-80">
-            {county ? `${county} · ` : ''}
-            {windowLabel(top.onset, top.expires, now, s.clock)}
-            {more > 0 ? ` · +${more} more` : ''}
-          </small>
-        </span>
-      </button>
+      />
     </div>
   );
 }
 
-function HourlyCard({ hours, now, s }: { hours: Step[]; now: number; s: Settings }) {
-  // Reserve the rain line only when some hour has one, so the card stays evenly padded
-  const hasPop = hours.some(h => h[5] >= 10);
+function HourlyCard({ items, s }: { items: StripItem[]; s: Settings }) {
   return (
     <div className={cx(CARD, PAD)}>
-      {/* No touch-pan-x here: it would stop a vertical swipe on the strip from scrolling the page */}
-      <div data-hours className="no-scrollbar -mx-4 flex snap-x snap-proximity gap-1.5 overflow-x-auto px-3">
-        {hours.map((h, i) => (
-          <div data-testid="hour" className="flex-[0_0_58px] snap-start text-center" key={h[0]}>
-            <div data-testid="hour-time" className="whitespace-nowrap text-(--muted) text-[12px]">
-              {i === 0 && h[0] <= now ? 'Now' : hourLabel(h[0], s.clock)}
-            </div>
-            <WeatherIcon className="mx-auto mt-1 mb-0.5 size-10" symbol={h[2]} size={40} />
-            <div className="font-medium text-[16px] tabular-nums">{deg(h[1], s.unit)}</div>
-            {hasPop && (
-              <div data-testid="hour-pop" className="mt-px h-[13px] font-semibold text-(--pop) text-[10.5px]">
-                {h[5] >= 10 ? `${h[5]}%` : ''}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
+      <Strip items={items} s={s} />
     </div>
   );
 }

@@ -10,6 +10,8 @@ export interface Station {
   windDir: string | null;
   wind: number | null;
   humidity: number | null;
+  /** DHMZ symbol of the observed weather; only staffed stations report it */
+  symbol: string | null;
 }
 
 export interface Observations {
@@ -36,6 +38,7 @@ export function parseObservations(xml: string): Observations {
     const dir = textOf(data, 'VjetarSmjer');
     const humidity = num(textOf(data, 'Vlaga'));
     const windDir = WIND_DIRS.has(dir) ? dir : null;
+    const symbol = textOf(data, 'VrijemeZnak');
     stations.push({
       name: textOf(g, 'GradIme'),
       lat,
@@ -45,6 +48,8 @@ export function parseObservations(xml: string): Observations {
       wind: windDir === 'C' ? 0 : windDir ? num(textOf(data, 'VjetarBrzina')) : null,
       // DHMZ writes 0 where its website shows "-"
       humidity: humidity ? humidity : null,
+      // Same codes as the 7d feed, e.g. "3" or "1n"
+      symbol: /^\d{1,2}n?$/.test(symbol) ? symbol : null,
     });
   }
   return { t: zagrebToUtc(dmy[0], dmy[1], dmy[2], hour), stations };

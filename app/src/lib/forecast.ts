@@ -4,6 +4,34 @@ import { addDays, dayStart, zagrebDate } from '../../../shared/zagreb-time.ts';
 
 const HOUR = 3600;
 
+/** Older own-station readings fall back to the forecast */
+export const OWN_MAX_AGE = 2 * HOUR;
+
+export interface NowValues {
+  temp: number;
+  symbol: string;
+  /** True when any value comes from the own station */
+  measured: boolean;
+}
+
+/** Hero values: the own station's reading where it has one, else the current forecast step. */
+export function nowValues(file: LocationFile, now: number): NowValues | null {
+  const step = file.steps[currentIndex(file.steps, now)];
+  if (!step) return null;
+  const own = file.own && now - file.own.t <= OWN_MAX_AGE ? file.own : null;
+  return {
+    temp: own?.temp ?? step[1],
+    symbol: own?.symbol ?? step[2],
+    measured: own?.temp != null || own?.symbol != null,
+  };
+}
+
+/** A day's range widened to include the now temperature (today only). */
+export function withNow(day: Day, temp: number | undefined): Day {
+  if (temp === undefined || (temp >= day.lo && temp <= day.hi)) return day;
+  return { ...day, lo: Math.min(day.lo, temp), hi: Math.max(day.hi, temp) };
+}
+
 /** Last step that has started; the first step when all are in the future. */
 export function currentIndex(steps: Step[], now: number): number {
   let index = 0;

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import locations from '../app/src/static/locations.json' with { type: 'json' };
 import { displayName } from './names.ts';
 import { fold, slugify } from './slug.ts';
+import { sunTimes } from './sun.ts';
 import { dayVariant, groupOf, isNight } from './symbols.ts';
 import { addDays, dayStart, parseDmy, zagrebDate, zagrebParts, zagrebToUtc } from './zagreb-time.ts';
 
@@ -126,5 +127,22 @@ describe('zagreb time', () => {
     expect(parseDmy('29.12.2026.')).toEqual([2026, 12, 29]);
     expect(parseDmy(' 1.2.2026 ')).toEqual([2026, 2, 1]);
     expect(parseDmy('x')).toBeNull();
+  });
+});
+
+describe('sun times', () => {
+  const utc = (iso: string) => Date.parse(iso) / 1000;
+  // Reference: sunrise-sunset.org for Zagreb (45.8144, 15.9780)
+  it.each([
+    ['2026-06-21', '2026-06-21T03:06:00Z', '2026-06-21T18:49:48Z'],
+    ['2026-12-30', '2026-12-30T06:37:02Z', '2026-12-30T15:20:05Z'],
+    ['2026-03-29', '2026-03-29T04:41:36Z', '2026-03-29T17:20:05Z'],
+  ])('Zagreb on %s within a minute', (date, rise, set) => {
+    const sun = sunTimes(date, 45.8144, 15.978);
+    expect(Math.abs((sun.rise ?? 0) - utc(rise))).toBeLessThan(60);
+    expect(Math.abs((sun.set ?? 0) - utc(set))).toBeLessThan(60);
+  });
+  it('has no sunrise in the polar night', () => {
+    expect(sunTimes('2026-12-21', 80, 15)).toEqual({ rise: null, set: null });
   });
 });

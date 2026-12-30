@@ -14,6 +14,7 @@ import type { Observations } from '../parse/observations.ts';
 import { airFor } from './air.ts';
 import { buildCurrent } from './current.ts';
 import { buildDays } from './days.ts';
+import { ownStation } from './own.ts';
 import { mergeWarnings } from './warnings.ts';
 import type { Output } from './write.ts';
 
@@ -55,6 +56,8 @@ export function buildOutput(
       warnings: byArea.get(loc.area) ?? ([] as Warning[]),
       air: airFor(inputs.air, loc.lat, loc.lon),
     };
+    const own = ownStation(inputs.obs, loc.code);
+    if (own) file.own = own;
     output.set(`loc/${loc.slug}.json`, file);
   }
 

@@ -27,6 +27,16 @@ export interface Current {
   humidity: number | null;
 }
 
+/** The location's own hrvatska_n station (same name or alias), never the nearest one */
+export interface Own {
+  station: string;
+  /** Observation time, utc epoch s */
+  t: number;
+  temp: number | null;
+  /** DHMZ symbol of the observed weather (staffed stations only) */
+  symbol: string | null;
+}
+
 export type WarningLevel = 2 | 3 | 4;
 
 export interface Warning {
@@ -75,6 +85,8 @@ export interface LocationFile {
   warnings: Warning[];
   /** Primary station first; optional because files cached before air quality lack it */
   air?: AirStation[];
+  /** Only when the location has its own station */
+  own?: Own;
 }
 
 export interface WarningsFile {

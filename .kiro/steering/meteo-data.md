@@ -255,6 +255,7 @@ Notation: `elem` = element, `@attr` = attribute, `[]` = repeated. All numbers ar
 
 - Observation time = `Datum` + `Termin`:00 in **local time** (Europe/Zagreb).
 - Automatic stations normally have `VrijemeZnak` = `-` and a wind-only `Vrijeme` (e.g. "lahor", "povjetarac", "umjeren vjetar"). For an icon you need a staffed station or the 7d forecast symbol for the current hour.
+- Station to 7d location by name (used for the hero, `pipeline/build/own.ts`, 29.12.2026 fixture): the §4.1 normaliser matches 43 of 323 locations (29 staffed); an alias table adds 10 (Split-Marjan, the six `-aerodrom` stations for `ZRAČNA LUKA …`, Parg-Čabar, Vukovar-Grabovo, Mali Lošinj - Ćunski). 39 of 63 stations are staffed and report `VrijemeZnak`.
 - Europa `Termin` lags (21 when Croatia showed 23).
 
 ### 5.2 `tx.xml`, `tn.xml`, `t5.xml`
