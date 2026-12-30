@@ -5,7 +5,7 @@ inclusion: always
 # Meteo app: project context and decisions
 
 A minimal, iPhone-first weather **PWA** for Croatia built on the free DHMZ (meteo.hr) XML feeds.
-The data reference is `meteo-data.md` (file map, schemas, joins, code tables, freshness). Read it before touching data.
+The data reference is `meteo-data.md` (file map, schemas, joins, code tables, freshness). Read it before touching data. `data-roadmap.md` lists what each screen shows and which data could be added.
 
 ## Status
 
