@@ -1,8 +1,9 @@
 import { memo, type ReactNode, useMemo } from 'react';
 import { displayName } from '../../../shared/names.ts';
 import { groupOf } from '../../../shared/symbols.ts';
-import type { Current, Day, LocationFile, Step, Warning } from '../../../shared/types.ts';
+import type { AirStation, Current, Day, LocationFile, Step, Warning } from '../../../shared/types.ts';
 import { zagrebDate } from '../../../shared/zagreb-time.ts';
+import { categoryOf, primaryAir } from '../lib/air.ts';
 import { cx } from '../lib/cx.ts';
 import { currentIndex, isStale, nextHours, todayWarnings, visibleDays } from '../lib/forecast.ts';
 import { dayShort, deg, hourLabel, temp, timeLabel, windowLabel } from '../lib/format.ts';
@@ -14,7 +15,8 @@ import { type Settings, settings } from '../state/settings.ts';
 import { useStore } from '../state/store.ts';
 import { openLayer } from '../state/ui.ts';
 import { failedFor, fileFor, loadLocation, weather } from '../state/weather.ts';
-import { Arrow, Chevron, Drop, Gear, Pin, RainChance, Umbrella, Wind } from './glyphs.tsx';
+import { AqiBadge } from './AirBadge.tsx';
+import { Arrow, Chevron, Drop, Forward, Gear, Pin, RainChance, Umbrella, Wind } from './glyphs.tsx';
 import { WeatherIcon } from './WeatherIcon.tsx';
 
 const base = import.meta.env.BASE_URL;
@@ -94,9 +96,15 @@ const Forecast = memo(function Forecast({ file, now, s, county }: ForecastProps)
   const view = useMemo(() => {
     const current = file.steps[currentIndex(file.steps, now)];
     const days = visibleDays(file.days, now);
-    return { current, days, hours: nextHours(file.steps, now), warnings: todayWarnings(file.warnings, now) };
+    return {
+      current,
+      days,
+      hours: nextHours(file.steps, now),
+      warnings: todayWarnings(file.warnings, now),
+      air: primaryAir(file, now),
+    };
   }, [file, now]);
-  const { current, days, hours, warnings } = view;
+  const { current, days, hours, warnings, air } = view;
   const today = days[0];
   if (!current) return null;
   const group = groupOf(current[2]);
@@ -123,6 +131,7 @@ const Forecast = memo(function Forecast({ file, now, s, county }: ForecastProps)
       {warnings[0] && <WarningCard warnings={warnings} now={now} s={s} county={county} />}
       <HourlyCard hours={hours} now={now} s={s} />
       <StatsCard current={file.now} today={today} />
+      {air && <AirCard station={air} />}
       <DaysCard days={days} now={now} s={s} />
       <Footer issued={isStale(file, now) ? file.run.issued : null} now={now} s={s} />
     </>
@@ -211,6 +220,33 @@ function StatsCard({ current, today }: { current: Current | null; today: Day | u
       <Stat icon={<Drop />} value={current?.humidity != null ? `${current.humidity}%` : '–'} label="Humidity" />
       <Stat icon={<Umbrella />} value={today ? `${today.pop}%` : '–'} label="Rain chance" />
     </div>
+  );
+}
+
+function AirCard({ station }: { station: AirStation }) {
+  const c = categoryOf(station.aqi);
+  return (
+    <button
+      type="button"
+      data-testid="air"
+      className={cx(CARD, PAD, 'block w-full text-left')}
+      onClick={() => openLayer('air', { airStation: 0 })}
+      aria-label={`Air quality ${station.aqi}, ${c.name}. Open details`}
+    >
+      <span className="caption mb-2 block text-(--muted)">Air quality</span>
+      <span className="flex items-center gap-3">
+        <AqiBadge aqi={station.aqi} size={40} />
+        <span className="min-w-0 flex-1">
+          <b data-testid="air-category" className="block font-semibold text-[16px]">
+            {c.name}
+          </b>
+          <small className="block truncate text-(--muted) text-[13px]">
+            {station.name} · {station.km} km
+          </small>
+        </span>
+        <Forward />
+      </span>
+    </button>
   );
 }
 

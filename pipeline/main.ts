@@ -1,9 +1,11 @@
-// Fetch the DHMZ feeds and write one JSON file per location.
+// Fetch the DHMZ feeds and the air-quality data, and write one JSON file per location.
 // Usage: pnpm pipeline [--fixtures] [--out app/public/data] [--cache .cache]
 import { appendFileSync, readFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import type { SourceStatus, StaticLocation } from '../shared/types.ts';
+import { type AirResult, fetchAir, parseBundle } from './air/fetch.ts';
+import { newestTime, readBundle, shiftBundle } from './air/parse.ts';
 import { buildOutput, type Inputs, shiftInputs } from './build/output.ts';
 import { writeOutput } from './build/write.ts';
 import { type FetchResult, fetchSource } from './fetch.ts';
@@ -26,7 +28,7 @@ const locations = JSON.parse(
   readFileSync(new URL('../app/src/static/locations.json', import.meta.url), 'utf8'),
 ) as StaticLocation[];
 
-async function load(): Promise<Map<SourceKey, FetchResult>> {
+async function load(): Promise<{ results: Map<SourceKey, FetchResult>; air: AirResult }> {
   const results = new Map<SourceKey, FetchResult>();
   if (args.fixtures) {
     const dir = new URL('./fixtures/', import.meta.url).pathname;
@@ -34,7 +36,8 @@ async function load(): Promise<Map<SourceKey, FetchResult>> {
       const body = readFixture(dir, s.key);
       results.set(s.key, { body, status: body ? 'unchanged' : 'missing', state: {}, detail: 'fixture' });
     }
-    return results;
+    const bundle = parseBundle(readFixture(dir, 'air', 'json'));
+    return { results, air: { bundle, status: bundle ? 'unchanged' : 'missing', state: {}, detail: 'fixture' } };
   }
 
   const store = openStore(args.cache);
@@ -46,22 +49,26 @@ async function load(): Promise<Map<SourceKey, FetchResult>> {
     writeBody: store.writeBody,
     userAgent: USER_AGENT,
   };
-  await Promise.all(
-    SOURCES.map(async s => {
+  // Different hosts, so the paced air requests run alongside the DHMZ downloads
+  const [air] = await Promise.all([
+    fetchAir(store.state.sources.air, deps),
+    ...SOURCES.map(async s => {
       const result = await fetchSource(s, store.state.sources[s.key], deps);
       store.state.sources[s.key] = result.state;
       results.set(s.key, result);
     }),
-  );
+  ]);
+  store.state.sources.air = air.state;
   store.save();
-  return results;
+  return { results, air };
 }
 
-const results = await load();
+const { results, air } = await load();
 for (const s of SOURCES) {
   const r = results.get(s.key);
   console.log(`${s.key.padEnd(5)} ${r?.status.padEnd(9)} ${r?.detail}`);
 }
+console.log(`air   ${air.status.padEnd(9)} ${air.detail}`);
 
 const body = (key: SourceKey) => results.get(key)?.body ?? null;
 const forecastXml = body('7d');
@@ -75,9 +82,21 @@ const caps: (CapFile | null)[] = (['cap0', 'cap1', 'cap2'] as const).map(k => {
   return xml ? parseCap(xml) : null;
 });
 const obsXml = body('obs');
-let inputs: Inputs = { forecast: parseForecast7d(forecastXml), caps, obs: obsXml ? parseObservations(obsXml) : null };
 
 const now = nowSec();
+let airBundle = air.bundle;
+if (args.fixtures && airBundle) {
+  // Move the newest air hour to the last full hour, so the readings look current
+  const newest = newestTime(airBundle);
+  if (newest !== null) airBundle = shiftBundle(airBundle, Math.floor(now / 3600) * 3600 - newest);
+}
+let inputs: Inputs = {
+  forecast: parseForecast7d(forecastXml),
+  caps,
+  obs: obsXml ? parseObservations(obsXml) : null,
+  air: readBundle(airBundle, now),
+};
+
 if (args.fixtures) {
   // Shift by whole days so the first step is within the last 24 h and day/night icons stay right
   const first = Math.min(...[...inputs.forecast.steps.values()].map(s => s[0]?.[0] ?? Infinity));
@@ -93,8 +112,9 @@ const versions: Record<SourceKey, string | null> = {
   cap2: caps[2]?.identifier ?? null,
   obs: inputs.obs ? new Date(inputs.obs.t * 1000).toISOString() : null,
 };
-const sources: Record<string, SourceStatus> = Object.fromEntries(
-  SOURCES.map(s => {
+const airNewest = airBundle ? newestTime(airBundle) : null;
+const sources: Record<string, SourceStatus> = Object.fromEntries([
+  ...SOURCES.map(s => {
     const r = results.get(s.key);
     return [
       s.key,
@@ -105,7 +125,15 @@ const sources: Record<string, SourceStatus> = Object.fromEntries(
       },
     ];
   }),
-);
+  [
+    'air',
+    {
+      version: airNewest === null ? null : `${new Date(airNewest * 1000).toISOString()}, ${inputs.air.length} stations`,
+      fetchedAt: air.state.fetchedAt ?? null,
+      stale: air.status !== 'fresh' && air.status !== 'unchanged',
+    },
+  ],
+]);
 
 const { output, missing } = buildOutput(inputs, locations, now, sources);
 if (missing.length) console.warn(`no forecast for ${missing.length} location(s): ${missing.join(', ')}`);

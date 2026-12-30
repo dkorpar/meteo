@@ -19,9 +19,10 @@ The data reference is `meteo-data.md` (file map, schemas, joins, code tables, fr
 - DHMZ hosts send **no CORS headers**, so the PWA cannot fetch them directly. The scheduled pipeline fetches them (ETag/If-None-Match, gzip) and publishes JSON on the app's own origin.
 - The pipeline turns the 7 MB `7d_graf_i_simboli.xml` into one small JSON file per location (`data/loc/{slug}.json`) and matches CAP warnings to counties.
 - Files the pipeline reads: `7d_graf_i_simboli.xml` (hourly + daily), `cap_hr_today/tomorrow/day_after_tomorrow.xml` (warnings), `hrvatska_n.xml` (current wind/humidity for the stats card). The radar GIF `https://vrijeme.hr/anim_kompozit.gif` is loaded directly by the app as an `<img>` (decided; not cached).
+- Air quality comes **only** from the iszz.azo.hr portal API (not DHMZ, not meteo.hr pages): station list + one paced call per station, refreshed every ≥ 25 min; the pipeline computes the US AQI and writes the nearby stations into each location file (`air`). Spec: `.kiro/specs/air-quality/`; API facts in `meteo-data.md` §11.
 - Static data shipped with the app: the 323 location list, their coordinates, county outlines.
 - Geolocation only works on HTTPS (iPhone Safari won't prompt on plain http).
-- Credits required: "Source: DHMZ / meteo.hr" (licence condition), "Icons: Meteocons", and OSM credit for the geocoded coordinates ("© OpenStreetMap contributors", ODbL).
+- Credits required: "Source: DHMZ / meteo.hr" (licence condition), "Icons: Meteocons", OSM credit for the geocoded coordinates ("© OpenStreetMap contributors", ODbL), and the air-quality credit "iszz.azo.hr (Ministry of Environmental Protection and Green Transition)" in the air drawer.
 
 ## Approved design (Poster)
 
@@ -36,6 +37,7 @@ The data reference is `meteo-data.md` (file map, schemas, joins, code tables, fr
 - Cards: radius 12 px, translucent. On light backgrounds cards are a darker tint `rgba(20,32,52,.09)` and small icons get `drop-shadow(0 1px 1.2px rgba(20,32,52,.45)) saturate(1.25)` (chosen "option 3").
 - Hourly card: no title, no highlight on "Now"; time, icon, temp, rain % only when ≥10%. The rain line is reserved only if some hour has one, so padding stays even.
 - Stats card: wind (outline icon), humidity (filled drop), rain chance (filled umbrella).
+- Air quality card below the stats card (hidden without a station within 20 km or with a reading over 6 h old): round US AQI badge in the IQAir category colour, category name, station · km. The station is the nearest background station within 10 km, else the nearest. Tapping opens a drawer: half-circle gauge in the six category colours, health note, one ring per measured pollutant (µg/m³, coloured by its sub-index), the nearby stations (tap to switch, "On the card" tag, why traffic/industrial/background readings differ) and the credit.
 - "7 days" card: day, icon, temperature range "lo – hi" centred on the dash (lo muted), rain % on the right with a filled umbrella (hidden below 10%). Tapping a day opens a bottom drawer with that day's steps: hourly for days 0–3, 3-hourly for days 4–5, 6-hourly for day 6 (matches the 7d feed resolution).
 - Footer "Source: DHMZ / meteo.hr" where meteo.hr links to https://meteo.hr in a new tab but looks like plain text.
 - Swipe left/right on the main screen changes location; a page-indicator pill is pinned to the bottom of the screen (arrow for "My location", dots for the rest).

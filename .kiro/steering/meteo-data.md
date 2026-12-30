@@ -721,7 +721,7 @@ Be polite: one shared backend fetching for all users is better than every device
 | Forecast text ("summary") | `prognoza_danas`/`sutra` `rh_text`/`zg_text`, `regije_danas` per region |
 | Extras | Fire danger (`indeks`), bio forecast (`bio_novo`), cold/heat wave (`hladnival`/`toplinskival_5`), marine (`jadran_h`, `pomorci`), rivers (`temp_vode`, `hidro_bilten`), agro (`agro_*`), climate averages (`k1`, `k2`) |
 | Map | County/sea shapefiles + station lat/lon from `hrvatska_n` + your gazetteer for 7d locations |
-| Not available, compute or omit | Feels-like (compute from temp/RH/wind), dew point (compute), sunrise/sunset/moon (compute), visibility (only text in marine files), air quality (not in this feed), radar (not in this feed) |
+| Not available, compute or omit | Feels-like (compute from temp/RH/wind), dew point (compute), sunrise/sunset/moon (compute), visibility (only text in marine files), air quality (not in this feed; see §11), radar (not in this feed) |
 
 ## 10. Open items to verify when relevant
 
@@ -732,3 +732,20 @@ Be polite: one shared backend fetching for all users is better than every device
 - `temp_vode` IDs 6013 vs 6026 (Mirna vs Rječina) and 5224 (Ilok), all of which had no data on 26.12.2026.
 - Units of `indeks/vjetar` (likely m/s or km/h at noon).
 - Exact 7d model run schedule (observe `izmjena@run` over a day).
+
+## 11. Air quality (iszz.azo.hr, not DHMZ)
+
+DHMZ has no air-quality XML feed; meteo.hr only shows it as HTML. The app uses the national portal "Kvaliteta zraka u Republici Hrvatskoj" at `https://iszz.azo.hr/iskzl/` (Ministry of Environmental Protection and Green Transition), checked on 29–30.12.2026. The API is undocumented and publishes no terms of use.
+
+| Endpoint | Returns |
+|---|---|
+| `/iskzl/rs/eaqi/indeks?h={hoursBack}` | JSON array, 74 stations: `id`, `naziv`, `mreza` (network), `x` = **latitude**, `y` = **longitude**, `tipPostaje` (`Pozadinska` background / `Prometna` traffic / `Industrijska` industrial / null), `tipPodrucja` (`Gradska`, `Prigradska`, `Ruralna`, `Ruralno-regionalna`, `Ruralna u blizini grada`, null), `aktivna`, `automatska`, `brojTvariZaIndeks`, and the portal's European AQI `indeks` (1–6) for that hour |
+| `/iskzl/rs/eaqi/7?p={id}&h={hoursBack}` | `{tvari: ["O₃","PM₂.₅","NO₂","SO₂","PM₁₀"], podaci: [{vrijeme: epoch ms, vrijednost: [...]}]}`, hourly for 7 days (~180 rows, ~17 KB). `vrijednost` = one pair per `tvari` entry: `[µg/m³, European AQI scale value]` |
+| `/iskzl/rs/podatak/export/json?postaja={id}&polutant={pid}&tipPodatka=0&vrijemeOd=dd.mm.yyyy&vrijemeDo=dd.mm.yyyy` | Raw hourly values of one pollutant (pid 1 NO₂, 2 SO₂, 3 CO mg/m³, 5 PM10, 28 PM2.5). Rate-limited ("Too many requests") after one quick call, so not used |
+
+- PM2.5 and PM10 in `eaqi/7` are **24 h running means**; O₃, NO₂, SO₂ are hourly values.
+- `h` = hours back; `h=0` includes the current, usually empty hour. Values arrive 1–3 h late and unevenly per station, so take each pollutant's latest non-empty value.
+- `vrijeme` labels a value one hour later than meteo.hr (portal 23:00 = meteo.hr 22 h): probably the end of the averaging hour (inferred).
+- About 30 stations measure only gases automatically (e.g. Ksaverska cesta, Karlovac-1, Velika Gorica): no PM in `eaqi/7`.
+- Headers: `Access-Control-Allow-Origin: *`, `Cache-Control: no-cache`, no ETag/Last-Modified, no gzip. 72 sequential `eaqi/7` calls 250 ms apart took ~35 s without errors.
+- The European AQI scale value: each band spans 20 units (0–20 good … 80–100 very poor, >100 extremely poor), using the pre-2024 EEA thresholds.

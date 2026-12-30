@@ -41,6 +41,28 @@ export interface Warning {
   expires: number;
 }
 
+export type Pollutant = 'pm25' | 'pm10' | 'o3' | 'no2' | 'so2';
+export type StationKind = 'background' | 'traffic' | 'industrial';
+export type StationArea = 'urban' | 'suburban' | 'rural' | 'regional' | 'rural-near-city';
+
+/** One air-quality station near a location (source: iszz.azo.hr) */
+export interface AirStation {
+  id: number;
+  name: string;
+  kind: StationKind | null;
+  area: StationArea | null;
+  network: string;
+  km: number;
+  /** Reading time (Portal hour), utc epoch s */
+  t: number;
+  /** US AQI: the highest sub-index */
+  aqi: number;
+  /** Pollutant that gives the AQI */
+  main: Pollutant;
+  /** [µg/m³, sub-index]; missing = not measured or too old */
+  p: Partial<Record<Pollutant, [conc: number, aqi: number]>>;
+}
+
 export interface LocationFile {
   v: 1;
   code: string;
@@ -49,6 +71,8 @@ export interface LocationFile {
   days: Day[];
   now: Current | null;
   warnings: Warning[];
+  /** Primary station first; optional because files cached before air quality lack it */
+  air?: AirStation[];
 }
 
 export interface WarningsFile {

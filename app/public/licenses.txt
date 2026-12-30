@@ -7,6 +7,13 @@ Source: DHMZ (Državni hidrometeorološki zavod) / https://meteo.hr
 Licence: Otvorena dozvola / Open Licence - The Republic of Croatia.
 The data is shown as published; DHMZ is credited as the source.
 
+Air quality data
+----------------
+Source: Kvaliteta zraka u Republici Hrvatskoj, https://iszz.azo.hr/iskzl/
+(Ministry of Environmental Protection and Green Transition). Raw hourly data,
+not yet verified. The portal publishes no terms of use; it is credited as the source.
+The US AQI shown is computed by this app from the published concentrations.
+
 Location coordinates
 --------------------
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright

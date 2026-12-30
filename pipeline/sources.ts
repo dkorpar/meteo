@@ -15,5 +15,10 @@ export const SOURCES: Source[] = [
   { key: 'obs', url: 'https://vrijeme.hr/hrvatska_n.xml', required: false },
 ];
 
+/** Air quality (not DHMZ): station list and per-station hourly series */
+export const AIR_BASE = 'https://iszz.azo.hr/iskzl/rs/eaqi';
+/** Refresh the air data only when the last refresh is this old (s) */
+export const AIR_REFRESH_S = 25 * 60;
+
 const repo = process.env.GITHUB_REPOSITORY;
 export const USER_AGENT = `meteo-pwa/0.1 (+${repo ? `https://github.com/${repo}` : 'local development'})`;

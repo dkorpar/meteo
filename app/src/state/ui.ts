@@ -1,20 +1,29 @@
 // Overlays (panels and sheets). Each open overlay gets a history entry, so Back closes it.
 import { createStore } from './store.ts';
 
-export type Layer = 'locations' | 'croatia' | 'day' | 'settings' | 'search';
+export type Layer = 'locations' | 'croatia' | 'day' | 'settings' | 'search' | 'air';
 
 export interface Ui {
   open: Layer[];
   /** Index into the visible days of the selected location */
   day: number;
+  /** Index into the air stations of the selected location */
+  airStation: number;
   croatiaDay: number;
   croatiaCounty: string | null;
   editing: boolean;
 }
 
-export const ui = createStore<Ui>({ open: [], day: 0, croatiaDay: 0, croatiaCounty: null, editing: false });
+export const ui = createStore<Ui>({
+  open: [],
+  day: 0,
+  airStation: 0,
+  croatiaDay: 0,
+  croatiaCounty: null,
+  editing: false,
+});
 
-const SHEETS: Layer[] = ['day', 'settings', 'search'];
+const SHEETS: Layer[] = ['day', 'settings', 'search', 'air'];
 let ignorePops = 0;
 
 export const isOpen = (u: Ui, layer: Layer) => u.open.includes(layer);

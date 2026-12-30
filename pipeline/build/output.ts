@@ -7,9 +7,11 @@ import type {
   Warning,
   WarningsFile,
 } from '../../shared/types.ts';
+import type { StationReading } from '../air/parse.ts';
 import type { CapFile } from '../parse/cap.ts';
 import type { Forecast7d } from '../parse/forecast7d.ts';
 import type { Observations } from '../parse/observations.ts';
+import { airFor } from './air.ts';
 import { buildCurrent } from './current.ts';
 import { buildDays } from './days.ts';
 import { mergeWarnings } from './warnings.ts';
@@ -19,6 +21,8 @@ export interface Inputs {
   forecast: Forecast7d;
   caps: (CapFile | null)[];
   obs: Observations | null;
+  /** Air-quality stations with a current reading */
+  air: StationReading[];
 }
 
 export function buildOutput(
@@ -49,6 +53,7 @@ export function buildOutput(
       days: buildDays(steps),
       now: buildCurrent(inputs.obs, loc.lat, loc.lon),
       warnings: byArea.get(loc.area) ?? ([] as Warning[]),
+      air: airFor(inputs.air, loc.lat, loc.lon),
     };
     output.set(`loc/${loc.slug}.json`, file);
   }
@@ -72,5 +77,7 @@ export function shiftInputs(inputs: Inputs, delta: number): Inputs {
       c => c && { ...c, warnings: c.warnings.map(w => ({ ...w, onset: w.onset + delta, expires: w.expires + delta })) },
     ),
     obs: inputs.obs && { ...inputs.obs, t: inputs.obs.t + delta },
+    // Air readings are shifted separately, to the last full hour (pipeline/main.ts)
+    air: inputs.air,
   };
 }

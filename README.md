@@ -53,7 +53,7 @@ pnpm build && pnpm size   # main JS bundle budget: 85 KB gzipped
 
 | Folder                         | What                                                                                                                                      |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `pipeline/`                    | Fetches the 5 DHMZ feeds (conditional GET, retries, keep-last-good), writes `app/public/data/`                                            |
+| `pipeline/`                    | Fetches the 5 DHMZ feeds (conditional GET, retries, keep-last-good) and the iszz.azo.hr air-quality data (paced, every ≥ 25 min), writes `app/public/data/` |
 | `shared/`                      | Types and helpers used by both pipeline and app (symbols, Zagreb time, slugs)                                                             |
 | `app/` | React PWA (Vite). `src/static/` holds the 323 locations (the hand-maintained source list) and the county outlines |
 | `tools/` | `pnpm fixtures` (capture live feeds), `pnpm size` (bundle budget), `make-icons.ts` (app icons, macOS), `geocode-locations.cjs` and `counties-to-svg.cjs` (rebuild the static data) |
@@ -69,4 +69,4 @@ Scheduled workflows pause after 60 days without repository activity; GitHub emai
 
 ## Credits
 
-Weather data: DHMZ / meteo.hr (Open Licence, Republic of Croatia). Icons: [Meteocons](https://meteocons.com) by Bas Milius (MIT). Coordinates © OpenStreetMap contributors (ODbL). See `app/public/licenses.txt`.
+Weather data: DHMZ / meteo.hr (Open Licence, Republic of Croatia). Air quality: [iszz.azo.hr](https://iszz.azo.hr/iskzl/) (Ministry of Environmental Protection and Green Transition). Icons: [Meteocons](https://meteocons.com) by Bas Milius (MIT). Coordinates © OpenStreetMap contributors (ODbL). See `app/public/licenses.txt`.

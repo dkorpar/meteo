@@ -44,8 +44,8 @@ export function openStore(dir: string): Store {
   };
 }
 
-/** pipeline/fixtures/{key}.xml.gz, or null */
-export function readFixture(dir: string, key: string): string | null {
-  const path = join(dir, `${key}.xml.gz`);
+/** pipeline/fixtures/{key}.{ext}.gz, or null */
+export function readFixture(dir: string, key: string, ext = 'xml'): string | null {
+  const path = join(dir, `${key}.${ext}.gz`);
   return existsSync(path) ? gunzipSync(readFileSync(path)).toString('utf8') : null;
 }

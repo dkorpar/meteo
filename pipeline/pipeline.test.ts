@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { LocationFile, StaticLocation, Step, Warning } from '../shared/types.ts';
 import { zagrebToUtc } from '../shared/zagreb-time.ts';
+import { parseBundle } from './air/fetch.ts';
+import { newestTime, readBundle } from './air/parse.ts';
 import { buildCurrent } from './build/current.ts';
 import { buildDays, daySymbol } from './build/days.ts';
 import { buildOutput } from './build/output.ts';
@@ -154,7 +156,10 @@ describe('output', () => {
   const caps = ['cap0', 'cap1', 'cap2'].map(k => parseCap(fixture(k)));
   const obs = parseObservations(fixture('obs'));
   const now = forecast.issued;
-  const build = () => buildOutput({ forecast, caps, obs }, locations, now, {});
+  const bundle = parseBundle(readFixture(fixtures, 'air', 'json'));
+  // The air fixture was captured on another day: read it at its own time
+  const air = bundle ? readBundle(bundle, newestTime(bundle) ?? 0) : [];
+  const build = () => buildOutput({ forecast, caps, obs, air }, locations, now, {});
 
   it('writes one small file per location plus warnings and status', () => {
     const { output, missing } = build();
@@ -163,7 +168,7 @@ describe('output', () => {
     for (const [path, value] of output) {
       if (!path.startsWith('loc/')) continue;
       const json = JSON.stringify(value);
-      expect(json.length).toBeLessThanOrEqual(6 * 1024);
+      expect(json.length).toBeLessThanOrEqual(7 * 1024);
       expect(json).not.toContain('generatedAt');
     }
   });
@@ -173,6 +178,14 @@ describe('output', () => {
     expect(split.warnings.length).toBeGreaterThan(0);
     expect(split.warnings.every(x => x.area === 'HR027')).toBe(true);
     expect(split.now?.station).toMatch(/^Split/);
+  });
+
+  it('adds the nearby air-quality stations, a background station first', () => {
+    const zagreb = build().output.get('loc/zagreb-gric.json') as LocationFile;
+    expect(zagreb.air?.length).toBeGreaterThan(1);
+    expect(zagreb.air?.[0]?.kind).toBe('background');
+    const lastovo = build().output.get('loc/lastovo.json') as LocationFile;
+    expect(lastovo.air).toEqual([]);
   });
 
   it('is deterministic', () => {
