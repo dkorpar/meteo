@@ -52,10 +52,16 @@ export function themeFor(group: Group, night: boolean): Theme {
   const key = `${group}${night ? 'n' : 'd'}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const bg = BACKGROUNDS[group][night ? 1 : 0];
+  const theme = paletteFor(BACKGROUNDS[group][night ? 1 : 0]);
+  cache.set(key, theme);
+  return theme;
+}
+/** The Croatia page keeps the paper look of its white panels */
+export const PAPER_THEME: Theme = paletteFor('#EEF0F3');
+function paletteFor(bg: string): Theme {
   const light = luminance(bg) > 0.3;
   const fg = light ? '#1B1A1F' : '#FFFFFF';
-  const theme: Theme = {
+  return {
     bg,
     fg,
     light,
@@ -66,8 +72,6 @@ export function themeFor(group: Group, night: boolean): Theme {
     card: light ? 'rgba(20,32,52,.09)' : 'rgba(255,255,255,.075)',
     pop: light ? '#1D5FBF' : '#9CCBFF',
   };
-  cache.set(key, theme);
-  return theme;
 }
 
 /** CSS custom properties for a theme, e.g. { '--bg': '#C2E2F8' } */

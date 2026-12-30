@@ -20,6 +20,22 @@ export const Arrow = ({ size = 15, className }: Props) => (
   </svg>
 );
 
+/** Folded map: the Croatia page */
+export const MapGlyph = ({ size = 15, className }: Props) => (
+  <svg
+    className={className}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.6"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20" />
+  </svg>
+);
 export const Chevron = () => (
   <svg
     className="opacity-55"

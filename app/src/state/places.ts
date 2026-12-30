@@ -2,6 +2,8 @@
 import { createStore, readJson, writeJson } from './store.ts';
 
 export const HERE = '@here';
+/** The Croatia page (radar and warnings), first in the swipe order */
+export const CROATIA = '@croatia';
 export const DEFAULT_CODE = 'ZAGREB-GRIČ';
 
 export interface Here {
@@ -12,7 +14,7 @@ export interface Here {
 
 export interface Places {
   saved: string[];
-  /** A saved code or HERE; null until the user picks one */
+  /** A saved code, HERE or CROATIA; null until the user picks one */
   selected: string | null;
   here: Here | null;
 }
@@ -29,7 +31,8 @@ export const places = createStore<Places>({
 
 function persist(p: Places): void {
   writeJson(K.saved, p.saved);
-  writeJson(K.selected, p.selected);
+  // The app never starts on the Croatia page, so the last location stays the stored one
+  if (p.selected !== CROATIA) writeJson(K.selected, p.selected);
   writeJson(K.here, p.here?.code ?? null);
 }
 
@@ -43,8 +46,13 @@ export function pagesOf(p: Places): string[] {
   return p.here ? [HERE, ...p.saved] : p.saved;
 }
 
+/** Pages of the main screen: Croatia, then the location pages. */
+export function swipePagesOf(p: Places): string[] {
+  return [CROATIA, ...pagesOf(p)];
+}
 export function selectedPage(p: Places): string {
   const pages = pagesOf(p);
+  if (p.selected === CROATIA) return CROATIA;
   return p.selected && pages.includes(p.selected) ? p.selected : (pages[0] ?? DEFAULT_CODE);
 }
 

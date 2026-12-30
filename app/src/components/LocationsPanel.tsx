@@ -9,7 +9,7 @@ import { deg } from '../lib/format.ts';
 import { useLocation } from '../lib/locations.ts';
 import { LABEL, themeFor } from '../lib/theme.ts';
 import { clock } from '../state/clock.ts';
-import { codeOf, HERE, pagesOf, places, removeLocation, select, selectedPage } from '../state/places.ts';
+import { CROATIA, codeOf, HERE, pagesOf, places, removeLocation, select, selectedPage } from '../state/places.ts';
 import { settings } from '../state/settings.ts';
 import { useStore } from '../state/store.ts';
 import { closeLayers, isOpen, openLayer, ui, updateUi } from '../state/ui.ts';
@@ -64,7 +64,7 @@ export function LocationsPanel() {
         </div>
       </div>
       <div className="no-scrollbar flex-1 select-none overflow-y-auto overscroll-contain pb-[calc(var(--k-safe-area-bottom)+30px)]">
-        <CroatiaCard />
+        <CroatiaCard selected={selectedPage(p) === CROATIA} />
         {pages.map(k => (
           <LocationCard
             key={k}
@@ -86,7 +86,7 @@ export function LocationsPanel() {
 
 const TEXT_BUTTON = 'py-1 font-semibold text-[16px]';
 
-function CroatiaCard() {
+function CroatiaCard({ selected }: { selected: boolean }) {
   const w = useStore(weather);
   const now = useStore(clock);
   const u = useStore(ui);
@@ -97,7 +97,12 @@ function CroatiaCard() {
   };
   return (
     <div className="relative mb-2.5 overflow-hidden rounded-xl">
-      <button type="button" data-testid="croatia" className={cx(CARD, 'bg-croatia text-white')} onClick={open}>
+      <button
+        type="button"
+        data-testid="croatia"
+        className={cx(CARD, 'bg-croatia text-white', selected && 'shadow-[inset_0_0_0_2px_rgba(255,255,255,0.55)]')}
+        onClick={open}
+      >
         <span>
           <span className={NAME}>Croatia</span>
           <span className={SUB}>Radar · Warnings</span>

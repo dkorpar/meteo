@@ -45,24 +45,7 @@ export function LocationView({ page, code }: Props) {
 
   return (
     <>
-      <div className="mt-1.5 flex items-center justify-between">
-        <button
-          type="button"
-          className="flex items-center gap-1.5 px-0.5 py-1.5 font-semibold text-[15px]"
-          onClick={() => openLayer('locations')}
-          aria-label={`${name}, open Locations`}
-        >
-          {page === HERE ? <Arrow size={14} /> : <Pin />} {name} <Chevron />
-        </button>
-        <button
-          type="button"
-          className="grid size-[38px] place-items-center rounded-full bg-(--card)"
-          onClick={() => openLayer('settings')}
-          aria-label="Settings"
-        >
-          <Gear />
-        </button>
-      </div>
+      <TopBar icon={page === HERE ? <Arrow size={14} /> : <Pin />} name={name} />
       {file ? (
         <Forecast file={file} now={now} s={s} county={county} />
       ) : failed ? (
@@ -83,6 +66,29 @@ export function LocationView({ page, code }: Props) {
   );
 }
 
+/** Page name (opens Locations) and the settings button */
+export function TopBar({ icon, name }: { icon: ReactNode; name: string }) {
+  return (
+    <div className="mt-1.5 flex items-center justify-between">
+      <button
+        type="button"
+        className="flex items-center gap-1.5 px-0.5 py-1.5 font-semibold text-[15px]"
+        onClick={() => openLayer('locations')}
+        aria-label={`${name}, open Locations`}
+      >
+        {icon} {name} <Chevron />
+      </button>
+      <button
+        type="button"
+        className="grid size-[38px] place-items-center rounded-full bg-(--card)"
+        onClick={() => openLayer('settings')}
+        aria-label="Settings"
+      >
+        <Gear />
+      </button>
+    </div>
+  );
+}
 const EMPTY = 'grid min-h-[60vh] place-content-center justify-items-center gap-3 text-[16px]';
 
 interface ForecastProps {
@@ -172,10 +178,8 @@ function HourlyCard({ hours, now, s }: { hours: Step[]; now: number; s: Settings
   const hasPop = hours.some(h => h[5] >= 10);
   return (
     <div className={cx(CARD, PAD)}>
-      <div
-        data-hours
-        className="no-scrollbar -mx-4 flex snap-x snap-proximity touch-pan-x gap-1.5 overflow-x-auto px-3"
-      >
+      {/* No touch-pan-x here: it would stop a vertical swipe on the strip from scrolling the page */}
+      <div data-hours className="no-scrollbar -mx-4 flex snap-x snap-proximity gap-1.5 overflow-x-auto px-3">
         {hours.map((h, i) => (
           <div data-testid="hour" className="flex-[0_0_58px] snap-start text-center" key={h[0]}>
             <div data-testid="hour-time" className="whitespace-nowrap text-(--muted) text-[12px]">

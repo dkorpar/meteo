@@ -1,18 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { groupOf, isNight } from '../../../shared/symbols.ts';
 import { cx } from '../lib/cx.ts';
 import { attachDrag } from '../lib/drag.ts';
 import { currentIndex } from '../lib/forecast.ts';
-import { themeFor, themeVars } from '../lib/theme.ts';
+import { lazyChunk } from '../lib/lazy.ts';
+import { PAPER_THEME, themeFor, themeVars } from '../lib/theme.ts';
 import { clock } from '../state/clock.ts';
-import { codeOf, HERE, pagesOf, places, select, selectedPage } from '../state/places.ts';
+import { CROATIA, codeOf, HERE, places, select, selectedPage, swipePagesOf } from '../state/places.ts';
 import { useStore } from '../state/store.ts';
-import { ui } from '../state/ui.ts';
+import { openLayer, ui } from '../state/ui.ts';
 import { fileFor, weather } from '../state/weather.ts';
-import { Arrow, Spinner } from './glyphs.tsx';
+import { Arrow, MapGlyph, Spinner } from './glyphs.tsx';
 import { LocationView } from './LocationView.tsx';
 import { useReducedMotion } from './WeatherIcon.tsx';
+
+// Konsta stays out of the main bundle, so the Croatia page is a lazy chunk fetched soon after launch
+const loadCroatia = () => import('./CroatiaPage.tsx');
+const CroatiaTab = lazyChunk(() => loadCroatia().then(m => ({ default: m.CroatiaTab })));
 
 const SWIPE = 60;
 const PULL = 64;
@@ -28,13 +33,21 @@ export function MainScreen({ onRefresh }: Props) {
   const w = useStore(weather);
   const now = useStore(clock);
   const reduce = useReducedMotion();
-  const pages = pagesOf(p);
+  const pages = swipePagesOf(p);
   const page = selectedPage(p);
+  const croatia = page === CROATIA;
   const code = codeOf(p, page);
-  const file = fileFor(w, code);
+  const file = croatia ? undefined : fileFor(w, code);
 
   const current = file?.steps[currentIndex(file.steps, now)];
-  const theme = themeFor(current ? groupOf(current[2]) : 'clear', current ? isNight(current[2]) : false);
+  const theme = croatia
+    ? PAPER_THEME
+    : themeFor(current ? groupOf(current[2]) : 'clear', current ? isNight(current[2]) : false);
+
+  useEffect(() => {
+    const id = setTimeout(() => loadCroatia().catch(() => {}), 1500);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme.bg);
@@ -175,28 +188,36 @@ export function MainScreen({ onRefresh }: Props) {
         ref={scrollRef}
         className="no-scrollbar absolute inset-0 touch-pan-y select-none overflow-y-auto overscroll-y-contain px-5 pt-[calc(var(--k-safe-area-top)+6px)] pb-[calc(var(--k-safe-area-bottom)+64px)]"
       >
-        <LocationView page={page} code={code} />
+        {croatia ? (
+          <Suspense fallback={null}>
+            <CroatiaTab />
+          </Suspense>
+        ) : (
+          <LocationView page={page} code={code} />
+        )}
       </div>
-      {pages.length > 1 && (
-        <div
-          className="absolute bottom-[calc(var(--k-safe-area-bottom)+12px)] left-1/2 z-3 flex -translate-x-1/2 items-center gap-[7px] rounded-full bg-(--card) px-[11px] py-[7px] backdrop-blur-[14px]"
-          aria-hidden="true"
-        >
-          {pages.map(k =>
-            k === HERE ? (
-              <Arrow key={k} size={9} className={k === page ? 'opacity-85' : 'opacity-35'} />
-            ) : (
-              <i
-                key={k}
-                className={cx(
-                  'size-1.5 rounded-full bg-current transition-opacity',
-                  k === page ? 'opacity-85' : 'opacity-28',
-                )}
-              />
-            ),
-          )}
-        </div>
-      )}
+      {/* The ::before area makes the small pill easier to tap */}
+      <button
+        type="button"
+        className="absolute bottom-[calc(var(--k-safe-area-bottom)+12px)] left-1/2 z-3 flex -translate-x-1/2 items-center gap-[7px] rounded-full bg-(--card) px-[11px] py-[7px] backdrop-blur-[14px] before:absolute before:-inset-x-3 before:-inset-y-2.5"
+        onClick={() => openLayer('locations')}
+        aria-label={`Locations, page ${pages.indexOf(page) + 1} of ${pages.length}`}
+      >
+        {pages.map(k => {
+          const dim = k === page ? 'opacity-85' : 'opacity-35';
+          if (k === CROATIA) return <MapGlyph key={k} size={10} className={dim} />;
+          if (k === HERE) return <Arrow key={k} size={9} className={dim} />;
+          return (
+            <i
+              key={k}
+              className={cx(
+                'size-1.5 rounded-full bg-current transition-opacity',
+                k === page ? 'opacity-85' : 'opacity-28',
+              )}
+            />
+          );
+        })}
+      </button>
     </div>
   );
 }

@@ -1,12 +1,26 @@
 // @vitest-environment happy-dom
-import { act, cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { LocationFile, Step } from '../../../shared/types.ts';
 import { zagrebToUtc } from '../../../shared/zagreb-time.ts';
 import { clock } from '../state/clock.ts';
-import { addLocation, clearHere, DEFAULT_CODE, pagesOf, places, removeLocation, setHere } from '../state/places.ts';
+import {
+  addLocation,
+  CROATIA,
+  clearHere,
+  DEFAULT_CODE,
+  pagesOf,
+  places,
+  removeLocation,
+  select,
+  selectedPage,
+  setHere,
+  swipePagesOf,
+} from '../state/places.ts';
+import { ui } from '../state/ui.ts';
 import { weather } from '../state/weather.ts';
 import { LocationView } from './LocationView.tsx';
+import { MainScreen } from './MainScreen.tsx';
 
 const now = zagrebToUtc(2026, 12, 29, 14, 30);
 const hour = (h: number, pop = 0): Step => [zagrebToUtc(2026, 12, 29, 14) + h * 3600, 5 + h / 10, '2', 'C0', 0, pop];
@@ -110,5 +124,36 @@ describe('places', () => {
     expect(places.get().selected).toBe('@here');
     clearHere();
     expect(places.get().selected).toBe(DEFAULT_CODE);
+  });
+});
+
+describe('Croatia page', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    act(() => places.set({ saved: [DEFAULT_CODE, 'SPLIT'], selected: null, here: null }));
+  });
+
+  it('comes first in the swipe order but is never the default page', () => {
+    setHere('ZADAR', 44.1, 15.2);
+    expect(swipePagesOf(places.get())).toEqual([CROATIA, '@here', DEFAULT_CODE, 'SPLIT']);
+    expect(selectedPage(places.get())).toBe('@here');
+    clearHere();
+    expect(selectedPage(places.get())).toBe(DEFAULT_CODE);
+  });
+
+  it('is selectable but not remembered for the next launch', () => {
+    select('SPLIT');
+    select(CROATIA);
+    expect(selectedPage(places.get())).toBe(CROATIA);
+    expect(localStorage.getItem('meteo.selected')).toBe('"SPLIT"');
+  });
+
+  it('shows a page indicator item for Croatia and opens Locations on tap', () => {
+    weather.set({ files: {}, failed: {}, warnings: [] });
+    const { getByLabelText } = render(<MainScreen onRefresh={async () => {}} />);
+    const pill = getByLabelText('Locations, page 2 of 3');
+    expect(pill.children).toHaveLength(3);
+    fireEvent.click(pill);
+    expect(ui.get().open).toContain('locations');
   });
 });

@@ -72,16 +72,16 @@ export function AirDrawer() {
       {view && station && (
         <>
           <SheetHeader title="Air quality" action="Done" onAction={() => closeLayers('air')} plain />
-          <div data-grab className="pb-3 text-center">
-            <AqiGauge aqi={station.aqi} />
-            <b data-testid="air-station" className="mt-9 block font-semibold text-[15px]">
-              {station.name}
-            </b>
-            <small className="text-[13px] opacity-75">
-              Mostly {pollutantLabel(station.main)} · {measured(station.t, now, s.clock)}
-            </small>
-          </div>
           <div className="no-scrollbar -mx-5 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(var(--k-safe-area-bottom)+30px)]">
+            <div className="pb-3 text-center">
+              <AqiGauge aqi={station.aqi} />
+              <b data-testid="air-station" className="mt-9 block font-semibold text-[15px]">
+                {station.name}
+              </b>
+              <small className="text-[13px] opacity-75">
+                Mostly {pollutantLabel(station.main)} · {measured(station.t, now, s.clock)}
+              </small>
+            </div>
             <p data-testid="air-note" className="text-center text-[15px]">
               {categoryOf(station.aqi).note}
             </p>
